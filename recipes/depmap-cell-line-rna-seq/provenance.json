@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 2,
+  "releaseId": "v1",
+  "recipeId": "depmap-cell-line-rna-seq",
+  "sources": [
+    {
+      "id": "51065489",
+      "title": "OmicsExpressionProteinCodingGenesTPMLogp1.csv",
+      "url": "https://ndownloader.figshare.com/files/51065489",
+      "localPath": "download/OmicsExpressionProteinCodingGenesTPMLogp1.csv",
+      "fileSizeBytes": 506628654,
+      "sha256": "2a71dc94110efcc0221eae821bb93a9f03b54bea16f005818911a09d33383d56",
+      "providerMd5": "71794802b750ce77c422dad0720a40af",
+      "releaseDoi": "10.25452/figshare.plus.27993248.v1"
+    },
+    {
+      "id": "51065297",
+      "title": "Model.csv",
+      "url": "https://ndownloader.figshare.com/files/51065297",
+      "localPath": "download/Model.csv",
+      "fileSizeBytes": 645696,
+      "sha256": "b7a0c1385e6cef30132b56aff61f1261d11e3f490490b355c430d32ee0dbdcfa",
+      "providerMd5": "675210d17675f3517b0ce39a3c274f16",
+      "releaseDoi": "10.25452/figshare.plus.27993248.v1"
+    },
+    {
+      "id": "51065795",
+      "title": "README.txt",
+      "url": "https://ndownloader.figshare.com/files/51065795",
+      "localPath": "download/README.txt",
+      "fileSizeBytes": 43103,
+      "sha256": "f744a5cf5c112e01276e772679157aac8e85cdc4a8f6d3b86d808e3bfd332891",
+      "providerMd5": "54628c15a10b9ff6536db245cfed5231",
+      "releaseDoi": "10.25452/figshare.plus.27993248.v1"
+    }
+  ],
+  "parameters": {
+    "sampleCount": 60,
+    "cellLinesPerLineage": 6,
+    "lineages": [
+      "Bowel",
+      "Breast",
+      "CNS/Brain",
+      "Kidney",
+      "Lung",
+      "Lymphoid",
+      "Myeloid",
+      "Ovary/Fallopian Tube",
+      "Pancreas",
+      "Skin"
+    ],
+    "excludedDiseases": [
+      "Non-Cancerous",
+      "Hereditary Spherocytosis"
+    ],
+    "sampleSelection": "Intersect model-level expression ModelIDs with Model.csv. For each listed lineage in order, retain Cell Line models with nonblank cell-line name, PatientID, Oncotree code, primary disease and subtype; exclude annotated engineered models and the two listed non-cancer diseases. Take the first six in ascending ModelID order, skipping PatientIDs already selected. Finally sort the 60 selected ModelIDs.",
+    "geneCount": 72,
+    "minimumTpm": 1,
+    "minimumExpressedCellLines": 6,
+    "geneSelection": "Exclude every column whose Entrez ID occurs more than once. Within the selected 60 cell lines require expression >= log2(1+1) in at least six, and nonzero sample variance. Rank descending sample variance of supplied log2(TPM+1), breaking ties by ascending Entrez ID; take 72.",
+    "normalization": "Subtract each selected gene mean and divide by its sample standard deviation (ddof=1); no additional logarithm or batch correction.",
+    "clustering": "Independent SciPy Ward linkage with Euclidean distances on the gene-wise z-score matrix and its transpose; optimal leaf ordering enabled.",
+    "optimalLeafOrdering": true,
+    "rowClusterCount": 4,
+    "columnClusterCount": 6,
+    "matrixDecimals": 8,
+    "treeHeightDecimals": 10,
+    "geneIdentifiers": "Source protein-coding table; gene<Entrez ID> keys with source symbols as labels. Exclude all ambiguous Entrez mappings; no annotation update.",
+    "metadataJoin": "Exact ModelID join with release-matched Model.csv; one metadata row per selected expression row. PatientID is used only to skip repeated source tissue samples and is not output.",
+    "annotationColumns": [
+      "lineage",
+      "growthPattern",
+      "sampleOrigin"
+    ],
+    "metadataInterpretation": "Retain OncotreeLineage, OncotreePrimaryDisease, OncotreeSubtype, OncotreeCode, GrowthPattern, PrimaryOrMetastasis and CellLineName; display blank growth pattern and sample origin as Unknown. No donor demographic fields in outputs.",
+    "coordinateSystem": "Categorical cell lines and genes with explicit zero-based clustered indices; no genomic coordinates."
+  },
+  "tools": {
+    "python": "3.12.13",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "outputs": {
+    "NOTICE.txt": {
+      "path": "output/NOTICE.txt",
+      "fileSizeBytes": 623,
+      "sha256": "8fd7cdaee40f209c8c4e7e4ae0621f3d1f12fc39b21a29620f34de9cbf33ff11"
+    },
+    "cell-line-tree.json": {
+      "path": "output/cell-line-tree.json",
+      "fileSizeBytes": 14440,
+      "sha256": "ce0a0e1eaf2d0ef8337f242dcfbdb310bd37272e81597617ff9083fb909cafa7"
+    },
+    "cell-lines.csv": {
+      "path": "output/cell-lines.csv",
+      "fileSizeBytes": 6343,
+      "sha256": "0b236702dc3b3983e95215ac4165cad2ead2eda55502f266a722d2f2a67c0d26"
+    },
+    "expression-zscores.csv": {
+      "path": "output/expression-zscores.csv",
+      "fileSizeBytes": 51307,
+      "sha256": "987e9bc4d7c5eac749a668c9465534eb486dabd43af2e248c97d4103ed73f899"
+    },
+    "gene-tree.json": {
+      "path": "output/gene-tree.json",
+      "fileSizeBytes": 17242,
+      "sha256": "191da04c166569735a79450bb968d3a023badb964e27539c3b8b8cfd43a3926c"
+    },
+    "genes.csv": {
+      "path": "output/genes.csv",
+      "fileSizeBytes": 4283,
+      "sha256": "71553f76abae1945cab3c10842f9fbd6ddca3c1535f8e7eaf05f22f62cf3964e"
+    },
+    "heatmap-layout.json": {
+      "path": "output/heatmap-layout.json",
+      "fileSizeBytes": 334,
+      "sha256": "93532c513bbf4a57953ac901ce0572b1adf0de969f6beed6332a5e645518260b"
+    }
+  },
+  "validation": {
+    "sourceModelCount": 2105,
+    "sourceExpressionModelCount": 1673,
+    "sourceGeneColumnCount": 19193,
+    "ambiguousEntrezColumnsExcluded": 34,
+    "eligibleGeneCount": 14876,
+    "sampleCount": 60,
+    "selectedGeneCount": 72,
+    "cellCount": 4320,
+    "selectedSourceValuesFiniteAndNonnegative": true,
+    "selectedGeneIdentifiersUnique": true,
+    "geneWiseSampleSdEqualsOne": true,
+    "sampleTreeNodeCount": 119,
+    "geneTreeNodeCount": 143,
+    "lineageCounts": {
+      "Bowel": 6,
+      "Breast": 6,
+      "CNS/Brain": 6,
+      "Kidney": 6,
+      "Lung": 6,
+      "Lymphoid": 6,
+      "Myeloid": 6,
+      "Ovary/Fallopian Tube": 6,
+      "Pancreas": 6,
+      "Skin": 6
+    },
+    "metadataJoinIsBijective": true,
+    "selectedPatientIdentifiersUnique": true,
+    "selectedModelIds": [
+      "ACH-000001",
+      "ACH-000002",
+      "ACH-000003",
+      "ACH-000004",
+      "ACH-000006",
+      "ACH-000007",
+      "ACH-000008",
+      "ACH-000012",
+      "ACH-000015",
+      "ACH-000016",
+      "ACH-000017",
+      "ACH-000019",
+      "ACH-000020",
+      "ACH-000021",
+      "ACH-000022",
+      "ACH-000024",
+      "ACH-000025",
+      "ACH-000027",
+      "ACH-000030",
+      "ACH-000031",
+      "ACH-000032",
+      "ACH-000035",
+      "ACH-000038",
+      "ACH-000040",
+      "ACH-000042",
+      "ACH-000044",
+      "ACH-000045",
+      "ACH-000046",
+      "ACH-000048",
+      "ACH-000050",
+      "ACH-000053",
+      "ACH-000055",
+      "ACH-000060",
+      "ACH-000062",
+      "ACH-000065",
+      "ACH-000067",
+      "ACH-000072",
+      "ACH-000075",
+      "ACH-000085",
+      "ACH-000089",
+      "ACH-000091",
+      "ACH-000093",
+      "ACH-000096",
+      "ACH-000097",
+      "ACH-000103",
+      "ACH-000111",
+      "ACH-000116",
+      "ACH-000117",
+      "ACH-000123",
+      "ACH-000159",
+      "ACH-000171",
+      "ACH-000189",
+      "ACH-000202",
+      "ACH-000219",
+      "ACH-000236",
+      "ACH-000249",
+      "ACH-000274",
+      "ACH-000304",
+      "ACH-000322",
+      "ACH-000348"
+    ],
+    "growthPatternCounts": {
+      "Adherent": 43,
+      "Mixed": 5,
+      "Suspension": 12
+    },
+    "sampleOriginCounts": {
+      "Metastatic": 20,
+      "Primary": 38,
+      "Unknown": 2
+    },
+    "minimumSelectedVariance": 9.0642854201,
+    "maximumSelectedVariance": 18.6529355831,
+    "minimumZScore": -2.37885875,
+    "maximumZScore": 2.9862393,
+    "rowCuts": [
+      24,
+      42,
+      52
+    ],
+    "columnCuts": [
+      29,
+      36,
+      41,
+      46,
+      53
+    ],
+    "limitations": [
+      "This is a balanced demonstration subset, not a random or representative cohort.",
+      "Distinct source PatientIDs avoid repeated source tissue samples; this does not establish unrelated donors or resolve cell-line identity controversies.",
+      "Source measurements are already log2(TPM+1); no second logarithm or batch correction is applied.",
+      "All columns sharing an Entrez ID are excluded rather than arbitrarily choosing an alias.",
+      "Source symbols and protein-coding classifications are retained without annotation updates.",
+      "Gene selection uses variance within the selected panel, before standardization.",
+      "Four sample and six gene clusters are display cuts, not validated cancer classes.",
+      "Growth pattern and primary/metastatic origin are source annotations, not measurements made alongside this RNA-seq experiment."
+    ]
+  },
+  "upstreamRelease": {
+    "title": "DepMap 24Q4 Public",
+    "creator": "Broad DepMap",
+    "version": 1,
+    "doi": "10.25452/figshare.plus.27993248.v1",
+    "url": "https://plus.figshare.com/articles/dataset/DepMap_24Q4_Public/27993248/1",
+    "publishedDate": "2024-12-10",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseReviewed": "2026-10-15",
+    "metadataUrl": "https://api.figshare.com/v2/articles/27993248/versions/1"
+  },
+  "distribution": {
+    "baseUrl": "https://data.genomespy.app/datasets/depmap-cell-line-rna-seq/v1/",
+    "artifacts": {
+      "output/NOTICE.txt": {
+        "fileSizeBytes": 623,
+        "sha256": "8fd7cdaee40f209c8c4e7e4ae0621f3d1f12fc39b21a29620f34de9cbf33ff11"
+      },
+      "output/cell-line-tree.json": {
+        "fileSizeBytes": 14440,
+        "sha256": "ce0a0e1eaf2d0ef8337f242dcfbdb310bd37272e81597617ff9083fb909cafa7"
+      },
+      "output/cell-lines.csv": {
+        "fileSizeBytes": 6343,
+        "sha256": "0b236702dc3b3983e95215ac4165cad2ead2eda55502f266a722d2f2a67c0d26"
+      },
+      "output/expression-zscores.csv": {
+        "fileSizeBytes": 51307,
+        "sha256": "987e9bc4d7c5eac749a668c9465534eb486dabd43af2e248c97d4103ed73f899"
+      },
+      "output/gene-tree.json": {
+        "fileSizeBytes": 17242,
+        "sha256": "191da04c166569735a79450bb968d3a023badb964e27539c3b8b8cfd43a3926c"
+      },
+      "output/genes.csv": {
+        "fileSizeBytes": 4283,
+        "sha256": "71553f76abae1945cab3c10842f9fbd6ddca3c1535f8e7eaf05f22f62cf3964e"
+      },
+      "output/heatmap-layout.json": {
+        "fileSizeBytes": 334,
+        "sha256": "93532c513bbf4a57953ac901ce0572b1adf0de969f6beed6332a5e645518260b"
+      }
+    }
+  },
+  "prototypeValidation": {
+    "spec": "specs/heatmap.json",
+    "specSha256": "b989c16da7c1b5874d9d1b111a27cd71e2126d60d804315c8142ca5f3ec9df8b",
+    "genomeSpyVersion": "1.1.1",
+    "genomeSpyGitCommit": "8277ae6ff8d8c22976de97ae8fc8024053df1f83",
+    "genomeSpyBranch": "master",
+    "currentCoreSchema": "passed",
+    "browserRenderedCellCount": 4320,
+    "browserSampleDendrogramEdges": 118,
+    "browserGeneDendrogramEdges": 142,
+    "browserAnnotationColumnCount": 3,
+    "browserAnnotationCellCount": 180,
+    "browserSampleLabelCount": 60,
+    "browserGeneLabelCount": 72,
+    "allDataSourcesComplete": true,
+    "svgExportWarnings": [],
+    "navigationCheck": "Zoomed featureColumns to [15,59] and sampleRows to [8,48], checked 2021 cells and 43 rows per annotation strip, then restored [0,72] and [0,60]. Both dendrograms and all annotation strips remain aligned.",
+    "maximumLeafAlignmentErrorPixels": 0.05,
+    "maximumAnnotationAlignmentErrorPixels": 0,
+    "cellPickingMetadataVerified": true,
+    "annotationPickingMetadataVerified": true,
+    "visibleCellTooltipVerified": true,
+    "visibleAnnotationTooltipVerified": true,
+    "tooltipExample": "OV56 / ACH-000091 / SRGN: gene z score 1.46; reconstructed log2(TPM + 1) 8.463. Annotation tooltip includes cancer subtype, growth pattern and primary/metastatic origin.",
+    "browserBottomCollectedLegendCount": 4,
+    "browserRightLegendCount": 0,
+    "compactLegendLayoutCheck": "At a 700 x 800 in-app browser viewport, all four collected legends fit in one horizontal row below gene labels and rotated native annotation titles. Growth pattern and sample origin use one vertical column each. The temporary viewport override was reset.",
+    "browserBottomMetadataTitleCount": 3,
+    "metadataTitleGapBelowMatrixPixels": 8,
+    "maximumMetadataTitleCenterErrorPixels": 0,
+    "cellLineLabelWidthPixels": 70,
+    "longestCellLineLabelAtNinePixels": {
+      "text": "MDA-MB-134-VI",
+      "widthPixels": 66.0103
+    },
+    "gradientLegendLengthPixels": 110
+  },
+  "repositoryValidation": {
+    "uvSyncLocked": "passed",
+    "ruffCheck": "passed",
+    "ruffFormatCheck": "passed",
+    "mypy": "passed",
+    "pytest": {
+      "passed": 73
+    },
+    "recipeSyntheticTests": {
+      "passed": 11
+    },
+    "recipeVerifyOnly": "passed",
+    "scopedRepositoryContract": "passed",
+    "fullRepositoryContract": "Blocked by existing unrelated recipe encode-a549-dexamethasone-grch38 missing README.md, RIGHTS.md and provenance.json."
+  }
+}

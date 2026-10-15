@@ -24,6 +24,7 @@ Reproducible wrangling scripts and provenance for datasets used in
 | [`encode-h3k27ac-chip-seq-grch38`](recipes/encode-h3k27ac-chip-seq-grch38/) | Multi-file H3K27ac ChIP-seq integration fixture | GRCh38 | SampleView-driven BigWig tracks |
 | [`encode-mouse-fetal-development-mm10`](recipes/encode-mouse-fetal-development-mm10/) | Tissue-specific regulatory activity during mouse fetal development | mm10 | Regional H3K27ac, expression metadata, genes, elements, and bookmark tour |
 | [`mcca-cell-line-atlas-mm10`](recipes/mcca-cell-line-atlas-mm10/) | Mouse cancer cell-line multi-omics atlas | mm10 | Metadata, copy ratios, mutations, expression, genes, and bookmark tour |
+| [`depmap-cell-line-rna-seq`](recipes/depmap-cell-line-rna-seq/) | DepMap 24Q4 expression: 60 cell lines and 72 variable genes | Categorical display | Heatmap, both dendrograms, and cell-line annotations |
 
 ## How recipes work
 
