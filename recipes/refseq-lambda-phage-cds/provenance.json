@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "releaseId": "v1",
+  "recipeId": "refseq-lambda-phage-cds",
+  "distribution": {
+    "baseUrl": "https://data.genomespy.app/datasets/refseq-lambda-phage-cds/v1/",
+    "artifacts": {
+      "output/lambda-cds.json": {
+        "fileSizeBytes": 15591,
+        "sha256": "cd58f63c6ee278775c1ee2023b3b04c29a79fdac2f6a95d30d2da8c020e79e64"
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "refseq-nc-001416-2023-01-11",
+      "accession": "NC_001416.1",
+      "recordDate": "2023-01-11",
+      "recordStatus": "PROVISIONAL REFSEQ",
+      "derivedFrom": "J02459",
+      "referenceUrl": "https://www.ncbi.nlm.nih.gov/nuccore/NC_001416.1",
+      "url": "https://raw.githubusercontent.com/satoshikawato/gbdraw/9fdab5f4d1335ab1f9cdb55043156659ee3ead43/gbdraw/web/tutorial-data/lambda/NC_001416.gb",
+      "filename": "NC_001416.gb",
+      "fileSizeBytes": 176723,
+      "sha256": "4b76b8bacc8026aac3f19a4a915f4ac772ad61e7ec18f0e2cc859229f95a66e7",
+      "snapshotCommit": "9fdab5f4d1335ab1f9cdb55043156659ee3ead43",
+      "snapshotGitBlobSha1": "1391620b5637232f68856aa068ba036eac2c71c1",
+      "selectionRationale": "The pinned lambda tutorial fixture matches the requested gene map's annotation snapshot; the source accession alone does not pin changing annotations."
+    }
+  ],
+  "parameters": {
+    "featureType": "CDS",
+    "referenceLength": 48502,
+    "coordinateSystem": "zero-based inclusive start, exclusive end",
+    "sort": ["start", "end", "locusTag"],
+    "transformations": [
+      "Retain every CDS and preserve source overlaps and strand.",
+      "Subtract one from GenBank starts and retain inclusive ends as exclusive ends.",
+      "Normalize wrapped qualifier whitespace; retain missing gene symbols as empty strings.",
+      "Add chrom using the versioned reference accession; omit sequence and translations."
+    ]
+  },
+  "tools": {
+    "python": "3.12.13",
+    "uv": "0.10.8",
+    "dependencies": "Python standard library only"
+  },
+  "outputs": {
+    "codingSequences": {
+      "path": "output/lambda-cds.json",
+      "fileSizeBytes": 15591,
+      "sha256": "cd58f63c6ee278775c1ee2023b3b04c29a79fdac2f6a95d30d2da8c020e79e64",
+      "recordCount": 73,
+      "fields": [
+        "chrom",
+        "start",
+        "end",
+        "strand",
+        "gene",
+        "product",
+        "locusTag",
+        "proteinId"
+      ]
+    }
+  },
+  "validation": {
+    "recordCount": 73,
+    "uniqueLocusTags": 73,
+    "strandCounts": { "+": 47, "-": 26 },
+    "missingGeneSymbols": 4,
+    "overlapBases": { "G/T": 19, "T/H": 8 }
+  },
+  "limitations": [
+    "Pinned provisional annotation snapshot, not a current reannotation.",
+    "Contiguous and complemented CDS locations only; compound and partial locations are unsupported."
+  ],
+  "authorship": "Recipe scripts, prose, and GenomeSpy specification are original Codex-assisted work from the local prototype; no upstream gbdraw code or artwork is incorporated."
+}

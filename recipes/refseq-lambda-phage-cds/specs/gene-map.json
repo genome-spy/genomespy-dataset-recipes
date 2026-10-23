@@ -1,0 +1,414 @@
+{
+  "$schema": "https://unpkg.com/@genome-spy/core/dist/schema.json",
+  "name": "lambda",
+  "description": "Lambda phage RefSeq CDS map with strand-directed arrows and measured product labels stacked using pileup.",
+  "width": "container",
+  "height": 630,
+  "padding": {
+    "top": 20,
+    "right": 25,
+    "bottom": 12,
+    "left": 25
+  },
+  "background": "white",
+  "params": [
+    {
+      "name": "labelFontSize",
+      "value": 12
+    },
+    {
+      "name": "laneStep",
+      "value": 20
+    },
+    {
+      "name": "labelGap",
+      "value": 8
+    },
+    {
+      "name": "underlineClearance",
+      "value": 4
+    },
+    {
+      "name": "backboneY",
+      "value": 36
+    },
+    {
+      "name": "pixelsPerBase",
+      "expr": "width * abs(scale('x', 1) - scale('x', 0))"
+    }
+  ],
+  "data": {
+    "url": "../output/lambda-cds.json"
+  },
+  "transform": [
+    {
+      "type": "formula",
+      "description": "Anchor labels and leaders at the gene midpoint.",
+      "expr": "(datum.start + datum.end) / 2",
+      "as": "mid"
+    },
+    {
+      "type": "formula",
+      "expr": "datum.start + 1",
+      "as": "start1"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "start",
+      "type": "index",
+      "band": 0,
+      "scale": {
+        "name": "genome",
+        "domain": [5000, 32000],
+        "zoom": { "extent": [0, 48501] }
+      },
+      "axis": {
+        "title": "Genome position (bp)",
+        "tickCount": 10,
+        "extraValues": [0],
+        "grid": false,
+        "domainColor": "#222222",
+        "domainWidth": 1.5,
+        "tickColor": "#222222",
+        "tickSize": 6,
+        "labelFontSize": 13,
+        "labelPadding": 7,
+        "titleFontSize": 13
+      }
+    }
+  },
+  "layer": [
+    {
+      "name": "backbone",
+      "data": {
+        "values": [{}]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#d0d0d0",
+        "size": 3,
+        "tooltip": null
+      },
+      "encoding": {
+        "x": {
+          "datum": 0,
+          "type": "index",
+          "band": 0
+        },
+        "x2": {
+          "datum": 48502,
+          "band": 0
+        },
+        "y": {
+          "value": {
+            "expr": "backboneY / height"
+          }
+        }
+      }
+    },
+    {
+      "name": "geneArrows",
+      "zindex": 1,
+      "mark": {
+        "type": "arrow",
+        "size": 19.6,
+        "headWidth": 1,
+        "headAngle": 56,
+        "headPlacement": "inside",
+        "minStemLength": 0,
+        "fill": "#55b9e9",
+        "stroke": "#8b8b8b",
+        "strokeWidth": 1,
+        "clip": true
+      },
+      "encoding": {
+        "x2": {
+          "field": "end",
+          "band": 0
+        },
+        "y": {
+          "value": {
+            "expr": "backboneY / height"
+          }
+        },
+        "yOffset": {
+          "expr": "datum.strand === '+' ? -15 : 15",
+          "type": "quantitative",
+          "scale": null
+        },
+        "direction": {
+          "field": "strand",
+          "type": "nominal",
+          "scale": {
+            "domain": ["+", "-"],
+            "range": ["forward", "reverse"]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "product",
+            "title": "Product"
+          },
+          {
+            "field": "gene",
+            "title": "Gene"
+          },
+          {
+            "field": "locusTag",
+            "title": "Locus tag"
+          },
+          {
+            "field": "start1",
+            "title": "Start (1-based)",
+            "format": ",d"
+          },
+          {
+            "field": "end",
+            "title": "End (inclusive)",
+            "format": ",d"
+          },
+          {
+            "field": "strand",
+            "title": "Strand"
+          },
+          {
+            "field": "proteinId",
+            "title": "Protein"
+          }
+        ]
+      }
+    },
+    {
+      "name": "productLabels",
+      "description": "Stack product labels using their measured widths at the current zoom level.",
+      "transform": [
+        {
+          "type": "measureText",
+          "description": "Measure label widths using the same font and size as the text marks.",
+          "field": "product",
+          "fontSize": {
+            "expr": "labelFontSize"
+          },
+          "font": "Lato",
+          "as": "labelWidth"
+        },
+        {
+          "type": "collect",
+          "description": "Cache measurements so zooming and resizing replay only the layout steps below."
+        },
+        {
+          "type": "filter",
+          "description": "Label only genes whose midpoint is visible.",
+          "expr": "datum.mid >= invert('x', 0) && datum.mid <= invert('x', 1)"
+        },
+        {
+          "type": "formula",
+          "expr": "clamp(width * scale('x', datum.mid) + (datum.mid - floor(datum.mid)) * pixelsPerBase - datum.labelWidth / 2, 0, width - datum.labelWidth)",
+          "description": "Clamp actual label bounds around the exact gene midpoint; keep spacing out of clamping and flushed starts exactly zero.",
+          "as": "labelStart"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.labelStart + datum.labelWidth + labelGap",
+          "description": "Add the gap after clamping, extending only the interval used for collision detection.",
+          "as": "labelEnd"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.labelStart + datum.labelWidth / 2 - width * scale('x', datum.mid)",
+          "description": "Position the label center relative to its genomic anchor using only pixel offsets.",
+          "as": "labelOffset"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": ["labelStart", "mid", "locusTag"],
+            "order": ["ascending", "ascending", "ascending"]
+          },
+          "description": "Sort occupied starts for pileup; break ties by genomic position and ID to keep flushed labels in stable order."
+        },
+        {
+          "type": "pileup",
+          "description": "Assign collision-free label rows using pixel intervals that already include spacing.",
+          "start": "labelStart",
+          "end": "labelEnd",
+          "spacing": 0,
+          "as": "lane"
+        }
+      ],
+      "encoding": {
+        "y": {
+          "value": {
+            "expr": "backboneY / height"
+          }
+        },
+        "yOffset": {
+          "expr": "-65 - datum.lane * laneStep",
+          "type": "quantitative",
+          "scale": null
+        }
+      },
+      "layer": [
+        {
+          "name": "labelLeaders",
+          "mark": {
+            "type": "rule",
+            "color": "#929292",
+            "size": 0.8,
+            "tooltip": null
+          },
+          "encoding": {
+            "x": {
+              "field": "mid",
+              "type": "index",
+              "band": 0
+            },
+            "xOffset": {
+              "expr": "(datum.mid - floor(datum.mid)) * pixelsPerBase",
+              "type": "quantitative",
+              "scale": null
+            },
+            "y2": {
+              "value": {
+                "expr": "backboneY / height"
+              }
+            },
+            "y2Offset": {
+              "expr": "datum.strand === '+' ? -15 : 15"
+            }
+          }
+        },
+        {
+          "name": "labelBackgrounds",
+          "mark": {
+            "type": "rect",
+            "fill": "white",
+            "tooltip": null
+          },
+          "encoding": {
+            "x": {
+              "field": "mid",
+              "type": "index",
+              "band": 0
+            },
+            "x2": {
+              "field": "mid",
+              "band": 0
+            },
+            "xOffset": {
+              "expr": "datum.labelOffset - (datum.labelWidth + labelGap) / 2",
+              "type": "quantitative",
+              "scale": null
+            },
+            "x2Offset": {
+              "expr": "datum.labelOffset + (datum.labelWidth + labelGap) / 2"
+            },
+            "yOffset": {
+              "expr": "-65 - datum.lane * laneStep + underlineClearance",
+              "type": "quantitative",
+              "scale": null
+            },
+            "y2": {
+              "value": {
+                "expr": "backboneY / height"
+              }
+            },
+            "y2Offset": {
+              "expr": "-69 - datum.lane * laneStep - labelFontSize"
+            }
+          }
+        },
+        {
+          "name": "labelConnectors",
+          "description": "Restore only the owning leader across the white clearance below its underline. The extra pixel overlaps the long leader beyond the mask.",
+          "mark": {
+            "type": "rule",
+            "color": "#929292",
+            "size": 0.8,
+            "tooltip": null
+          },
+          "encoding": {
+            "x": {
+              "field": "mid",
+              "type": "index",
+              "band": 0
+            },
+            "xOffset": {
+              "expr": "(datum.mid - floor(datum.mid)) * pixelsPerBase",
+              "type": "quantitative",
+              "scale": null
+            },
+            "y2": {
+              "value": {
+                "expr": "backboneY / height"
+              }
+            },
+            "y2Offset": {
+              "expr": "-65 - datum.lane * laneStep + underlineClearance + 1"
+            }
+          }
+        },
+        {
+          "name": "labelUnderlines",
+          "mark": {
+            "type": "rule",
+            "color": "#929292",
+            "size": 0.8,
+            "tooltip": null
+          },
+          "encoding": {
+            "x": {
+              "field": "mid",
+              "type": "index",
+              "band": 0
+            },
+            "x2": {
+              "field": "mid",
+              "band": 0
+            },
+            "xOffset": {
+              "expr": "datum.labelOffset - datum.labelWidth / 2",
+              "type": "quantitative",
+              "scale": null
+            },
+            "x2Offset": {
+              "expr": "datum.labelOffset + datum.labelWidth / 2"
+            }
+          }
+        },
+        {
+          "name": "labelText",
+          "mark": {
+            "type": "text",
+            "font": "Lato",
+            "size": {
+              "expr": "labelFontSize"
+            },
+            "align": "center",
+            "baseline": "bottom",
+            "dy": -4,
+            "color": "#171717",
+            "clip": true,
+            "tooltip": null
+          },
+          "encoding": {
+            "x": {
+              "field": "mid",
+              "type": "index",
+              "band": 0
+            },
+            "xOffset": {
+              "field": "labelOffset",
+              "type": "quantitative",
+              "scale": null
+            },
+            "text": {
+              "field": "product"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

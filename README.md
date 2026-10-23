@@ -25,6 +25,7 @@ Reproducible wrangling scripts and provenance for datasets used in
 | [`encode-mouse-fetal-development-mm10`](recipes/encode-mouse-fetal-development-mm10/) | Tissue-specific regulatory activity during mouse fetal development | mm10 | Regional H3K27ac, expression metadata, genes, elements, and bookmark tour |
 | [`mcca-cell-line-atlas-mm10`](recipes/mcca-cell-line-atlas-mm10/) | Mouse cancer cell-line multi-omics atlas | mm10 | Metadata, copy ratios, mutations, expression, genes, and bookmark tour |
 | [`depmap-cell-line-rna-seq`](recipes/depmap-cell-line-rna-seq/) | DepMap 24Q4 expression: 60 cell lines and 72 variable genes | Categorical display | Heatmap, both dendrograms, and cell-line annotations |
+| [`refseq-lambda-phage-cds`](recipes/refseq-lambda-phage-cds/) | GenBank CDS annotations normalized for a compact phage genome | NC_001416.1 | Strand-directed gene map with piled-up product labels |
 
 ## How recipes work
 
