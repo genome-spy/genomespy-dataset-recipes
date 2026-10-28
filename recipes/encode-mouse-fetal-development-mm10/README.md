@@ -214,12 +214,12 @@ and then `validate_figwig.py` with the commands above. The replacement retains
 the same filename and track identities.
 
 This variant requires the local GenomeSpy `experiment/figwig-integration` build
-and its unpublished JavaScript reader; the CDN App used by `specs/index.html`
-does not support it. From that GenomeSpy checkout, install the reader using
-your local `figwig-js` checkout and start the App:
+with its `@genome-spy/figwig` npm dependency; the CDN App used by `specs/index.html`
+does not support it. From that GenomeSpy checkout, install dependencies normally
+and start the App:
 
 ```bash
-node scripts/setupFigwigExperiment.mjs /path/to/figwig-js
+npm ci
 npm start
 ```
 
