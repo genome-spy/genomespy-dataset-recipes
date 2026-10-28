@@ -172,6 +172,79 @@ tissue → stage, and sorts by replicate at mEN886. Source table rows are ordere
 tissue → chronological stage → biological replicate, which is the default
 full-panel order.
 
+## Experimental Figwig variant
+
+A local experiment combines the 24 regional H3K27ac BigWigs into one
+[Figwig](https://github.com/genome-spy/figwig-js) file. Track names match
+`sampleId`, and the App selects tracks reactively through `visibleSamples`.
+The original BigWig specifications remain available for comparison; the Figwig
+variant uses the same sample metadata, six bookmarks and brush-derived plots.
+
+After the standard preparation step, run these commands from the recipe
+repository:
+
+```bash
+uv run --locked --script \
+  recipes/encode-mouse-fetal-development-mm10/scripts/prepare_figwig.py
+uv run --locked --script \
+  recipes/encode-mouse-fetal-development-mm10/scripts/validate_figwig.py
+```
+
+The converter reads the existing `samples.tsv` and regional BigWigs in sample
+order, embeds every `samples.tsv` column as a per-track attribute, and produces
+`output/figwig/h3k27ac.fw`. This includes row labels, sample and assay provenance,
+and all RNA expression values. Original dotted column names are preserved.
+Expression values, embryonic age and replicate counts are embedded as JSON
+numbers; identifiers and technical run labels such as `1_1` remain strings.
+The existing tissue, stage, replicate and accession aliases are retained too.
+The App obtains sample identities, row labels and typed attributes from its
+`fetal-tissues` Figwig metadata source. Identity and metadata loading reuse the
+cached file header. The separate `samples.tsv` table remains a conversion input
+and serves the original BigWig variant.
+
+The converter uses Python Figwig 0.2.0, eight tracks per group, 16384-base tiles,
+four zoom levels and NaN for missing bases. Typed track records are passed to
+the pinned package's conversion helper because its TSV command accepts only string
+attributes. The resulting file is about 85.6 MiB, 19.4% smaller than
+the combined regional BigWigs. Metadata, conversion reports and numerical
+validation results stay in the ignored `output/figwig/` directory. An existing
+`.fw` output is not overwritten unless `--replace` is supplied. To add complete
+metadata to an existing local conversion, rerun `prepare_figwig.py --replace`
+and then `validate_figwig.py` with the commands above. The replacement retains
+the same filename and track identities.
+
+This variant requires the local GenomeSpy `experiment/figwig-integration` build
+and its unpublished JavaScript reader; the CDN App used by `specs/index.html`
+does not support it. From that GenomeSpy checkout, install the reader using
+your local `figwig-js` checkout and start the App:
+
+```bash
+node scripts/setupFigwigExperiment.mjs /path/to/figwig-js
+npm start
+```
+
+Open the separate experimental root specification:
+
+```text
+http://localhost:8080/?spec=private/genomespy-dataset-recipes/recipes/encode-mouse-fetal-development-mm10/specs/spec-figwig.json
+```
+
+The file stores missing bases as NaN, distinct from measured zeros. The signal
+specification selects `mode: "fast"` to enable summary-based broad and
+whole-genome overviews. At coarse resolutions it uses rounded stored tile and
+zoom summaries, with missing bases contributing zero to the mean. These bins
+can dilute signal across gaps or show zero where no observations exist. Below
+the tile resolution, fast mode reads exact values and averages observed bases.
+
+Brush-derived summaries use the loaded signal resolution and may therefore be
+approximate in fast mode. Set `mode: "exact"` to use means over observed bases
+at every resolution; this is the source's default mode and requires reading raw
+chunks across the requested span. Coarse bin boundaries can also differ from
+BigWig. The numerical validation above checks exact values and observed-base
+means against the original regional BigWigs, including missing positions and
+genuine zeros. The experimental Figwig file is a local derivative outside the
+published `v4` artifact set.
+
 ## Interpretation and limitations
 
 The visualization is a curated four-region example, not a genome-wide atlas.
