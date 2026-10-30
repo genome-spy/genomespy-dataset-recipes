@@ -36,6 +36,9 @@ SHA256 = re.compile(r"^[0-9a-f]{64}$")
 RECIPE_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 RELEASE_ID = re.compile(r"^v[1-9][0-9]*$")
 PUT_OBJECT_LIMIT = 5_000_000_000
+MULTIPART_PART_SIZE = 64 * 1024 * 1024
+MULTIPART_MAX_PARTS = 10_000
+MULTIPART_MAX_PART_SIZE = 5 * 1024**3
 CACHE_CONTROL = "public,max-age=31536000,immutable"
 DEFAULT_CORS_ORIGIN = "https://genomespy.app"
 DEFAULT_CONFIG_PATH = ROOT / ".genomespy-publish.toml"
@@ -730,6 +733,19 @@ def compare_remote(head: dict[str, Any] | None, artifact: Artifact) -> RemoteSta
     return RemoteState("matching")
 
 
+def object_metadata(release: Release, artifact: Artifact) -> str:
+    """Use the same immutable identity for single-request and multipart uploads."""
+
+    return ",".join(
+        (
+            f"sha256={artifact.sha256}",
+            f"recipe-id={release.recipe_id}",
+            f"release-id={release.release_id}",
+            f"recipe-commit={release.git_commit}",
+        )
+    )
+
+
 def put_object_arguments(
     aws: AwsCli,
     bucket: str,
@@ -739,14 +755,6 @@ def put_object_arguments(
     """Build a conditional, checksummed immutable PutObject operation."""
 
     checksum = base64.b64encode(bytes.fromhex(artifact.sha256)).decode("ascii")
-    metadata = ",".join(
-        (
-            f"sha256={artifact.sha256}",
-            f"recipe-id={release.recipe_id}",
-            f"release-id={release.release_id}",
-            f"recipe-commit={release.git_commit}",
-        )
-    )
     return aws.command(
         "s3api",
         "put-object",
@@ -761,13 +769,150 @@ def put_object_arguments(
         "--cache-control",
         CACHE_CONTROL,
         "--metadata",
-        metadata,
+        object_metadata(release, artifact),
         "--checksum-sha256",
         checksum,
         "--if-none-match",
         "*",
         *aws.owner_arguments(),
     )
+
+
+def abort_multipart(aws: AwsCli, arguments: tuple[str, ...]) -> None:
+    """Clean up an unfinished upload without masking the original failure."""
+
+    try:
+        result = aws.call("s3api", "abort-multipart-upload", *arguments, check=False)
+        if result.returncode == 0 or "NoSuchUpload" in result.stderr:
+            return
+        message = result.stderr.strip() or result.stdout.strip()
+    except PublicationError as error:
+        message = str(error)
+    print(
+        f"warning: could not abort multipart upload {' '.join(arguments)}: {message}",
+        file=sys.stderr,
+    )
+
+
+def upload_multipart(
+    aws: AwsCli, bucket: str, release: Release, artifact: Artifact
+) -> subprocess.CompletedProcess[str]:
+    """Stream checksummed parts and complete only if the object is still absent."""
+
+    part_size = max(
+        MULTIPART_PART_SIZE,
+        (artifact.file_size_bytes + MULTIPART_MAX_PARTS - 1) // MULTIPART_MAX_PARTS,
+    )
+    if part_size > MULTIPART_MAX_PART_SIZE:
+        raise PublicationError(f"{artifact.relative_path} exceeds multipart capacity")
+    target = ("--bucket", bucket, "--key", artifact.key, *aws.owner_arguments())
+    with (
+        tempfile.TemporaryDirectory(prefix="genomespy-multipart-") as temporary,
+        artifact.local_path.open("rb") as source,
+    ):
+        response = aws.json(
+            "s3api",
+            "create-multipart-upload",
+            *target,
+            "--content-type",
+            artifact.content_type,
+            "--cache-control",
+            CACHE_CONTROL,
+            "--metadata",
+            object_metadata(release, artifact),
+            "--checksum-algorithm",
+            "SHA256",
+            "--checksum-type",
+            "COMPOSITE",
+        )
+        upload_id = response.get("UploadId")
+        if not isinstance(upload_id, str) or not upload_id:
+            raise PublicationError("CreateMultipartUpload returned no upload ID")
+        upload = (*target, "--upload-id", upload_id)
+        completed = False
+        try:
+            staging = Path(temporary)
+            part_path = staging / "part"
+            parts: list[dict[str, Any]] = []
+            full_checksum = hashlib.sha256()
+            composite_checksum = hashlib.sha256()
+            sent = 0
+            while sent < artifact.file_size_bytes:
+                remaining = min(part_size, artifact.file_size_bytes - sent)
+                part_checksum = hashlib.sha256()
+                with part_path.open("wb") as destination:
+                    while remaining:
+                        chunk = source.read(min(remaining, 1024 * 1024))
+                        if not chunk:
+                            raise PublicationError(
+                                f"size changed during upload: {artifact.relative_path}"
+                            )
+                        destination.write(chunk)
+                        part_checksum.update(chunk)
+                        full_checksum.update(chunk)
+                        remaining -= len(chunk)
+                        sent += len(chunk)
+                checksum = base64.b64encode(part_checksum.digest()).decode("ascii")
+                number = len(parts) + 1
+                print(
+                    f"    part {number}: {sent}/{artifact.file_size_bytes} bytes",
+                    flush=True,
+                )
+                part = aws.json(
+                    "s3api",
+                    "upload-part",
+                    *upload,
+                    "--part-number",
+                    str(number),
+                    "--body",
+                    str(part_path),
+                    "--checksum-sha256",
+                    checksum,
+                )
+                etag = part.get("ETag")
+                if (
+                    not isinstance(etag, str)
+                    or not etag
+                    or part.get("ChecksumSHA256") != checksum
+                ):
+                    raise PublicationError(
+                        f"invalid UploadPart response for part {number}"
+                    )
+                parts.append(
+                    {"ETag": etag, "PartNumber": number, "ChecksumSHA256": checksum}
+                )
+                composite_checksum.update(part_checksum.digest())
+            if source.read(1) or full_checksum.hexdigest() != artifact.sha256:
+                raise PublicationError(
+                    f"local file changed during upload: {artifact.relative_path}"
+                )
+            manifest_path = staging / "parts.json"
+            manifest_path.write_text(json.dumps({"Parts": parts}), encoding="utf-8")
+            checksum = (
+                base64.b64encode(composite_checksum.digest()).decode("ascii")
+                + f"-{len(parts)}"
+            )
+            result = aws.call(
+                "s3api",
+                "complete-multipart-upload",
+                *upload,
+                "--multipart-upload",
+                f"file://{manifest_path}",
+                "--checksum-sha256",
+                checksum,
+                "--checksum-type",
+                "COMPOSITE",
+                "--mpu-object-size",
+                str(artifact.file_size_bytes),
+                "--if-none-match",
+                "*",
+                check=False,
+            )
+            completed = result.returncode == 0
+            return result
+        finally:
+            if not completed:
+                abort_multipart(aws, upload)
 
 
 def upload_object(
@@ -779,10 +924,9 @@ def upload_object(
     """Upload one absent object without ever replacing an existing key."""
 
     if artifact.file_size_bytes > PUT_OBJECT_LIMIT:
-        raise PublicationError(
-            f"{artifact.relative_path} exceeds S3's 5 GB single-PUT limit"
-        )
-    result = run(put_object_arguments(aws, bucket, release, artifact), check=False)
+        result = upload_multipart(aws, bucket, release, artifact)
+    else:
+        result = run(put_object_arguments(aws, bucket, release, artifact), check=False)
     if result.returncode == 0:
         return
     # A concurrent publisher may have won the conditional write. Accept it only

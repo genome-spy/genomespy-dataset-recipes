@@ -1,6 +1,8 @@
+import base64
 import hashlib
 import json
 import subprocess
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -465,3 +467,295 @@ def test_rejects_unsafe_recipe_and_release_ids() -> None:
             "example",
             "../",
         )
+
+
+class MultipartAws(publish.AwsCli):
+    """Emulate multipart responses while capturing the actual bytes sent."""
+
+    def __init__(self) -> None:
+        super().__init__("publisher", "eu-north-1", "123456789012")
+        self.calls: list[tuple[str, ...]] = []
+        self.bodies: list[bytes] = []
+        self.manifest: dict[str, object] = {}
+        self.fail_at = ""
+        self.abort_fails = False
+        self.remote: dict[str, object] = {}
+
+    def call(
+        self, *arguments: str, check: bool = True
+    ) -> subprocess.CompletedProcess[str]:
+        self.calls.append(arguments)
+        operation = arguments[1]
+        response: dict[str, object] = {}
+        if operation == self.fail_at or (
+            operation == "abort-multipart-upload" and self.abort_fails
+        ):
+            if check:
+                raise publish.PublicationError(f"simulated {operation} failure")
+            return subprocess.CompletedProcess(list(arguments), 1, "", "failed")
+        if operation == "create-multipart-upload":
+            response = {"UploadId": "upload-123"}
+        elif operation == "upload-part":
+            body = Path(arguments[arguments.index("--body") + 1]).read_bytes()
+            self.bodies.append(body)
+            checksum = base64.b64encode(hashlib.sha256(body).digest()).decode()
+            assert arguments[arguments.index("--checksum-sha256") + 1] == checksum
+            response = {
+                "ETag": f'"part-{len(self.bodies)}"',
+                "ChecksumSHA256": checksum,
+            }
+        elif operation == "complete-multipart-upload":
+            uri = arguments[arguments.index("--multipart-upload") + 1]
+            self.manifest = json.loads(Path(uri.removeprefix("file://")).read_text())
+        elif operation == "head-object":
+            response = self.remote
+        else:
+            assert operation == "abort-multipart-upload"
+        return subprocess.CompletedProcess(list(arguments), 0, json.dumps(response), "")
+
+
+@pytest.fixture
+def multipart_upload(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> tuple[publish.Artifact, publish.Release, MultipartAws]:
+    # Exercise multipart dispatch and short final parts without gigabyte fixtures.
+    monkeypatch.setattr(publish, "PUT_OBJECT_LIMIT", 4)
+    monkeypatch.setattr(publish, "MULTIPART_PART_SIZE", 3)
+    artifact = make_artifact(tmp_path)
+    release = publish.Release(
+        recipe_id="example",
+        release_id="v1",
+        recipe_dir=tmp_path,
+        base_url="https://data.genomespy.app/datasets/example/v1/",
+        git_commit="a" * 40,
+        artifacts=(artifact,),
+    )
+    return artifact, release, MultipartAws()
+
+
+def test_multipart_preserves_bytes_checksums_identity_and_conditions(
+    multipart_upload: tuple[publish.Artifact, publish.Release, MultipartAws],
+) -> None:
+    artifact, release, aws = multipart_upload
+
+    publish.upload_object(aws, "example-bucket", release, artifact)
+
+    assert aws.bodies == [b"val", b"ue\n", b"1\n"]
+    assert b"".join(aws.bodies) == artifact.local_path.read_bytes()
+    create = aws.calls[0]
+    assert create[1] == "create-multipart-upload"
+    assert create[create.index("--content-type") + 1] == artifact.content_type
+    assert create[create.index("--cache-control") + 1] == publish.CACHE_CONTROL
+    metadata = dict(
+        pair.split("=", 1) for pair in create[create.index("--metadata") + 1].split(",")
+    )
+    assert metadata == {
+        "sha256": artifact.sha256,
+        "recipe-id": "example",
+        "release-id": "v1",
+        "recipe-commit": "a" * 40,
+    }
+    assert create[create.index("--checksum-algorithm") + 1] == "SHA256"
+    assert create[create.index("--checksum-type") + 1] == "COMPOSITE"
+    assert aws.manifest == {
+        "Parts": [
+            {
+                "ETag": f'"part-{number}"',
+                "PartNumber": number,
+                "ChecksumSHA256": base64.b64encode(
+                    hashlib.sha256(body).digest()
+                ).decode(),
+            }
+            for number, body in enumerate(aws.bodies, 1)
+        ]
+    }
+    complete = aws.calls[-1]
+    assert complete[1] == "complete-multipart-upload"
+    assert complete[complete.index("--if-none-match") + 1] == "*"
+    assert complete[complete.index("--mpu-object-size") + 1] == str(
+        artifact.file_size_bytes
+    )
+    composite = hashlib.sha256(b"".join(hashlib.sha256(b).digest() for b in aws.bodies))
+    assert complete[complete.index("--checksum-sha256") + 1] == (
+        base64.b64encode(composite.digest()).decode() + "-3"
+    )
+    for call in aws.calls:
+        assert call[call.index("--expected-bucket-owner") + 1] == "123456789012"
+        assert call[call.index("--bucket") + 1] == "example-bucket"
+        assert call[call.index("--key") + 1] == artifact.key
+        if call[1] != "create-multipart-upload":
+            assert call[call.index("--upload-id") + 1] == "upload-123"
+    assert not Path(
+        complete[complete.index("--multipart-upload") + 1].removeprefix("file://")
+    ).parent.exists()
+
+
+@pytest.mark.parametrize("operation", ["create-multipart-upload", "upload-part"])
+def test_multipart_failure_aborts_only_an_initiated_upload(
+    multipart_upload: tuple[publish.Artifact, publish.Release, MultipartAws],
+    operation: str,
+) -> None:
+    artifact, release, aws = multipart_upload
+    aws.fail_at = operation
+
+    with pytest.raises(publish.PublicationError, match=f"{operation} failure"):
+        publish.upload_object(aws, "example-bucket", release, artifact)
+
+    operations = [call[1] for call in aws.calls]
+    assert "complete-multipart-upload" not in operations
+    assert ("abort-multipart-upload" in operations) == (operation == "upload-part")
+
+
+@pytest.mark.parametrize("change", ["sha256", "shorter", "longer"])
+def test_multipart_rejects_changed_local_bytes_before_completion(
+    multipart_upload: tuple[publish.Artifact, publish.Release, MultipartAws],
+    change: str,
+) -> None:
+    artifact, release, aws = multipart_upload
+    if change == "sha256":
+        artifact = replace(artifact, sha256="0" * 64)
+    else:
+        difference = -1 if change == "shorter" else 1
+        artifact = replace(
+            artifact, file_size_bytes=artifact.file_size_bytes + difference
+        )
+
+    with pytest.raises(publish.PublicationError, match="changed during upload"):
+        publish.upload_object(aws, "example-bucket", release, artifact)
+
+    assert aws.calls[-1][1] == "abort-multipart-upload"
+    assert "complete-multipart-upload" not in [call[1] for call in aws.calls]
+
+
+@pytest.mark.parametrize("matching", [True, False])
+def test_multipart_completion_race_never_overwrites_an_existing_object(
+    multipart_upload: tuple[publish.Artifact, publish.Release, MultipartAws],
+    matching: bool,
+) -> None:
+    artifact, release, aws = multipart_upload
+    aws.fail_at = "complete-multipart-upload"
+    aws.remote = {
+        "ContentLength": artifact.file_size_bytes,
+        "ContentType": artifact.content_type,
+        "CacheControl": publish.CACHE_CONTROL,
+        "Metadata": {"sha256": artifact.sha256 if matching else "0" * 64},
+    }
+
+    if matching:
+        publish.upload_object(aws, "example-bucket", release, artifact)
+    else:
+        with pytest.raises(publish.PublicationError, match="upload failed"):
+            publish.upload_object(aws, "example-bucket", release, artifact)
+
+    assert [call[1] for call in aws.calls][-2:] == [
+        "abort-multipart-upload",
+        "head-object",
+    ]
+    assert sum(call[1] == "complete-multipart-upload" for call in aws.calls) == 1
+
+
+def test_multipart_abort_failure_preserves_the_upload_error(
+    multipart_upload: tuple[publish.Artifact, publish.Release, MultipartAws],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    artifact, release, aws = multipart_upload
+    aws.fail_at = "upload-part"
+    aws.abort_fails = True
+
+    with pytest.raises(publish.PublicationError, match="upload-part failure"):
+        publish.upload_object(aws, "example-bucket", release, artifact)
+
+    assert "could not abort multipart upload" in capsys.readouterr().err
+    assert aws.calls[-1][1] == "abort-multipart-upload"
+
+
+def test_multipart_respects_the_part_count_limit(
+    multipart_upload: tuple[publish.Artifact, publish.Release, MultipartAws],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    artifact, release, aws = multipart_upload
+    monkeypatch.setattr(publish, "MULTIPART_MAX_PARTS", 2)
+
+    publish.upload_object(aws, "example-bucket", release, artifact)
+
+    assert aws.bodies == [b"valu", b"e\n1\n"]
+
+
+def test_multipart_capacity_is_checked_before_contacting_s3(
+    multipart_upload: tuple[publish.Artifact, publish.Release, MultipartAws],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    artifact, release, aws = multipart_upload
+    monkeypatch.setattr(publish, "MULTIPART_MAX_PART_SIZE", 2)
+
+    with pytest.raises(publish.PublicationError, match="exceeds multipart capacity"):
+        publish.upload_object(aws, "example-bucket", release, artifact)
+
+    assert aws.calls == []
+
+
+def test_multipart_interruption_aborts_the_upload(
+    multipart_upload: tuple[publish.Artifact, publish.Release, MultipartAws],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    artifact, release, aws = multipart_upload
+    original = aws.call
+
+    def interrupt(
+        *arguments: str, check: bool = True
+    ) -> subprocess.CompletedProcess[str]:
+        if arguments[1] == "upload-part":
+            raise KeyboardInterrupt
+        return original(*arguments, check=check)
+
+    monkeypatch.setattr(aws, "call", interrupt)
+
+    with pytest.raises(KeyboardInterrupt):
+        publish.upload_object(aws, "example-bucket", release, artifact)
+
+    assert aws.calls[-1][1] == "abort-multipart-upload"
+
+
+def test_multipart_invalid_part_response_aborts_the_upload(
+    multipart_upload: tuple[publish.Artifact, publish.Release, MultipartAws],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    artifact, release, aws = multipart_upload
+    original = aws.json
+
+    def invalid_part(*arguments: str) -> dict[str, object]:
+        response = original(*arguments)
+        if arguments[1] == "upload-part":
+            response["ChecksumSHA256"] = "wrong"
+        return response
+
+    monkeypatch.setattr(aws, "json", invalid_part)
+
+    with pytest.raises(publish.PublicationError, match="invalid UploadPart response"):
+        publish.upload_object(aws, "example-bucket", release, artifact)
+
+    assert aws.calls[-1][1] == "abort-multipart-upload"
+
+
+def test_upload_boundary_keeps_the_single_request_path(
+    multipart_upload: tuple[publish.Artifact, publish.Release, MultipartAws],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    artifact, release, aws = multipart_upload
+    monkeypatch.setattr(publish, "PUT_OBJECT_LIMIT", artifact.file_size_bytes)
+    commands: list[list[str]] = []
+
+    def fake_run(
+        command: list[str], *, check: bool = True
+    ) -> subprocess.CompletedProcess[str]:
+        commands.append(command)
+        return subprocess.CompletedProcess(command, 0, "{}", "")
+
+    monkeypatch.setattr(publish, "run", fake_run)
+
+    publish.upload_object(aws, "example-bucket", release, artifact)
+
+    assert len(commands) == 1
+    assert commands[0][1:3] == ["s3api", "put-object"]
+    assert commands[0][commands[0].index("--if-none-match") + 1] == "*"
+    assert aws.calls == []

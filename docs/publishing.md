@@ -19,8 +19,9 @@ aws sts get-caller-identity --profile genomespy-publisher
 
 The profile configuration and temporary SSO tokens live under `~/.aws/`, not in
 recipe metadata or the repository configuration. The publishing role should
-have only the S3 list, read, and write permissions needed under `datasets/`; it
-does not need `s3:DeleteObject`. Supplying the bucket owner account ID protects
+have only the S3 list, read, and write permissions needed under `datasets/`,
+including `s3:AbortMultipartUpload` to clean up failed large uploads; it does
+not need `s3:DeleteObject`. Supplying the bucket owner account ID protects
 against accidentally targeting a same-named bucket owned by another account.
 
 ## Local targets
@@ -119,9 +120,23 @@ or upload unlisted files from an ignored `output/` directory.
 
 Data objects are uploaded before `README.md` and `provenance.json` sidecars.
 The generated README includes the rights record and the exact recipe commit.
-The current implementation uses conditional single-request uploads and rejects
-an individual artifact larger than 5 GB rather than falling back to an unsafe
-overwrite-capable transfer.
+Artifacts up to 5,000,000,000 bytes use a conditional single-request upload.
+Larger artifacts use multipart uploads, normally in 64 MiB parts, with larger
+parts selected when necessary to stay within S3's 10,000-part limit. Only one
+part is staged on local disk at a time. Each part has a SHA-256 checksum; the
+streamed full-file SHA-256 and size must also match the manifest before
+completion. The full-file SHA-256 remains in object metadata, while S3's native
+multipart checksum is a composite of the part checksums.
+
+Multipart completion uses
+[`If-None-Match: *`](https://docs.aws.amazon.com/cli/latest/reference/s3api/complete-multipart-upload.html)
+to prevent overwriting a key created during the upload. An unfinished upload is
+aborted on failure or interruption. If cleanup fails, the tool reports the
+upload ID and target needed for manual cleanup. A retry starts a new upload;
+uploaded parts are not resumed across invocations. Abrupt process termination
+can bypass cleanup, so a bucket lifecycle rule for incomplete multipart uploads
+is useful. Use an AWS CLI v2 version supporting conditional multipart completion,
+SHA-256 composite checksums and `--mpu-object-size` (tested with 2.35.2).
 
 Artifact symlinks are resolved and checked against the manifest before upload.
 The sibling `example-dataset-wrangling` workspace is trusted automatically for
