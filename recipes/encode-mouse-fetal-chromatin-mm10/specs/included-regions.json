@@ -1,0 +1,39 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/npm/@genome-spy/core/dist/schema.json",
+  "name": "included-regions",
+  "title": {
+    "text": "Available signal",
+    "style": "track-title"
+  },
+  "description": "All 256 tracks retain the complete mm10 chr1. Other chromosomes are outside this extract.",
+  "height": 18,
+  "data": {
+    "url": "../output/regions.tsv"
+  },
+  "mark": {
+    "type": "rect",
+    "color": "#c4daed",
+    "cornerRadius": 2
+  },
+  "encoding": {
+    "x": {
+      "chrom": "chrom",
+      "pos": "start",
+      "type": "locus",
+      "axis": null
+    },
+    "x2": {
+      "chrom": "chrom",
+      "pos": "end"
+    },
+    "search": {
+      "field": "name"
+    },
+    "tooltip": [
+      {
+        "field": "name",
+        "title": "Included region"
+      }
+    ]
+  }
+}
