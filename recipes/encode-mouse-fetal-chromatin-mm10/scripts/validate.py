@@ -2,7 +2,11 @@
 # SPDX-License-Identifier: CC0-1.0
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["figwig==0.2.0", "numpy==2.5.1", "pybigwig==0.3.25"]
+# dependencies = [
+#   "figwig @ git+https://github.com/jmschrei/figwig.git@e900897b1965a6dd734172fa48ff82f711a795e1",
+#   "numpy==2.5.4",
+#   "pybigwig==0.3.25",
+# ]
 # ///
 """Validate local chr1 signal values, metadata and stored summary levels."""
 
@@ -209,6 +213,36 @@ def base_summary_anchors(
     }
 
 
+def regional_summary_index(fw: Any, names: list[str], required: bool) -> dict[str, Any]:
+    """Require a usable index and compare regional reads with complete summaries."""
+    index_bytes = fw._summary_index_bytes()
+    locator = fw._metadata.get("org.figwig.summary-restarts")
+    if index_bytes <= 0 and not required:
+        return {"present": False, "required": False}
+    if index_bytes <= 0 or not locator or locator.get("version") != 2:
+        raise ValueError("Figwig lacks a usable version-2 regional summary index")
+    ids = np.arange(len(names), dtype=np.int64)
+    compared = 0
+    for level in range(ZOOMS + 1):
+        complete = fw.tile_sums(tracks=names, chroms=CHROM, level=level)
+        total = complete.shape[1]
+        bin_size = TILE * 4**level
+        for position in (3_000_000, 80_000_000, 162_000_000):
+            left = position // bin_size
+            right = min(total, left + 17)
+            regional = fw._summary_bins(ids, level, [(left, right)], total)
+            np.testing.assert_array_equal(regional, complete[:, left:right])
+            compared += regional.size
+    return {
+        "present": True,
+        "required": required,
+        "indexLocator": locator,
+        "indexBytes": index_bytes,
+        "regionalValuesCompared": compared,
+        "regionalValuesIdentical": True,
+    }
+
+
 def validate(
     items: list[dict[str, Any]],
     output: Path,
@@ -235,6 +269,9 @@ def validate(
         raise ValueError("Figwig tile size or storage order changed")
     if [track["name"] for track in fw.tracks] != names:
         raise ValueError("Figwig track identities or order changed")
+    index_validation = regional_summary_index(
+        fw, names, required=bounds == (0, CHROM_LENGTH)
+    )
     metadata_count = 0
     for item, track in zip(items, fw.tracks, strict=True):
         if track["dtype"] != "float32":
@@ -360,6 +397,7 @@ def validate(
         "targetedWindows": targeted,
         **counters,
         "summaryLevels": levels,
+        "summaryIndex": index_validation,
         "scope": (
             "All tracks at sampled raw windows and base-summary tiles; "
             "all stored summary bins."

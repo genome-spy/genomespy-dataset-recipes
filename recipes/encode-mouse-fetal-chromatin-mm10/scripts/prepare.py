@@ -2,7 +2,11 @@
 # SPDX-License-Identifier: CC0-1.0
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["figwig==0.2.0", "numpy==2.5.1", "pybigwig==0.3.25"]
+# dependencies = [
+#   "figwig @ git+https://github.com/jmschrei/figwig.git@e900897b1965a6dd734172fa48ff82f711a795e1",
+#   "numpy==2.5.4",
+#   "pybigwig==0.3.25",
+# ]
 # ///
 """Extract pinned chr1 signals, embed metadata, and verify the Figwig panel."""
 
@@ -19,6 +23,7 @@ import struct
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from importlib.metadata import version
 from itertools import product
 from pathlib import Path
 from typing import Any
@@ -33,6 +38,7 @@ WINDOW = 4_000_000
 TILE = 16_384
 GROUP = 8
 ZOOMS = 4
+FIGWIG_REVISION = "e900897b1965a6dd734172fa48ff82f711a795e1"
 PILOT = (161_000_000, 166_000_000)
 FIELDS = [
     "sampleId",
@@ -346,6 +352,8 @@ def convert(
         "zooms": ZOOMS,
         "missing": "nan",
         "level": 6,
+        "summaryIndex": True,
+        "figwigRevision": FIGWIG_REVISION,
         "inputSha256": [report["artifact"]["sha256"] for report in reports],
     }
     if path.exists() and not replace:
@@ -372,6 +380,7 @@ def convert(
         level=6,
         missing=math.nan,
         n_jobs=workers,
+        summary_index=True,
     )
     temporary.replace(path)
     report = {
@@ -393,6 +402,11 @@ def main() -> None:
     parser.add_argument("--pilot", action="store_true")
     parser.add_argument("--verify-only", action="store_true")
     parser.add_argument("--replace", action="store_true")
+    parser.add_argument(
+        "--rebuild-figwig",
+        action="store_true",
+        help="Rebuild the Figwig while reusing verified BigWig extracts",
+    )
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
     if not 1 <= args.workers <= 16:
@@ -446,6 +460,11 @@ def main() -> None:
             raise ValueError(
                 "Figwig conversion does not match the current BigWig inputs"
             )
+        if (
+            conversion["selection"].get("summaryIndex") is not True
+            or conversion["selection"].get("figwigRevision") != FIGWIG_REVISION
+        ):
+            raise ValueError("Figwig writer changed; use --rebuild-figwig")
         check_fingerprint(output / "chromatin.fw", conversion["artifact"])
         if not args.pilot:
             for entry in provenance["outputs"].values():
@@ -464,7 +483,14 @@ def main() -> None:
             for future in as_completed(pending):
                 reports_by_name[pending[future]] = future.result()
         reports = [reports_by_name[s["sampleId"]] for s in items]
-        convert(items, reports, output, work, compute_workers, args.replace)
+        convert(
+            items,
+            reports,
+            output,
+            work,
+            compute_workers,
+            args.replace or args.rebuild_figwig,
+        )
     validation = validate(items, output, bounds, reports, compute_workers, work)
     if not args.pilot and args.verify_only:
         provenance["validation"] = validation
@@ -475,7 +501,9 @@ def main() -> None:
         provenance["validation"] = validation
         provenance["tools"] = {
             "python": sys.version.split()[0],
-            "figwig": "0.2.0",
+            "figwig": version("figwig"),
+            "figwigRepository": "https://github.com/jmschrei/figwig",
+            "figwigRevision": FIGWIG_REVISION,
             "pyBigWig": pyBigWig.__version__,
             "numpy": np.__version__,
         }

@@ -1,7 +1,7 @@
 {
   "$schema": "https://cdn.jsdelivr.net/npm/@genome-spy/app/dist/schema.json",
   "assembly": "mm10",
-  "specId": "ENCODE mouse fetal chromatin chr1 v2 figwig-exact",
+  "specId": "ENCODE mouse fetal chromatin chr1 v3 figwig-exact",
   "name": "encode-mouse-fetal-chromatin-mm10-figwig-exact",
   "title": "Mouse fetal chromatin: 256 tracks on chr1",
   "description": [

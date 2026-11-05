@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "releaseId": "v2",
+  "releaseId": "v3",
   "recipeId": "encode-mouse-fetal-chromatin-mm10",
   "sources": [
     {
@@ -7503,19 +7503,25 @@
     "compressionLevel": 6,
     "missingValue": "NaN",
     "extractionWindowBases": 4000000,
-    "sourceIntervalSegmentation": "Preserved; records crossing extraction windows are written only once."
+    "sourceIntervalSegmentation": "Preserved; records crossing extraction windows are written only once.",
+    "summaryIndex": true,
+    "summaryIndexVersion": 2,
+    "summaryIndexProfile": 2,
+    "summaryIndexDecodedWindowBytes": 32768
   },
   "tools": {
     "python": "3.12.13",
     "figwig": "0.2.0",
+    "figwigRepository": "https://github.com/jmschrei/figwig",
+    "figwigRevision": "e900897b1965a6dd734172fa48ff82f711a795e1",
     "pyBigWig": "0.3.25",
-    "numpy": "2.5.1"
+    "numpy": "2.5.4"
   },
   "outputs": {
     "chromatin.fw": {
       "path": "output/chromatin.fw",
-      "fileSizeBytes": 5254324262,
-      "sha256": "9dc1ae1c595d1d7cf547839c643bfe6d64859539b2b2c7fce696ccfdc149cb22"
+      "fileSizeBytes": 5254405692,
+      "sha256": "d7050c329c8aa1ed45dbc94ebc792dae9ec9780cb0aa0834341519ac7ff74e46"
     }
   },
   "validation": {
@@ -7764,6 +7770,18 @@
         "maximumPyramidAbsoluteError": 0.0
       }
     ],
+    "summaryIndex": {
+      "present": true,
+      "required": true,
+      "indexLocator": {
+        "version": 2,
+        "offset": 5234404089,
+        "length": 256
+      },
+      "indexBytes": 53504,
+      "regionalValuesCompared": 63232,
+      "regionalValuesIdentical": true
+    },
     "scope": "All tracks at sampled raw windows and base-summary tiles; all stored summary bins.",
     "rawFloat32Comparison": "Exact, including NaNs and measured zeros.",
     "meanTolerance": {
@@ -7784,11 +7802,58 @@
     }
   },
   "distribution": {
-    "baseUrl": "https://data.genomespy.app/datasets/encode-mouse-fetal-chromatin-mm10/v2/",
+    "baseUrl": "https://data.genomespy.app/datasets/encode-mouse-fetal-chromatin-mm10/v3/",
     "artifacts": {
       "output/chromatin.fw": {
+        "fileSizeBytes": 5254405692,
+        "sha256": "d7050c329c8aa1ed45dbc94ebc792dae9ec9780cb0aa0834341519ac7ff74e46"
+      }
+    }
+  },
+  "localComparisons": {
+    "summaryIndices": {
+      "description": "Retained pre-v3 fork comparison, excluded from accepted outputs and publication; source archived under work/releases/v2/.",
+      "entrypoint": "scripts/index_summaries.py",
+      "source": {
+        "path": "work/releases/v2/chromatin.fw",
         "fileSizeBytes": 5254324262,
         "sha256": "9dc1ae1c595d1d7cf547839c643bfe6d64859539b2b2c7fce696ccfdc149cb22"
+      },
+      "output": {
+        "path": "output/chromatin-indexed.fw",
+        "fileSizeBytes": 5254405692,
+        "sha256": "d7050c329c8aa1ed45dbc94ebc792dae9ec9780cb0aa0834341519ac7ff74e46"
+      },
+      "tools": {
+        "figwigRevision": "9868eb09edc7ab9fd0f62a615ce3f070aaef5797",
+        "python": "3.12.13",
+        "numpy": "2.5.4"
+      },
+      "parameters": {
+        "summaryIndex": true,
+        "profile": 2,
+        "decodedWindowBytes": 32768
+      },
+      "validation": {
+        "metadataAndStatisticsIdentical": true,
+        "allSummaryValuesIdentical": 4068864,
+        "rawValuesIdentical": 2097152,
+        "rawWindowStarts": [
+          0,
+          80000000,
+          162000000,
+          195469923
+        ],
+        "rawWindowBases": 2048,
+        "indexLocator": {
+          "version": 2,
+          "offset": 5234404089,
+          "length": 256
+        },
+        "originalUnmodified": true,
+        "compressedSignalBytesIdentical": 5234403961,
+        "compressedSignalSha256": "44ae3f8ef917cbe76fb5fa4727f8e4171b47a94214290197f7b55bc2180e942a",
+        "directoryBytes": 53504
       }
     }
   }

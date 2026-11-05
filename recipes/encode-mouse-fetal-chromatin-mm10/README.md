@@ -4,7 +4,8 @@ This recipe prepares 256 ENCODE histone ChIP-seq signal tracks across the comple
 195,471,971-base mm10 chromosome 1. It combines four tissues, four developmental
 stages, eight histone marks and two biological replicates per condition. Native
 BigWig intervals and values are retained during extraction and combined into
-one Figwig with typed track metadata. The Figwig is the only accepted data output.
+one Figwig with typed track metadata and regional summary indices. The Figwig
+is the only accepted data output.
 
 The accepted Figwig is **5.25 GB (4.89 GiB)**. Its exact size and SHA-256
 fingerprint are recorded in `provenance.json`. The matching chromosome-only
@@ -45,6 +46,17 @@ Python 3.12 or newer and `uv` are required. Run from the recipe repository root:
 ```bash
 uv run --locked --script \
   recipes/encode-mouse-fetal-chromatin-mm10/scripts/prepare.py
+```
+
+The preparation and verification scripts pin the upstream
+[`jmschrei/figwig` main commit `e900897b`](https://github.com/jmschrei/figwig/commit/e900897b1965a6dd734172fa48ff82f711a795e1)
+in their dependency declarations and uv locks. A normal build always enables
+regional summary indices. To rebuild just the Figwig with this writer while
+reusing verified BigWig extracts:
+
+```bash
+uv run --locked --script \
+  recipes/encode-mouse-fetal-chromatin-mm10/scripts/prepare.py --rebuild-figwig
 ```
 
 Preparation uses the accepted source manifest in `provenance.json`, extracts chr1
@@ -99,6 +111,8 @@ silently search for newer files.
   observations. Typed track attributes include unique IDs, readable labels,
   tissue, numeric embryonic age, stage, mark, replicate, ENCODE provenance and
   audit-code counts. No separate sample table or signal index is required.
+  Embedded version-2 summary indices use profile 2 with 32 KiB decoded windows
+  for regional summary access. The indices preserve the stored summary values.
 
 Coordinates are zero-based, half-open and retain the original mm10 positions.
 Gaps inside chr1 remain missing, distinct from measured zeros. Other chromosomes
@@ -142,13 +156,45 @@ for each mark. The native fold-change values are not calibrated absolute
 histone-modification abundance. The compact audit counts expose source warnings
 and not-compliant categories; the pinned source manifest retains the codes.
 
+## Optional local writer comparison
+
+The official `output/chromatin.fw` already includes summary indices. The earlier
+fork-built `output/chromatin-indexed.fw` and its comparison specs are retained
+locally for testing and excluded from publication. Its original unindexed v2
+source is archived at `work/releases/v2/chromatin.fw`.
+
+The optional helper now pins the same upstream writer as preparation. To create
+a fresh local sibling from the current accepted `output/chromatin.fw` when no
+`output/chromatin-indexed.fw` exists:
+
+```bash
+uv run --locked --script \
+  recipes/encode-mouse-fetal-chromatin-mm10/scripts/index_summaries.py
+```
+
+This entrypoint uses `add_file()` to
+copy compressed raw chunks and regenerate the same summary pyramid with profile-2
+indices and 32 KiB decoded windows. The original file is read-only, and an
+existing indexed sibling is never overwritten. Add `--verify-only` to repeat the
+metadata, statistics, complete summary-pyramid and sampled raw-value comparisons.
+Fingerprints and validation are written to ignored
+`work/summary-index-comparison.json`. This local comparison does not change the
+accepted release or publication inventory.
+
+Open `specs/spec-figwig-indexed.json` through the same local App as
+`specs/spec-figwig.json`. Both use the same bookmarks, row layout and display
+settings; only the indexed spec and its imported metadata/signal specs use the
+sibling file. Use a GenomeSpy reader supporting the regional summary index.
+
 ## Validation and limitations
 
 Preparation compares every extracted native interval with its source and checks
 the balanced panel, source identities, chromosome length, coordinate order and
 typed metadata. Numerical checks cover raw values, observed-base means, selected
 raw tile sums and the complete stored summary pyramid. Offline verification
-checks accepted artifact hashes and repeats the numerical queries. ENCODE audit
+checks accepted artifact hashes and repeats the numerical queries. It also
+requires a valid version-2 summary index and compares indexed regional summary
+reads with complete summary arrays at every level. ENCODE audit
 counts describe distinct experiment-level categories, not
 independent file QC results. Source audits and processing caveats remain attached
 to the input manifest. Range extraction records the provider's whole-file MD5
@@ -168,4 +214,4 @@ attribution. Preparation is local-only. Publication includes the Figwig and
 the generated provenance and attribution sidecars; no BigWigs or TSVs are listed
 in the publication inventory.
 The proposed release root is
-`https://data.genomespy.app/datasets/encode-mouse-fetal-chromatin-mm10/v2/`.
+`https://data.genomespy.app/datasets/encode-mouse-fetal-chromatin-mm10/v3/`.
