@@ -1,11 +1,12 @@
 # Mouse fetal chromatin on chromosome 1 (mm10)
 
-This recipe prepares 256 ENCODE histone ChIP-seq signal tracks across the complete
-195,471,971-base mm10 chromosome 1. It combines four tissues, four developmental
-stages, eight histone marks and two biological replicates per condition. Native
-BigWig intervals and values are retained during extraction and combined into
-one Figwig with typed track metadata and regional summary indices. The Figwig
-is the only accepted data output.
+This recipe prepares 256 ENCODE histone ChIP-seq signal tracks across the
+complete 195,471,971-base mm10 chromosome 1. It combines four tissues, four
+developmental stages, eight histone marks and two biological replicates per
+condition. Native BigWig intervals and values are retained during extraction and
+combined into one Figwig with typed track metadata and regional summary indices.
+Companion mm10 reference tracks provide ENCODE4 cCREs, cytobands and GENCODE M25
+genes.
 
 The accepted Figwig is **5.25 GB (4.89 GiB)**. Its exact size and SHA-256
 fingerprint are recorded in `provenance.json`. The matching chromosome-only
@@ -20,12 +21,12 @@ biological setting of the smaller
 recipe while using one complete chromosome for sustained panning and zooming.
 The selection is balanced rather than based on the strongest signals:
 
-| Dimension | Retained values |
-| --- | --- |
-| Tissue | Forebrain, heart, limb, liver |
-| Embryonic stage | E11.5, E12.5, E13.5, E15.5 |
-| Histone mark | H3K27ac, H3K27me3, H3K36me3, H3K4me1, H3K4me2, H3K4me3, H3K9ac, H3K9me3 |
-| Biological replicate | 1, 2 |
+| Dimension            | Retained values                                                         |
+| -------------------- | ----------------------------------------------------------------------- |
+| Tissue               | Forebrain, heart, limb, liver                                           |
+| Embryonic stage      | E11.5, E12.5, E13.5, E15.5                                              |
+| Histone mark         | H3K27ac, H3K27me3, H3K36me3, H3K4me1, H3K4me2, H3K4me3, H3K9ac, H3K9me3 |
+| Biological replicate | 1, 2                                                                    |
 
 Both narrow peaks and broad domains are represented. Selecting all 256 tracks,
 one mark's 32 tracks, or one tissue and mark's eight tracks exercises different
@@ -67,6 +68,23 @@ BigWig extracts, extraction reports, conversion state and validation reports go
 under `work/full/`. The 256 extracts total about 14.69 GB; allow at least 25 GB of
 free disk space for a new build.
 
+Preparation also downloads three pinned reference files. The gene models reuse
+the accepted annotation from the
+[`mcca-cell-line-atlas-mm10`](../mcca-cell-line-atlas-mm10/) recipe, including
+its NCBI PubMed citation scores. Preparation uses Zopfli to gzip the TSV when
+available and Python's gzip encoder otherwise. To prepare just the references
+without reading or rebuilding the signal panel:
+
+```bash
+uv run --locked --script \
+  recipes/encode-mouse-fetal-chromatin-mm10/scripts/prepare.py --annotations-only
+```
+
+Add `--verify-only` to check the references offline. The gene annotation must
+decompress to the exact pinned TSV. Zopfli 1.0.3 with 15 iterations reproduces
+the gzip bytes pinned for publication. To regenerate those bytes after using
+the fallback, move the local gzip file aside and rerun preparation with Zopfli.
+
 Existing `output/bigwigs/` extracts and their `output/extraction/` reports are
 reused in place after fingerprint checks. They are retained for local testing,
 along with the old comparison tables, but are excluded from accepted outputs
@@ -107,17 +125,29 @@ silently search for newer files.
 ## Output
 
 - `output/chromatin.fw`: one position-order Figwig with 256 float32 tracks,
-  eight tracks per group, 16,384-base tiles, four zoom levels and NaNs for missing
-  observations. Typed track attributes include unique IDs, readable labels,
-  tissue, numeric embryonic age, stage, mark, replicate, ENCODE provenance and
-  audit-code counts. No separate sample table or signal index is required.
-  Embedded version-2 summary indices use profile 2 with 32 KiB decoded windows
-  for regional summary access. The indices preserve the stored summary values.
+  eight tracks per group, 16,384-base tiles, four zoom levels and NaNs for
+  missing observations. Typed track attributes include unique IDs, readable
+  labels, tissue, numeric embryonic age, stage, mark, replicate, ENCODE
+  provenance and audit-code counts. No separate sample table or signal index is
+  required. Embedded version-2 summary indices use profile 2 with 32 KiB decoded
+  windows for regional summary access. The indices preserve the stored summary
+  values.
+- `output/external-data/encodeCcreRegistry.mm10.bb`: the unchanged
+  UCSC-distributed ENCODE4 mm10 registry, with 926,843 cCREs in eight classes.
+  The indexed BigBed retains the registry's coordinates, identifiers, colors and
+  maximum Z-scores.
+- `output/external-data/gencodeGenes-mm10.tsv.gz`: 55,274 GENCODE M25 gene models
+  on canonical chromosomes, with merged isoform exons and NCBI PubMed citation
+  scores. The gzip payload matches the MCCA recipe's accepted v1 annotation.
+- `output/external-data/cytobands.tsv.gz`: the unchanged UCSC mm10
+  `cytoBandIdeo` table, containing 621 records before the view's canonical
+  chromosome filter.
 
 Coordinates are zero-based, half-open and retain the original mm10 positions.
-Gaps inside chr1 remain missing, distinct from measured zeros. Other chromosomes
-are outside this derivative, so an empty view there is not evidence of inactivity.
-The exact input identities, output fingerprints and validation results are in
+Gaps inside chr1 remain missing, distinct from measured zeros. Histone signals
+cover only chr1; the reference tracks cover the canonical mm10 genome. An empty
+signal view on another chromosome is not evidence of inactivity. The exact input
+identities, output fingerprints and validation results are in
 [`provenance.json`](provenance.json).
 
 ## Local specs
@@ -126,15 +156,24 @@ The exact input identities, output fingerprints and validation results are in
   Fast mode uses rounded sum summaries at coarse scales, with missing bases
   contributing zero to those means. Below tile resolution, it reads raw values
   and averages observed bases.
-- [`specs/spec-figwig-exact.json`](specs/spec-figwig-exact.json) uses observed-base
-  means at every scale. Broad views can transfer and decode a large fraction
-  of the file; the full-chromosome bookmark is deliberately expensive in this mode.
-- Both Figwig roots use only `../output/chromatin.fw` for data. They require a
-  local GenomeSpy build with the Figwig data source and metadata backend.
+- [`specs/spec-figwig-exact.json`](specs/spec-figwig-exact.json) uses
+  observed-base means at every scale. Broad views can transfer and decode a
+  large fraction of the file; the full-chromosome bookmark is deliberately
+  expensive in this mode.
+- Both Figwig roots use `../output/chromatin.fw` for signals and the three
+  companion reference files. They require a local GenomeSpy build with the
+  Figwig data source and metadata backend.
 - [`specs/spec-bigwig.json`](specs/spec-bigwig.json) and
   [`specs/index.html`](specs/index.html) remain for testing the legacy BigWigs,
-  sample table, genes and regions already under `output/`. These comparison
-  files are not part of the Figwig release or regenerated by preparation.
+  sample table and regions already under `output/`. These comparison files are
+  not part of the Figwig release or regenerated by preparation.
+
+All root specs share the mm10 cytoband, cCRE and gene tracks. Cytoband names
+such as `1qA1` and GENCODE gene symbols are searchable. The cCRE track shows
+individual elements below a one-megabase genomic span and a zoom prompt at
+broader scales. Colors follow the eight ENCODE4 registry classes. These are
+integrated annotations across biosamples; a cCRE's class does not establish its
+activity in a particular fetal tissue or stage, or a target gene.
 
 Use the same local App build when comparing formats.
 
@@ -144,11 +183,11 @@ With a local GenomeSpy App running at port 8080, open:
 http://localhost:8080/?spec=private/genomespy-dataset-recipes/recipes/encode-mouse-fetal-chromatin-mm10/specs/spec-figwig.json
 ```
 
-The initial view is a ten-megabase landscape around Prrx1. Shared bookmarks change
-genomic scale, jump to Pax3 or Myog, and select 256, 32 or eight tracks. These
-bookmarks do not assert a particular regulatory effect. The Figwig views do not
-load a separate gene annotation or availability table. Sample identities and
-attributes come from file metadata, while the signal source follows `visibleSamples`.
+The initial view is a ten-megabase landscape around Prrx1. Shared bookmarks
+change genomic scale, jump to Pax3 or Myog, and select 256, 32 or eight tracks.
+These bookmarks do not assert a particular regulatory effect. Sample identities
+and attributes come from file metadata, while the signal source follows
+`visibleSamples`.
 
 Rows share a dynamic linear y-scale. Filter to a single histone mark before
 comparing biological magnitudes; grouping alone does not create separate scales
@@ -188,17 +227,22 @@ sibling file. Use a GenomeSpy reader supporting the regional summary index.
 
 ## Validation and limitations
 
-Preparation compares every extracted native interval with its source and checks
-the balanced panel, source identities, chromosome length, coordinate order and
-typed metadata. Numerical checks cover raw values, observed-base means, selected
-raw tile sums and the complete stored summary pyramid. Offline verification
-checks accepted artifact hashes and repeats the numerical queries. It also
-requires a valid version-2 summary index and compares indexed regional summary
-reads with complete summary arrays at every level. ENCODE audit
-counts describe distinct experiment-level categories, not
-independent file QC results. Source audits and processing caveats remain attached
-to the input manifest. Range extraction records the provider's whole-file MD5
-but does not recompute it, because the complete upstream files are not downloaded.
+Reference preparation verifies SHA-256 fingerprints and checks the gene
+annotation after decompression. Provenance records the accepted reference counts.
+The gene and cytoband tracks use the same data and presentation as the MCCA
+recipe. No gene-model transformation is repeated in this recipe.
+
+Signal preparation compares every extracted native interval with its source and
+checks the balanced panel, source identities, chromosome length, coordinate
+order and typed metadata. Numerical checks cover raw values, observed-base
+means, selected raw tile sums and the complete stored summary pyramid. Offline
+verification checks accepted artifact hashes and repeats the numerical queries.
+It also requires a valid version-2 summary index and compares indexed regional
+summary reads with complete summary arrays at every level. ENCODE audit counts
+describe distinct experiment-level categories, not independent file QC results.
+Source audits and processing caveats remain attached to the input manifest.
+Range extraction records the provider's whole-file MD5 but does not recompute
+it, because the complete upstream files are not downloaded.
 
 This is a browser exploration dataset, not a differential histone analysis or an
 independent performance comparison. Cold and cached access behave differently.
@@ -210,8 +254,8 @@ No RNA expression measurements are added to this panel.
 ## Data rights
 
 The [rights record](RIGHTS.md) permits hosting this ENCODE derivative with
-attribution. Preparation is local-only. Publication includes the Figwig and
-the generated provenance and attribution sidecars; no BigWigs or TSVs are listed
-in the publication inventory.
+attribution. Preparation is local-only. The publication inventory includes the
+Figwig and all three reference files, with generated provenance and attribution
+sidecars. BigWig intermediates and legacy sample/region tables remain excluded.
 The proposed release root is
-`https://data.genomespy.app/datasets/encode-mouse-fetal-chromatin-mm10/v3/`.
+`https://data.genomespy.app/datasets/encode-mouse-fetal-chromatin-mm10/v5/`.

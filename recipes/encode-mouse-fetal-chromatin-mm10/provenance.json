@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "releaseId": "v3",
+  "releaseId": "v5",
   "recipeId": "encode-mouse-fetal-chromatin-mm10",
   "sources": [
     {
@@ -7448,6 +7448,48 @@
       "localPath": "download/supplements/MOESM8.xlsx",
       "fileSizeBytes": 30736,
       "sha256": "ec13bcfb7908efb140e97d81f9640068f1ae39eda7b147a5606c64c025f388f0"
+    },
+    {
+      "id": "encode4-ccres",
+      "title": "ENCODE Registry version 4 candidate cis-regulatory elements, mm10",
+      "provider": "ENCODE Consortium; Weng laboratory; UCSC Genome Browser",
+      "assembly": "mm10",
+      "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode4/ccre/encodeCcreRegistry.bb",
+      "localPath": "output/external-data/encodeCcreRegistry.mm10.bb",
+      "fileSizeBytes": 40715281,
+      "sha256": "dd7a7f7ea87e4e24bb3f4165fee524f9ed0f7726aac39f435911fde6563c7278",
+      "recordCount": 926843,
+      "selection": "Unchanged whole-genome mm10 ENCODE4 registry, combined across biosamples. Classifications are not specific to the fetal tissue-stage signal rows."
+    },
+    {
+      "id": "gencode-m25-genes",
+      "title": "GENCODE M25 compressed mm10 gene models with NCBI PubMed citation scores",
+      "provider": "GENCODE; NCBI/NLM; GenomeSpy",
+      "assembly": "mm10",
+      "url": "https://data.genomespy.app/datasets/mcca-cell-line-atlas-mm10/v1/external-data/gencodeGenes-mm10.tsv",
+      "localPath": "download/annotations/gencodeGenes-mm10.tsv",
+      "fileSizeBytes": 4088981,
+      "sha256": "279f9aa3dad4d4bd340f8e5348d92761d82bf2a4d26034a6dde280f13d17d7a3",
+      "recordCount": 55274,
+      "sourceRecipe": {
+        "recipeId": "mcca-cell-line-atlas-mm10",
+        "releaseId": "v1",
+        "commit": "332232376c31c7ae7a2fe4299a6342602a579aef",
+        "provenanceUrl": "https://data.genomespy.app/datasets/mcca-cell-line-atlas-mm10/v1/provenance.json"
+      },
+      "selection": "Reuse the accepted MCCA reference annotation unchanged; canonical mm10 GENCODE M25 gene models with overlapping isoform exons merged and labels scored by NCBI PubMed identifier counts. No MCCA sample measurements are included."
+    },
+    {
+      "id": "ucsc-mm10-cytoband-ideo",
+      "title": "UCSC mm10 cytoBandIdeo table",
+      "provider": "UCSC Genome Browser",
+      "assembly": "mm10",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/mm10/database/cytoBandIdeo.txt.gz",
+      "localPath": "output/external-data/cytobands.tsv.gz",
+      "fileSizeBytes": 6129,
+      "sha256": "8cf4b5cf9ed1905a20e6ed0b01486cc6e8a181c266de8b2b7d6bf83ca0f4bf00",
+      "recordCount": 621,
+      "selection": "Unchanged UCSC table; the view displays canonical chromosomes 1-19, X and Y."
     }
   ],
   "parameters": {
@@ -7507,7 +7549,14 @@
     "summaryIndex": true,
     "summaryIndexVersion": 2,
     "summaryIndexProfile": 2,
-    "summaryIndexDecodedWindowBytes": 32768
+    "summaryIndexDecodedWindowBytes": 32768,
+    "referenceAnnotations": "Whole-genome mm10 companion annotations: unchanged ENCODE4 cCRE registry and UCSC cytoBandIdeo, and a gzipped copy of the accepted MCCA v1 GENCODE M25 gene annotation. Histone signal coverage remains limited to chr1.",
+    "geneAnnotationCompression": {
+      "format": "gzip",
+      "releaseEncoder": "Zopfli 1.0.3",
+      "iterations": 15,
+      "localFallback": "Python gzip at level 9 with a zero modification time. Both encoders are verified against the original TSV checksum after decompression."
+    }
   },
   "tools": {
     "python": "3.12.13",
@@ -7522,6 +7571,21 @@
       "path": "output/chromatin.fw",
       "fileSizeBytes": 5254405692,
       "sha256": "d7050c329c8aa1ed45dbc94ebc792dae9ec9780cb0aa0834341519ac7ff74e46"
+    },
+    "encodeCcreRegistry.mm10.bb": {
+      "path": "output/external-data/encodeCcreRegistry.mm10.bb",
+      "fileSizeBytes": 40715281,
+      "sha256": "dd7a7f7ea87e4e24bb3f4165fee524f9ed0f7726aac39f435911fde6563c7278"
+    },
+    "gencodeGenes-mm10.tsv.gz": {
+      "path": "output/external-data/gencodeGenes-mm10.tsv.gz",
+      "fileSizeBytes": 1651401,
+      "sha256": "faead3a2ee54914d3d8a0074edfe7a1ffe57514785bed9d808c826fb4421141b"
+    },
+    "cytobands.tsv.gz": {
+      "path": "output/external-data/cytobands.tsv.gz",
+      "fileSizeBytes": 6129,
+      "sha256": "8cf4b5cf9ed1905a20e6ed0b01486cc6e8a181c266de8b2b7d6bf83ca0f4bf00"
     }
   },
   "validation": {
@@ -7802,11 +7866,23 @@
     }
   },
   "distribution": {
-    "baseUrl": "https://data.genomespy.app/datasets/encode-mouse-fetal-chromatin-mm10/v3/",
+    "baseUrl": "https://data.genomespy.app/datasets/encode-mouse-fetal-chromatin-mm10/v5/",
     "artifacts": {
       "output/chromatin.fw": {
         "fileSizeBytes": 5254405692,
         "sha256": "d7050c329c8aa1ed45dbc94ebc792dae9ec9780cb0aa0834341519ac7ff74e46"
+      },
+      "output/external-data/encodeCcreRegistry.mm10.bb": {
+        "fileSizeBytes": 40715281,
+        "sha256": "dd7a7f7ea87e4e24bb3f4165fee524f9ed0f7726aac39f435911fde6563c7278"
+      },
+      "output/external-data/gencodeGenes-mm10.tsv.gz": {
+        "fileSizeBytes": 1651401,
+        "sha256": "faead3a2ee54914d3d8a0074edfe7a1ffe57514785bed9d808c826fb4421141b"
+      },
+      "output/external-data/cytobands.tsv.gz": {
+        "fileSizeBytes": 6129,
+        "sha256": "8cf4b5cf9ed1905a20e6ed0b01486cc6e8a181c266de8b2b7d6bf83ca0f4bf00"
       }
     }
   },

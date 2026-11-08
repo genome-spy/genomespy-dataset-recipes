@@ -12,7 +12,7 @@
     "labelTitle": "Signal track"
   },
   "sampleLayout": {
-    "sampleHeight": 16,
+    "sampleHeight": 20,
     "groupSpacing": 5,
     "peekGroupSpacing": 8,
     "sampleSpacingFactor": 0.05

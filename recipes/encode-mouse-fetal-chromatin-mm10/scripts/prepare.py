@@ -8,11 +8,12 @@
 #   "pybigwig==0.3.25",
 # ]
 # ///
-"""Extract pinned chr1 signals, embed metadata, and verify the Figwig panel."""
+"""Prepare pinned chr1 signals and mm10 reference annotations for GenomeSpy."""
 
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import math
@@ -20,6 +21,7 @@ import os
 import resource
 import shutil
 import struct
+import subprocess
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -27,6 +29,7 @@ from importlib.metadata import version
 from itertools import product
 from pathlib import Path
 from typing import Any
+from urllib.request import urlopen
 
 import numpy as np  # type: ignore[import-not-found]
 import pyBigWig  # type: ignore[import-not-found]
@@ -40,6 +43,11 @@ GROUP = 8
 ZOOMS = 4
 FIGWIG_REVISION = "e900897b1965a6dd734172fa48ff82f711a795e1"
 PILOT = (161_000_000, 166_000_000)
+ANNOTATION_SOURCES = (
+    "encode4-ccres",
+    "ucsc-mm10-cytoband-ideo",
+)
+GENE_ANNOTATION = "gencodeGenes-mm10.tsv.gz"
 FIELDS = [
     "sampleId",
     "rowLabel",
@@ -99,6 +107,80 @@ def source(provenance: dict[str, Any], name: str) -> dict[str, Any]:
     if len(matches) != 1:
         raise ValueError(f"Expected one pinned source: {name}")
     return matches[0]
+
+
+def prepare_reference(item: dict[str, Any], verify_only: bool) -> Path:
+    """Download a missing reference and check its pinned fingerprint."""
+    path = RECIPE / item["localPath"]
+    if path.exists() or verify_only:
+        check_fingerprint(path, item)
+        return path
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".part")
+    try:
+        with urlopen(item["url"], timeout=60) as remote, temporary.open("wb") as handle:
+            shutil.copyfileobj(remote, handle)
+        check_fingerprint(temporary, item)
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return path
+
+
+def check_gene_annotation(path: Path, source_sha256: str) -> None:
+    """Verify the original TSV bytes regardless of the gzip encoder."""
+    with gzip.open(path, "rb") as handle:
+        if hashlib.file_digest(handle, "sha256").hexdigest() != source_sha256:
+            raise ValueError(
+                f"Gene annotation contents differ from the pinned TSV: {path}"
+            )
+
+
+def prepare_gene_annotation(provenance: dict[str, Any], verify_only: bool) -> Path:
+    """Compress the pinned gene TSV, preferring Zopfli when installed."""
+    item = source(provenance, "gencode-m25-genes")
+    path = RECIPE / provenance["outputs"][GENE_ANNOTATION]["path"]
+    if path.exists() or verify_only:
+        check_gene_annotation(path, item["sha256"])
+        return path
+
+    input_path = prepare_reference(item, verify_only=False)
+    zopfli = shutil.which("zopfli")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".part")
+    try:
+        with temporary.open("wb") as handle:
+            if zopfli:
+                subprocess.run(
+                    [zopfli, "--gzip", "--i15", "-c", str(input_path)],
+                    stdout=handle,
+                    check=True,
+                )
+            else:
+                with (
+                    input_path.open("rb") as raw,
+                    gzip.GzipFile(
+                        filename="", mode="wb", fileobj=handle, compresslevel=9, mtime=0
+                    ) as compressed,
+                ):
+                    shutil.copyfileobj(raw, compressed)
+        check_gene_annotation(temporary, item["sha256"])
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return path
+
+
+def prepare_annotations(provenance: dict[str, Any], verify_only: bool) -> list[Path]:
+    """Prepare the three reference tracks and return their local paths."""
+    return [
+        *(
+            prepare_reference(source(provenance, name), verify_only)
+            for name in ANNOTATION_SOURCES
+        ),
+        prepare_gene_annotation(provenance, verify_only),
+    ]
 
 
 def metadata(item: dict[str, Any]) -> dict[str, Any]:
@@ -401,6 +483,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pilot", action="store_true")
     parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument(
+        "--annotations-only",
+        action="store_true",
+        help="Prepare or verify mm10 references without reading the signal panel",
+    )
     parser.add_argument("--replace", action="store_true")
     parser.add_argument(
         "--rebuild-figwig",
@@ -411,9 +498,23 @@ def main() -> None:
     args = parser.parse_args()
     if not 1 <= args.workers <= 16:
         parser.error("--workers must be between 1 and 16")
+    if args.annotations_only and (args.pilot or args.replace or args.rebuild_figwig):
+        parser.error("--annotations-only cannot modify the signal panel")
     compute_workers = min(args.workers, os.cpu_count() or 1)
     os.environ.setdefault("NUMBA_CACHE_DIR", str(RECIPE / "work/numba-cache"))
     provenance = json.loads((RECIPE / "provenance.json").read_text(encoding="utf-8"))
+    annotations = (
+        [] if args.pilot else prepare_annotations(provenance, args.verify_only)
+    )
+    if args.annotations_only:
+        print(
+            json.dumps(
+                {"annotations": [fingerprint(path) for path in annotations]}, indent=2
+            ),
+            flush=True,
+        )
+        return
+
     items = source(provenance, "encode-histone-signals")["files"]
     if len(items) != 256 or len({s["sampleId"] for s in items}) != 256:
         raise ValueError("Expected exactly 256 unique pinned tracks")
@@ -467,8 +568,8 @@ def main() -> None:
             raise ValueError("Figwig writer changed; use --rebuild-figwig")
         check_fingerprint(output / "chromatin.fw", conversion["artifact"])
         if not args.pilot:
-            for entry in provenance["outputs"].values():
-                if "sha256" in entry:
+            for name, entry in provenance["outputs"].items():
+                if name != GENE_ANNOTATION and "sha256" in entry:
                     check_fingerprint(RECIPE / entry["path"], entry)
     else:
         if shutil.disk_usage(output).free < (2 if args.pilot else 20) * 1024**3:
@@ -496,7 +597,11 @@ def main() -> None:
         provenance["validation"] = validation
         atomic_json(RECIPE / "provenance.json", provenance)
     if not args.pilot and not args.verify_only:
-        artifacts = [fingerprint(output / "chromatin.fw")]
+        # A local gzip fallback can encode the same TSV with different bytes.
+        artifacts = [
+            fingerprint(output / "chromatin.fw"),
+            *(provenance["outputs"][path.name] for path in annotations),
+        ]
         provenance["outputs"] = {Path(v["path"]).name: v for v in artifacts}
         provenance["validation"] = validation
         provenance["tools"] = {

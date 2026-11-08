@@ -26,7 +26,10 @@
   "mark": {
     "type": "rect",
     "color": "#4c78a8",
-    "minWidth": 0.5
+    "minHeight": 0.5,
+    "minOpacity": {
+      "expr": "clamp((height - 4) / 8, 0, 1)"
+    }
   },
   "encoding": {
     "sample": {

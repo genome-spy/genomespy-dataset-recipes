@@ -24,7 +24,7 @@
         }
       ]
     },
-    "notes": "Ten megabases around Prrx1 with all 256 tracks. This broad view exercises summary access. Rows span eight histone marks and share one dynamic y-scale, so filter by mark before comparing biological magnitudes. In fast Figwig mode, coarse means include missing bases as zero; exact Figwig mode uses observed-base means and can read substantial raw data. Sources: [ENCODE](https://www.encodeproject.org/) and the Bing Ren laboratory; [Gorkin et al. (2020)](https://doi.org/10.1038/s41586-020-2093-3); [GENCODE M21](https://www.gencodegenes.org/mouse/release_M21.html). Exact accessions and conversion parameters are recorded in the dataset recipe."
+    "notes": "Ten megabases around Prrx1 with all 256 tracks. This broad view exercises summary access. Rows span eight histone marks and share one dynamic y-scale, so filter by mark before comparing biological magnitudes. In fast Figwig mode, coarse means include missing bases as zero; exact Figwig mode uses observed-base means and can read substantial raw data. Sources: [ENCODE](https://www.encodeproject.org/) and the Bing Ren laboratory; [Gorkin et al. (2020)](https://doi.org/10.1038/s41586-020-2093-3); [GENCODE M25](https://www.gencodegenes.org/mouse/release_M25.html). Exact accessions and conversion parameters are recorded in the dataset recipe."
   },
   {
     "name": "Whole chr1 \u2014 all 256 tracks",
@@ -150,7 +150,7 @@
         }
       ]
     },
-    "notes": "A 100 kb view around the GENCODE M21 Prrx1 gene. Eight tracks remain: four stages and two limb replicates. Pan by tens of kilobases and zoom further to exercise raw chunk access. The locus is a navigation reference, without a claim of a particular regulatory effect."
+    "notes": "A 100 kb view around the GENCODE M25 Prrx1 gene. Eight tracks remain: four stages and two limb replicates. Pan by tens of kilobases and zoom further to exercise raw chunk access. The locus is a navigation reference, without a claim of a particular regulatory effect."
   },
   {
     "name": "Pax3 detail \u2014 H3K4me3, 32 tracks",
@@ -189,7 +189,7 @@
         }
       ]
     },
-    "notes": "A distant chromosome jump to the GENCODE M21 Pax3 interval. This bookmark selects a different mark and exercises fetching data away from the initial Prrx1 view. The gene annotation supplies context, not a claim that every sample has an active promoter."
+    "notes": "A distant chromosome jump to the GENCODE M25 Pax3 interval. This bookmark selects a different mark and exercises fetching data away from the initial Prrx1 view. The gene annotation supplies context, not a claim that every sample has an active promoter."
   },
   {
     "name": "Myog landscape \u2014 H3K27me3, 32 tracks",
@@ -228,6 +228,6 @@
         }
       ]
     },
-    "notes": "A broad-domain mark around the GENCODE M21 Myog interval. Compare its spatial pattern with narrow-mark views while keeping biological interpretation within a mark. Revisit this bookmark after exploring other regions to observe cached and repeated access."
+    "notes": "A broad-domain mark around the GENCODE M25 Myog interval. Compare its spatial pattern with narrow-mark views while keeping biological interpretation within a mark. Revisit this bookmark after exploring other regions to observe cached and repeated access."
   }
 ]
