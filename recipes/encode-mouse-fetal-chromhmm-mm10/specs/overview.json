@@ -1,0 +1,433 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/npm/@genome-spy/app/dist/schema.json",
+  "specId": "encode-mouse-fetal-chromhmm-mm10-v2",
+  "name": "encode-mouse-fetal-chromhmm",
+  "title": {
+    "text": "Chromatin states in mouse development",
+    "orient": "none"
+  },
+  "description": [
+    "Mouse fetal ENCODE ChromHMM atlas",
+    "Group summaries show S1 relative to the pooled genome-wide background of the selected profiles. Switch to Frequency to see the fraction of called samples in each state.",
+    "Compare 15 chromatin states across 66 tissue-stage profiles. Select a state in the legend to highlight it across tissues. The tracks load at genomic spans up to 4 Mb.",
+    "Each row pools histone ChIP-seq replicates. Gata4 and Ascl1 TPM are means of two independent RNA-seq replicates for 12 matching tissue-stage conditions.",
+    "Chromatin states: ENCODE, Iros Barozzi and colleagues, David Gorkin and Yanxiao Zhang of the Bing Ren lab, and the UCSC Genome Browser. RNA-seq: ENCODE and the Barbara Wold lab. Gene models: GENCODE M25 with NCBI Gene and PubMed label scores from the MCCA recipe."
+  ],
+
+  "assembly": "mm10",
+  "bookmarks": {
+    "remote": {
+      "url": "bookmarks.json",
+      "initialBookmark": "Gata4 across developing tissues"
+    }
+  },
+
+  "scales": {
+    "x": {
+      "name": "genome",
+      "domain": [
+        { "chrom": "chr14", "pos": 63181234 },
+        { "chrom": "chr14", "pos": 63288624 }
+      ]
+    }
+  },
+  "resolve": { "scale": { "x": "shared" } },
+
+  "config": { "legendTrack": { "style": null } },
+  "spacing": 5,
+
+  "vconcat": [
+    {
+      "name": "mouse-chromhmm",
+      "height": "container",
+      "samples": {
+        "identity": {
+          "metadataSource": "mouse-atlas",
+          "displayNameField": "displayName"
+        },
+        "labelTitle": "Tissue and stage",
+        "labelLength": 120,
+        "labelOverflow": "fade",
+        "labelFontSize": 11
+      },
+      "sampleLayout": { "sampleHeight": 20, "sampleSpacingFactor": 0.08 },
+
+      "metadata": {
+        "title": null,
+        "titleReserve": false,
+        "attributeWidth": 14,
+        "missingValueColor": "#e5e7eb",
+        "sources": [
+          {
+            "id": "mouse-atlas",
+            "name": "Mouse fetal ENCODE",
+            "initialLoad": "*",
+            "excludeColumns": ["displayName"],
+            "backend": {
+              "backend": "data",
+              "data": {
+                "url": "../output/samples.tsv",
+                "format": {
+                  "type": "tsv",
+                  "parse": {
+                    "strongEnhancerPercent": "number",
+                    "polycombPercent": "number",
+                    "gata4Tpm": "number",
+                    "ascl1Tpm": "number"
+                  }
+                }
+              },
+              "sampleIdField": "sample"
+            },
+            "attributes": {
+              "tissue": {
+                "title": "Tissue",
+                "type": "nominal",
+                "visible": true
+              },
+              "stage": {
+                "title": "Stage",
+                "type": "ordinal",
+                "scale": {
+                  "type": "ordinal",
+                  "domain": [
+                    "E11.5",
+                    "E12.5",
+                    "E13.5",
+                    "E14.5",
+                    "E15.5",
+                    "E16.5",
+                    "P0"
+                  ],
+                  "range": [
+                    "#edf8fb",
+                    "#d0eaf2",
+                    "#a6d8e5",
+                    "#72bed2",
+                    "#439fb9",
+                    "#237c99",
+                    "#12556f"
+                  ]
+                }
+              },
+              "strongEnhancerPercent": {
+                "title": "Strong enhancer %",
+                "description": "Genome-wide percentage of segmented bases assigned En-Sd or En-Sp.",
+                "type": "quantitative",
+                "scale": { "scheme": "oranges", "zero": false }
+              },
+              "polycombPercent": {
+                "title": "Polycomb %",
+                "description": "Genome-wide percentage of segmented bases assigned Hc-P.",
+                "type": "quantitative",
+                "scale": { "scheme": "reds", "zero": false }
+              },
+              "gata4Tpm": {
+                "title": "Gata4 TPM",
+                "description": "Mean of two bulk RNA-seq replicates matched by tissue and stage.",
+                "type": "quantitative",
+                "scale": { "scheme": "blues" }
+              },
+              "ascl1Tpm": {
+                "title": "Ascl1 TPM",
+                "description": "Mean of two bulk RNA-seq replicates matched by tissue and stage.",
+                "type": "quantitative",
+                "scale": { "scheme": "blues" }
+              }
+            }
+          }
+        ]
+      },
+
+      "spec": {
+        "scales": {
+          "color": {
+            "domain": { "expr": "stateLabels" },
+            "range": [
+              "#006d2c",
+              "#c7e9c0",
+              "#cccccc",
+              "#41ab5d",
+              "#ffff00",
+              "#ffff00",
+              "#ffffc6",
+              "#7f7f7f",
+              "#7f7f7f",
+              "#08519c",
+              "#deebf7",
+              "#4292c6",
+              "#ff8d8d",
+              "#ffe2e2",
+              "#f8f8f8"
+            ]
+          }
+        },
+
+        "axes": {
+          "x": {
+            "orient": "bottom",
+            "title": null,
+            "grid": false,
+            "chromGrid": true,
+            "chromGridDash": [3, 3],
+            "chromGridColor": "lightgray"
+          }
+        },
+
+        "params": [
+          {
+            "name": "stateCodes",
+            "value": [
+              "Pr-A",
+              "Pr-W",
+              "Pr-B",
+              "Pr-F",
+              "En-Sd",
+              "En-Sp",
+              "En-W",
+              "En-Pd",
+              "En-Pp",
+              "Tr-S",
+              "Tr-P",
+              "Tr-I",
+              "Hc-P",
+              "Hc-H",
+              "NS"
+            ]
+          },
+          {
+            "name": "stateLabels",
+            "value": [
+              "Active promoter",
+              "Weak promoter",
+              "Bivalent promoter",
+              "Flanking promoter",
+              "Strong distal enhancer",
+              "Strong proximal enhancer",
+              "Weak enhancer",
+              "Poised distal enhancer",
+              "Poised proximal enhancer",
+              "Strong transcription",
+              "Permissive transcription",
+              "Initiating transcription",
+              "Polycomb repression",
+              "H3K9me3 heterochromatin",
+              "No significant signal"
+            ]
+          }
+        ],
+
+        "data": {
+          "url": "../output/state-coverage.tsv",
+          "format": { "type": "tsv", "parse": { "coveredBases": "number" } }
+        },
+        "transform": [
+          {
+            "type": "filter",
+            "expr": "indexof(visibleSamples, datum.sample) >= 0"
+          },
+          {
+            "type": "aggregate",
+            "groupby": ["state"],
+            "fields": ["coveredBases"],
+            "ops": ["sum"],
+            "as": ["coveredBases"]
+          },
+          {
+            "type": "joinaggregate",
+            "fields": ["coveredBases"],
+            "ops": ["sum"],
+            "as": ["totalBases"]
+          },
+          {
+            "type": "formula",
+            "expr": "datum.coveredBases / datum.totalBases",
+            "as": "q"
+          },
+          {
+            "type": "formula",
+            "expr": "indexof(stateCodes, datum.state)",
+            "as": "stateIndex"
+          },
+          {
+            "type": "formula",
+            "expr": "stateLabels[datum.stateIndex]",
+            "as": "stateLabel"
+          },
+          { "type": "publish", "dataset": "state-background" }
+        ],
+
+        "layer": [
+          {
+            "name": "chromatin-states",
+            "resolve": { "scale": { "color": "shared" } },
+            "params": [
+              { "name": "windowSize", "value": 4000000 },
+              {
+                "name": "viewOpacity",
+                "expr": "span(domain('x')) <= windowSize ? 1 : 0",
+                "transition": {
+                  "type": "lerp",
+                  "halfLife": 60,
+                  "epsilon": 0.02
+                }
+              },
+              {
+                "name": "selectedStates",
+                "select": {
+                  "type": "point",
+                  "encodings": ["color"],
+                  "toggle": true
+                },
+                "bind": "legend"
+              },
+              {
+                "name": "summaryMeasure",
+                "value": "s1",
+                "bind": {
+                  "input": "radio",
+                  "options": ["s1", "frequency"],
+                  "labels": ["S1 (bits)", "Frequency"],
+                  "name": "Group summary"
+                }
+              }
+            ],
+
+            "data": {
+              "lazy": {
+                "type": "bigbed",
+                "url": "../output/chromatin-states.bb",
+                "windowSize": { "expr": "windowSize" }
+              }
+            },
+            "transform": [
+              {
+                "type": "linearizeGenomicCoordinate",
+                "chrom": "chrom",
+                "pos": ["chromStart", "chromEnd"],
+                "as": ["start", "end"]
+              },
+              {
+                "type": "formula",
+                "expr": "stateLabels[indexof(stateCodes, datum.name)]",
+                "as": "state"
+              }
+            ],
+
+            "mark": { "type": "rect", "minWidth": 0.5 },
+            "opacity": { "expr": "viewOpacity" },
+            "encoding": {
+              "sample": { "field": "sample" },
+              "x": { "field": "start", "type": "locus" },
+              "x2": { "field": "end" },
+              "color": {
+                "field": "state",
+                "type": "nominal",
+                "legend": {
+                  "title": "Chromatin state",
+                  "orient": "right",
+                  "symbolOpacity": 1,
+                  "symbolStrokeColor": "#a3aab0",
+                  "symbolStrokeWidth": 0.5
+                }
+              },
+              "opacity": {
+                "condition": {
+                  "test": { "param": "selectedStates" },
+                  "value": 1
+                },
+                "value": 0.12
+              },
+              "tooltip": [
+                { "field": "state", "title": "Chromatin state" },
+                { "field": "name", "title": "State code" },
+                { "field": "chrom", "title": "Chromosome" }
+              ]
+            },
+
+            "aggregateSamples": [
+              {
+                "name": "state-summary",
+                "height": 46,
+                "padding": { "bottom": 2 },
+                "opacity": { "expr": "viewOpacity" },
+                "view": { "stroke": "lightgray", "strokeWidth": 1 },
+                "mark": { "type": "rect" },
+
+                "transform": [
+                  {
+                    "type": "categoricalCoverage",
+                    "chrom": "chrom",
+                    "start": "start",
+                    "end": "end",
+                    "category": "name"
+                  },
+                  {
+                    "type": "lookup",
+                    "from": { "name": "state-background" },
+                    "key": "state",
+                    "fields": "category",
+                    "values": ["q", "stateIndex", "stateLabel"]
+                  },
+                  {
+                    "type": "formula",
+                    "expr": "summaryMeasure === 'frequency' ? datum.count / datum.total : datum.q > 0 ? (datum.count / datum.total) * log((datum.count / datum.total) / datum.q) / log(2) : null",
+                    "as": "value"
+                  },
+                  { "type": "filter", "expr": "datum.value != null" },
+                  {
+                    "type": "stack",
+                    "offset": "diverging",
+                    "field": "value",
+                    "groupby": ["chrom", "start"],
+                    "sort": { "field": "stateIndex" }
+                  }
+                ],
+
+                "encoding": {
+                  "x": { "field": "start", "type": "locus" },
+                  "y": {
+                    "field": "y0",
+                    "type": "quantitative",
+                    "scale": {
+                      "domain": { "source": "viewport" },
+                      "zero": true
+                    },
+                    "axis": { "title": null, "tickCount": 2 }
+                  },
+                  "y2": { "field": "y1" },
+                  "color": {
+                    "field": "stateLabel",
+                    "type": "nominal",
+                    "legend": null
+                  },
+                  "opacity": { "value": 1 },
+                  "tooltip": [
+                    { "field": "stateLabel", "title": "Chromatin state" },
+                    { "field": "count", "title": "Samples in state" },
+                    { "field": "total", "title": "Called samples" },
+                    {
+                      "expr": "format(datum.count / datum.total, '.1%')",
+                      "title": "Frequency"
+                    },
+                    {
+                      "field": "q",
+                      "title": "Genome-wide background",
+                      "format": ".2%"
+                    },
+                    {
+                      "expr": "datum.q > 0 ? format(summaryMeasure === 's1' ? datum.value : (datum.count / datum.total) * log((datum.count / datum.total) / datum.q) / log(2), '+.3f') : null",
+                      "title": "S1 (bits)"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+
+    { "import": { "url": "gencode-genes.json" } }
+  ]
+}

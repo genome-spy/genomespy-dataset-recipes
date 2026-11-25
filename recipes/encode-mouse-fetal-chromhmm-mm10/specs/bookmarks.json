@@ -1,0 +1,218 @@
+[
+  {
+    "name": "Gata4 across developing tissues",
+    "actions": [
+      {
+        "type": "sampleView/filterByNominal",
+        "payload": {
+          "attribute": {
+            "type": "SAMPLE_ATTRIBUTE",
+            "specifier": "tissue"
+          },
+          "values": [
+            "Forebrain",
+            "Heart",
+            "Limb"
+          ]
+        }
+      },
+      {
+        "type": "sampleView/sortBy",
+        "payload": {
+          "attribute": {
+            "type": "SAMPLE_ATTRIBUTE",
+            "specifier": "stage"
+          },
+          "order": "ascending"
+        }
+      },
+      {
+        "type": "sampleView/groupByNominal",
+        "payload": {
+          "attribute": {
+            "type": "SAMPLE_ATTRIBUTE",
+            "specifier": "tissue"
+          }
+        }
+      }
+    ],
+    "scaleDomains": {
+      "genome": [
+        {
+          "chrom": "chr14",
+          "pos": 63181234
+        },
+        {
+          "chrom": "chr14",
+          "pos": 63288624
+        }
+      ]
+    },
+    "notes": "Compare the chromatin states across developmental stages in each tissue. In S1 mode, states above zero are more frequent than expected from the shared genome-wide background. Switch to Frequency for fractions of called samples. Press E over a row to inspect the individual samples. [Epilogos S1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12262391/)"
+  },
+  {
+    "name": "Gata4 in the embryonic heart",
+    "actions": [
+      {
+        "type": "sampleView/filterByNominal",
+        "payload": {
+          "attribute": {
+            "type": "SAMPLE_ATTRIBUTE",
+            "specifier": "stage"
+          },
+          "values": [
+            "E12.5"
+          ]
+        }
+      },
+      {
+        "type": "sampleView/filterByNominal",
+        "payload": {
+          "attribute": {
+            "type": "SAMPLE_ATTRIBUTE",
+            "specifier": "tissue"
+          },
+          "values": [
+            "Heart",
+            "Forebrain",
+            "Limb"
+          ]
+        }
+      },
+      {
+        "type": "sampleView/sortBy",
+        "payload": {
+          "attribute": {
+            "type": "SAMPLE_ATTRIBUTE",
+            "specifier": "gata4Tpm"
+          },
+          "order": "descending"
+        }
+      }
+    ],
+    "scaleDomains": {
+      "genome": [
+        {
+          "chrom": "chr14",
+          "pos": 63181234
+        },
+        {
+          "chrom": "chr14",
+          "pos": 63288624
+        }
+      ]
+    },
+    "notes": "At E12.5, Gata4 has an active promoter and 32 kb of strong-enhancer segments across this window in heart. At the GENCODE transcription start site, both forebrain and limb instead carry the Polycomb repression state. Mean Gata4 expression is 153.0 TPM in heart, 0.1 in forebrain, and 0.6 in limb. [Gorkin et al., Figure 2b](https://www.nature.com/articles/s41586-020-2093-3#Fig2)"
+  },
+  {
+    "name": "Hopx during lung development",
+    "actions": [
+      {
+        "type": "sampleView/filterByNominal",
+        "payload": {
+          "attribute": {
+            "type": "SAMPLE_ATTRIBUTE",
+            "specifier": "tissue"
+          },
+          "values": [
+            "Lung"
+          ]
+        }
+      },
+      {
+        "type": "sampleView/sortBy",
+        "payload": {
+          "attribute": {
+            "type": "SAMPLE_ATTRIBUTE",
+            "specifier": "stage"
+          },
+          "order": "ascending"
+        }
+      }
+    ],
+    "scaleDomains": {
+      "genome": [
+        {
+          "chrom": "chr5",
+          "pos": 77084370
+        },
+        {
+          "chrom": "chr5",
+          "pos": 77116768
+        }
+      ]
+    },
+    "notes": "Follow the four lung rows from E14.5 to birth. Strong-enhancer segments in the Hopx window cover 0, 0.8, 1.4, and 2.8 kb. Select the two strong-enhancer states in the legend to follow the yellow intervals. This view reproduces the chromatin-state panel from [Gorkin et al., Figure 3g](https://www.nature.com/articles/s41586-020-2093-3#Fig3).\n\nIn a separate lineage-tracing study, 84% of the lung cells traced from *Hopx*-expressing cells labeled at E15.5 were alveolar type I cells at postnatal day 30. [Frank et al., Figure 1F](https://pmc.ncbi.nlm.nih.gov/articles/PMC6410851/)"
+  },
+  {
+    "name": "Ascl1 in the embryonic forebrain",
+    "actions": [
+      {
+        "type": "sampleView/filterByNominal",
+        "payload": {
+          "attribute": {
+            "type": "SAMPLE_ATTRIBUTE",
+            "specifier": "stage"
+          },
+          "values": [
+            "E12.5"
+          ]
+        }
+      },
+      {
+        "type": "sampleView/filterByNominal",
+        "payload": {
+          "attribute": {
+            "type": "SAMPLE_ATTRIBUTE",
+            "specifier": "tissue"
+          },
+          "values": [
+            "Forebrain",
+            "Heart",
+            "Limb"
+          ]
+        }
+      },
+      {
+        "type": "sampleView/sortBy",
+        "payload": {
+          "attribute": {
+            "type": "SAMPLE_ATTRIBUTE",
+            "specifier": "ascl1Tpm"
+          },
+          "order": "descending"
+        }
+      }
+    ],
+    "scaleDomains": {
+      "genome": [
+        {
+          "chrom": "chr10",
+          "pos": 87301848
+        },
+        {
+          "chrom": "chr10",
+          "pos": 87515210
+        }
+      ]
+    },
+    "notes": "At E12.5 the Ascl1 promoter is active in forebrain and bivalent in heart and limb. The forebrain window contains 14.6 kb of strong-enhancer segments, and mean Ascl1 expression is 53.8 TPM in forebrain. [Gorkin et al., Figure 4c](https://www.nature.com/articles/s41586-020-2093-3#Fig4)"
+  },
+  {
+    "name": "All 66 tissue-stage profiles",
+    "actions": [],
+    "scaleDomains": {
+      "genome": [
+        {
+          "chrom": "chr14",
+          "pos": 63181234
+        },
+        {
+          "chrom": "chr14",
+          "pos": 63288624
+        }
+      ]
+    },
+    "notes": "Compare the Gata4 locus across the full mouse fetal atlas with all 66 profiles fitted in view. Press E over a row to open a close-up of nearby profiles. Use the metadata columns to sort or filter by stage or by genome-wide chromatin-state coverage. The view loads state segments in windows up to 4 Mb."
+  }
+]

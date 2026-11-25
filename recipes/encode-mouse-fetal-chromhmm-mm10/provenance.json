@@ -1,0 +1,858 @@
+{
+  "schemaVersion": 2,
+  "releaseId": "v3",
+  "recipeId": "encode-mouse-fetal-chromhmm-mm10",
+  "sources": [
+    {
+      "id": "mouse-chromhmm",
+      "title": "ENCODE3 mouse fetal 15-state ChromHMM",
+      "provider": "UCSC Genome Browser and ENCODE",
+      "assembly": "mm10",
+      "trackPage": "https://genome.ucsc.edu/cgi-bin/hgTrackUi?db=mm10&g=encode3RenChromHmm",
+      "files": [
+        {
+          "path": "chromhmm/encode3RenChromHmmFacialE11.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmFacialE11.bb",
+          "fileSizeBytes": 3554116,
+          "sha256": "e2f9d3f3068a9f5731fe8863a885dd3df4c1c5249347aeb2752794f69aed78ee"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmFacialE12.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmFacialE12.bb",
+          "fileSizeBytes": 4365634,
+          "sha256": "9936d74ed8d8b3b084fb85f7f2ab57b4792a6f2be61da5716941607df3d0a7fd"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmFacialE13.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmFacialE13.bb",
+          "fileSizeBytes": 5775484,
+          "sha256": "956fe3f304254083419286a238ac31f1104922f9fe530b704fc442cd34ec4808"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmFacialE14.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmFacialE14.bb",
+          "fileSizeBytes": 4630220,
+          "sha256": "b063813245543691342f8af96651ef993c9db506a8a0c08781ea365f3aa99f81"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmFacialE15.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmFacialE15.bb",
+          "fileSizeBytes": 4743955,
+          "sha256": "e960bd2ff1e9014f144dcfbc37fe904f7298ed348cb7f283d2d367b1d91546c4"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmForebrainE11.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmForebrainE11.bb",
+          "fileSizeBytes": 3334241,
+          "sha256": "844e03914abf48256a5f5cd47a09aea902f683b3c6b8a52bf923066b190bdf30"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmForebrainE12.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmForebrainE12.bb",
+          "fileSizeBytes": 5090790,
+          "sha256": "2fbf4240d1f6784e3b4bd8e0bf9c110b72a23be2a78645a54b182fb420cc3920"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmForebrainE13.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmForebrainE13.bb",
+          "fileSizeBytes": 5310864,
+          "sha256": "53203d195e67d585c723983930a7d3148bb32bb77bff116ebe67c180dbc1c8eb"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmForebrainE14.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmForebrainE14.bb",
+          "fileSizeBytes": 3992549,
+          "sha256": "4ac3ab64c7637b3b2153b0d910fbb104794bda4b02d9a263fd21b2003b8f8be5"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmForebrainE15.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmForebrainE15.bb",
+          "fileSizeBytes": 5255253,
+          "sha256": "b040261458dd6bc0d4bf6523e61b4ea1579721125ad6769a0084c9a6a9029281"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmForebrainE16.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmForebrainE16.bb",
+          "fileSizeBytes": 5520818,
+          "sha256": "a21fb21d572009d389938eae67c728e5b9c654ae586638a0d45b4e380e258f37"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmForebrainP0.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmForebrainP0.bb",
+          "fileSizeBytes": 3601619,
+          "sha256": "a2ac2d689fccd4043868068318f6d2e3e569025772daea006bd0965c636097eb"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmHeartE11.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmHeartE11.bb",
+          "fileSizeBytes": 5528672,
+          "sha256": "ad722d9ed69b4736b1ca86bca099b7caafd737c33d1884ea048631f2ce4b1f4d"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmHeartE12.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmHeartE12.bb",
+          "fileSizeBytes": 6860821,
+          "sha256": "8f3dc12b131767651d1db7ebcdf77e2674e03f7bf9e7012f871577330f4ace0d"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmHeartE13.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmHeartE13.bb",
+          "fileSizeBytes": 7068362,
+          "sha256": "dfa2fd8836a5d9cf2e845803410deab6f9c87e7b540a4d7572663c5a6291da70"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmHeartE14.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmHeartE14.bb",
+          "fileSizeBytes": 5977729,
+          "sha256": "d26ef96cb60ea51fea371941b898fba0c5e0afa2e4a61dd21c1f8f727d679a01"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmHeartE15.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmHeartE15.bb",
+          "fileSizeBytes": 5803846,
+          "sha256": "dc41cca85f96ea08b5993dde3ec433ce9a1d08512c22b19880e317711e4ee832"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmHeartE16.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmHeartE16.bb",
+          "fileSizeBytes": 6621633,
+          "sha256": "f2cc4baa6efd7ce4d538e64cd7007216601080a9884e39f26a86cafd8f877cdb"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmHeartP0.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmHeartP0.bb",
+          "fileSizeBytes": 4628646,
+          "sha256": "167b92df628b965c2429a3515ebad6c2acbea49b8a09c8714fefc5f7be2ed8f4"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmHindbrainE11.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmHindbrainE11.bb",
+          "fileSizeBytes": 3620109,
+          "sha256": "14365e702118bef8deaa4cf49215a4ecddb2a6ab56c7b455f1edf2bcc172ace1"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmHindbrainE12.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmHindbrainE12.bb",
+          "fileSizeBytes": 5009821,
+          "sha256": "44ddd80acd620c373772dafb7beb72b2f0df88112fce950dfc1b7a47af6d51fc"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmHindbrainE13.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmHindbrainE13.bb",
+          "fileSizeBytes": 6064092,
+          "sha256": "fcb585e367ecfc23c5c6ae18aa41cfd250caa98ec323f21e24a8a70fb69f1977"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmHindbrainE14.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmHindbrainE14.bb",
+          "fileSizeBytes": 4482014,
+          "sha256": "897f493bda493c21917ae2ee09361bd8060411a18ba5de62508f15d4c3f071b5"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmHindbrainE15.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmHindbrainE15.bb",
+          "fileSizeBytes": 5283637,
+          "sha256": "6a79be7ff59adb23f56b0986a75fa502fc18495b19a7b75bbd6b7b06cfb8f08f"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmHindbrainE16.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmHindbrainE16.bb",
+          "fileSizeBytes": 5556707,
+          "sha256": "e2f6256ca2b6376c0877f671d5b4142c058c191d909c9bcfff7472898290c40a"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmHindbrainP0.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmHindbrainP0.bb",
+          "fileSizeBytes": 4020771,
+          "sha256": "89fc538e42f68b85b91a4fb07f36e8c3077bf1b3ab0ae72967798bbd3e83ceb9"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmIntestineE14.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmIntestineE14.bb",
+          "fileSizeBytes": 4742027,
+          "sha256": "623373fb9da68a57091ec8cbad26597451a5c9a2dec7c1484f1b80bb00a1d0d0"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmIntestineE15.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmIntestineE15.bb",
+          "fileSizeBytes": 4286929,
+          "sha256": "d9f937989a040088a002d0267eaa2a581d6ee5b9c27c0c41c95e248e8ace6ed6"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmIntestineE16.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmIntestineE16.bb",
+          "fileSizeBytes": 4689066,
+          "sha256": "15fe5e6216e99dedd32276cb210275b2b34410f83d0f97df5a093c35fcd00b76"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmIntestineP0.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmIntestineP0.bb",
+          "fileSizeBytes": 3578752,
+          "sha256": "9d740c0b3bc59745deda3687565ce23071a8656fc2dc36a8954c9a86e517980c"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmKidneyE14.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmKidneyE14.bb",
+          "fileSizeBytes": 3532069,
+          "sha256": "02bca52a9bcf7e23820a4e564b74ea224ff9fc8929d9366d5f9ce6a0677a660f"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmKidneyE15.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmKidneyE15.bb",
+          "fileSizeBytes": 5575295,
+          "sha256": "b6fff3f0980db188a8509b8f068f07a2fb8a7ab26f6299326675ec4cd266a028"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmKidneyE16.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmKidneyE16.bb",
+          "fileSizeBytes": 5249960,
+          "sha256": "0cfa3ba3ef54c58c43e85dea3a82bca1da3aefb179bbc26881ed5a6140559fa5"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmKidneyP0.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmKidneyP0.bb",
+          "fileSizeBytes": 3759840,
+          "sha256": "4e045a41ae87cc4c356ef2c023196886432bbe1753fb48ba30fe49e98ebe9003"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLimbE11.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLimbE11.bb",
+          "fileSizeBytes": 4014431,
+          "sha256": "840c54a0ea13ebdd9908180490543785a84740b1d3814295d994c1c814bf9202"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLimbE12.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLimbE12.bb",
+          "fileSizeBytes": 5351789,
+          "sha256": "3b6cccfa67a480c43aec0f1d51e7e8536260260d408ac945f908ed5c935bc40f"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLimbE13.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLimbE13.bb",
+          "fileSizeBytes": 6114462,
+          "sha256": "2b33f2d442363b63a1ec72577ad8ff14ef2b9dd82c9b5b0cb0cb547ab5f042b2"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLimbE14.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLimbE14.bb",
+          "fileSizeBytes": 4606234,
+          "sha256": "b2247e31a3b1dce8ab83e4cf73a3f9f23de1524c3bc436072470756474594197"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLimbE15.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLimbE15.bb",
+          "fileSizeBytes": 4698042,
+          "sha256": "a481f88d50b39ce1764236f1de3723bd1ab308b72daea639341c1c17d52587b1"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLiverE11.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLiverE11.bb",
+          "fileSizeBytes": 4292312,
+          "sha256": "beaf3159e2442fa8617f56b3e3e2f3d0f39f411d929c8e19adeb8787f599fe1b"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLiverE12.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLiverE12.bb",
+          "fileSizeBytes": 4679507,
+          "sha256": "1c663a21633b05b913ef20cd93d0831059f439d99313a6ba7754d954a4bc37dc"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLiverE13.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLiverE13.bb",
+          "fileSizeBytes": 4529683,
+          "sha256": "6f09d845be9965dad7218628efe5275148e504e8faf109329612840951c4341b"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLiverE14.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLiverE14.bb",
+          "fileSizeBytes": 3984749,
+          "sha256": "467616f2f0cd91fd530e235f9dfdd8d8720f14078573ebdbde54fac7e9bbc284"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLiverE15.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLiverE15.bb",
+          "fileSizeBytes": 3931862,
+          "sha256": "fa2211bc939e1482a975c952b8bb37d1ba867ed55e9174edac1fe101e4ed536e"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLiverE16.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLiverE16.bb",
+          "fileSizeBytes": 4758436,
+          "sha256": "0d2009be13acdc37674efab9be18053b766d4e1f2f98cf5e95e5aab1a8594fbc"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLiverP0.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLiverP0.bb",
+          "fileSizeBytes": 4849139,
+          "sha256": "f4d0c787743e4eaa9180f1e18cb9a3406a811f213f968b1ced2cbed02b66a483"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLungE14.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLungE14.bb",
+          "fileSizeBytes": 3652470,
+          "sha256": "0ccc065bf4397d2c8422f9e1b0e25e5d1816b97e78f69f28b7d00d05b7786730"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLungE15.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLungE15.bb",
+          "fileSizeBytes": 5118208,
+          "sha256": "2df8a6a203781fedfd653978a3967f19333148481f7ebd201adff7748bafa0da"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLungE16.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLungE16.bb",
+          "fileSizeBytes": 6159683,
+          "sha256": "a6f8e84dda83410c7816ee5e82b35a9979d7182b34ed5f2e2dd29a66c28cd097"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmLungP0.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmLungP0.bb",
+          "fileSizeBytes": 4214406,
+          "sha256": "00ffb2a2c650840f901c5cf66f5bed77fe28a81b9e773935a8bb2d01b290f56c"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmMidbrainE11.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmMidbrainE11.bb",
+          "fileSizeBytes": 3752742,
+          "sha256": "52abcaa1ef72630eb8b553108136a39e74eecf4626915e26745c086018901de2"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmMidbrainE12.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmMidbrainE12.bb",
+          "fileSizeBytes": 4915572,
+          "sha256": "a93e963c48f633556c3c862b0e2595a01779bc6df5bf06d391a484c2131b7593"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmMidbrainE13.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmMidbrainE13.bb",
+          "fileSizeBytes": 5504731,
+          "sha256": "cb1bd669604cad4e582aecd833a4d67e82d731bc2ce8b15d63f1aedf4c752988"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmMidbrainE14.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmMidbrainE14.bb",
+          "fileSizeBytes": 4523375,
+          "sha256": "cc76f2bb2b9e452c3224e5445819bb4ee460e8ba9d4e0ac92028a7290c6a1d8b"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmMidbrainE15.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmMidbrainE15.bb",
+          "fileSizeBytes": 4819375,
+          "sha256": "7aecca86a780121a265962a13b7c122dfa0c6e39e038cfb96c8ea216a7fe83dd"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmMidbrainE16.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmMidbrainE16.bb",
+          "fileSizeBytes": 5594603,
+          "sha256": "c146f743437ccfc6f2934e5c4a6fe339d33b8676f0441560780257e0c10f444a"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmMidbrainP0.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmMidbrainP0.bb",
+          "fileSizeBytes": 4031160,
+          "sha256": "bbeb0bb32f5d3687b4e872d541ffdfd7e9c26a3bd6a133192471977f68aaeb57"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmNeuralE11.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmNeuralE11.bb",
+          "fileSizeBytes": 3836909,
+          "sha256": "208f1d5ae677e686d34160fd9d6cbbecd5678dfa0fc6b2afb222dde211fa053d"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmNeuralE12.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmNeuralE12.bb",
+          "fileSizeBytes": 4202511,
+          "sha256": "75b4b066733385460e5a561d05303d3ba46e8d3ee57e5f090677328cf036e162"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmNeuralE13.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmNeuralE13.bb",
+          "fileSizeBytes": 6005081,
+          "sha256": "10f29bd41b7e398dd120f187b0a717c079a01a1fc5f483bd310ee118b5240a07"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmNeuralE14.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmNeuralE14.bb",
+          "fileSizeBytes": 3513686,
+          "sha256": "f2e358d18973f4784dd112c5e450d73dc3b54a4a7442327a4f6ee98b16028580"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmNeuralE15.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmNeuralE15.bb",
+          "fileSizeBytes": 5313564,
+          "sha256": "d8d2bf3d6f9d2dc751dda0dd95a82e1ac7ffd73df8843b9c18dfdcd64c3ec9a2"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmStomachE14.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmStomachE14.bb",
+          "fileSizeBytes": 3183728,
+          "sha256": "7ecea9ef592a6e9c75a0318bfc0d5ba52ee320190fdfbc326cbae16a4bbbfdd3"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmStomachE15.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmStomachE15.bb",
+          "fileSizeBytes": 4195925,
+          "sha256": "a8fa8bfd7b75682f7bd538d6bcebac177da85cd30c98bfaed7678c16e26b931c"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmStomachE16.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmStomachE16.bb",
+          "fileSizeBytes": 4675223,
+          "sha256": "302e499bef69d0675cd5103688cfede199f30eedfd1a2d3ce90011b0b85edb75"
+        },
+        {
+          "path": "chromhmm/encode3RenChromHmmStomachP0.bb",
+          "url": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/encode3RenChromHmmStomachP0.bb",
+          "fileSizeBytes": 3840671,
+          "sha256": "90c4a63860b4a31710525983993a2ed0fe31c349e1233834e1dd0dda69b0dae4"
+        }
+      ],
+      "directory": "https://hgdownload.soe.ucsc.edu/gbdb/mm10/encode3/chromHmm/"
+    },
+    {
+      "id": "mm10",
+      "title": "UCSC mm10 chromosome sizes",
+      "path": "mm10.chrom.sizes",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/mm10/bigZips/mm10.chrom.sizes",
+      "fileSizeBytes": 1405,
+      "sha256": "55463d59f400b2c8260d100f4b521800ee773fa9711fe3f6dad9c7887db2574f"
+    },
+    {
+      "id": "encode-rna",
+      "title": "ENCODE bulk RNA-seq gene quantifications",
+      "provider": "ENCODE, Barbara Wold lab",
+      "assembly": "mm10",
+      "selection": "Two biological replicates for each of 12 forebrain, heart and limb tissue-stage conditions.",
+      "files": [
+        {
+          "path": "rna/ENCFF696BTU.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/f564e283-d8fa-4d57-b255-84941990a2d5/ENCFF696BTU.tsv",
+          "fileSizeBytes": 11875909,
+          "sha256": "90603e8a916442d7aa351efca5e175b3e8fe0c5bd8bc20cfc8569a0cce40e79e",
+          "accession": "ENCFF696BTU",
+          "experiment": "ENCSR160IIN",
+          "tissue": "Forebrain",
+          "stageLabel": "E11.5",
+          "biologicalReplicate": 1,
+          "md5": "e7eb7276a9a15fed4549e1a84b717f9d"
+        },
+        {
+          "path": "rna/ENCFF042VCB.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/308254c7-06aa-4d23-8506-342eeb2a36c5/ENCFF042VCB.tsv",
+          "fileSizeBytes": 11889550,
+          "sha256": "096a8b47e2aba5c791bae20e5a3e8477bd2bdf479ad8fbefab779bd44e74202f",
+          "accession": "ENCFF042VCB",
+          "experiment": "ENCSR160IIN",
+          "tissue": "Forebrain",
+          "stageLabel": "E11.5",
+          "biologicalReplicate": 2,
+          "md5": "00f3ce1a6f3af98d5c2f0d9067038db7"
+        },
+        {
+          "path": "rna/ENCFF698XIB.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/eb9c4913-c6d1-4a2d-bf5f-652b6de088ad/ENCFF698XIB.tsv",
+          "fileSizeBytes": 11886868,
+          "sha256": "6ff9e08cb05619765f1359c99a91bc007eca2a71e70415a59a59f1f900a8d6b4",
+          "accession": "ENCFF698XIB",
+          "experiment": "ENCSR647QBV",
+          "tissue": "Forebrain",
+          "stageLabel": "E12.5",
+          "biologicalReplicate": 1,
+          "md5": "49667b83b331c0abf6ac2222fa0e395b"
+        },
+        {
+          "path": "rna/ENCFF649WEQ.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/28c170b2-ebd7-4c84-9b1c-dbb782bc6b00/ENCFF649WEQ.tsv",
+          "fileSizeBytes": 11886391,
+          "sha256": "7f40f80927a2f9789bf66c430f3179da298c4a539be1326c6fb60868f4c01bb4",
+          "accession": "ENCFF649WEQ",
+          "experiment": "ENCSR647QBV",
+          "tissue": "Forebrain",
+          "stageLabel": "E12.5",
+          "biologicalReplicate": 2,
+          "md5": "552c0763e5a92f704b2fadd694de9c4b"
+        },
+        {
+          "path": "rna/ENCFF088OEQ.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/24/9a45475b-e3fa-48da-a488-d5b41ce7f8ad/ENCFF088OEQ.tsv",
+          "fileSizeBytes": 11886561,
+          "sha256": "51a9ecab93adf33a6e86d17f1544779a703176263a121bfd0f1122b2ae464b94",
+          "accession": "ENCFF088OEQ",
+          "experiment": "ENCSR970EWM",
+          "tissue": "Forebrain",
+          "stageLabel": "E13.5",
+          "biologicalReplicate": 1,
+          "md5": "dab7effbdf52be75433e66c52b33aab7"
+        },
+        {
+          "path": "rna/ENCFF794PWS.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/24/a648ab6e-d773-47b0-8c40-3d230f6a92e3/ENCFF794PWS.tsv",
+          "fileSizeBytes": 11890562,
+          "sha256": "f4654dda676b3d65eca933ede003972e4fee7e86cf38784f621837ba4198964b",
+          "accession": "ENCFF794PWS",
+          "experiment": "ENCSR970EWM",
+          "tissue": "Forebrain",
+          "stageLabel": "E13.5",
+          "biologicalReplicate": 2,
+          "md5": "fbae17b5ea5e4f1d1f83cfffcb190546"
+        },
+        {
+          "path": "rna/ENCFF080PBH.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/e1e8a05d-0089-4400-a061-fd9f5fb4d670/ENCFF080PBH.tsv",
+          "fileSizeBytes": 11891757,
+          "sha256": "0bb8211f6e1027657423cfbaacd82f59953485008fde47b341d7534c3c35dff4",
+          "accession": "ENCFF080PBH",
+          "experiment": "ENCSR752RGN",
+          "tissue": "Forebrain",
+          "stageLabel": "E15.5",
+          "biologicalReplicate": 1,
+          "md5": "d9f8407dc23253e355301c47c83a41c4"
+        },
+        {
+          "path": "rna/ENCFF890FJF.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/c30e4277-456a-4f87-937a-ebfb99f66883/ENCFF890FJF.tsv",
+          "fileSizeBytes": 11887794,
+          "sha256": "058f0d4ccfac7e9e89ab5af8e6377d7e58d65477009f602f97615fb8821d42fd",
+          "accession": "ENCFF890FJF",
+          "experiment": "ENCSR752RGN",
+          "tissue": "Forebrain",
+          "stageLabel": "E15.5",
+          "biologicalReplicate": 2,
+          "md5": "3a299908f05a69c3c01959d939380675"
+        },
+        {
+          "path": "rna/ENCFF159DWP.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/ee5b0539-a40d-44e4-9cc2-86a783d92883/ENCFF159DWP.tsv",
+          "fileSizeBytes": 11893961,
+          "sha256": "46fdf7011981c19679583d5828d21545bb3d834c66fcd3701b4800541c90cdbf",
+          "accession": "ENCFF159DWP",
+          "experiment": "ENCSR691OPQ",
+          "tissue": "Heart",
+          "stageLabel": "E11.5",
+          "biologicalReplicate": 1,
+          "md5": "b80a13c550966b2cf2960c8fd3a0706e"
+        },
+        {
+          "path": "rna/ENCFF168UJM.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/8f9b6ce5-773d-481d-bb3a-f3ae036d56b8/ENCFF168UJM.tsv",
+          "fileSizeBytes": 11883149,
+          "sha256": "b7b927f7202cc6f56239cb600abe011dc064b207ba7d81fa58604ecf36ffa8b3",
+          "accession": "ENCFF168UJM",
+          "experiment": "ENCSR691OPQ",
+          "tissue": "Heart",
+          "stageLabel": "E11.5",
+          "biologicalReplicate": 2,
+          "md5": "76e26d27e6a8b3026cbf6244312e310a"
+        },
+        {
+          "path": "rna/ENCFF484QWQ.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/6f5232d2-37b8-443c-a988-795b73e5a744/ENCFF484QWQ.tsv",
+          "fileSizeBytes": 11891743,
+          "sha256": "1f1c6255d53ee9cbff1f66d34be353d7aef95f43a4da0180bd287dc0bc95b6a3",
+          "accession": "ENCFF484QWQ",
+          "experiment": "ENCSR150CUE",
+          "tissue": "Heart",
+          "stageLabel": "E12.5",
+          "biologicalReplicate": 1,
+          "md5": "cd62226fc2e975b5f3aa547f33c546c8"
+        },
+        {
+          "path": "rna/ENCFF329HOZ.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/02ad8941-2a58-4a71-85d8-228dd7bfb42f/ENCFF329HOZ.tsv",
+          "fileSizeBytes": 11887604,
+          "sha256": "a6447e9ba9fb4272ea9eb94afe50359a69c8c698a38445df65df5b72088b7503",
+          "accession": "ENCFF329HOZ",
+          "experiment": "ENCSR150CUE",
+          "tissue": "Heart",
+          "stageLabel": "E12.5",
+          "biologicalReplicate": 2,
+          "md5": "e58a9de1c8e9bda7258e1e4b48469ac6"
+        },
+        {
+          "path": "rna/ENCFF148BEQ.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/cd9364d0-478f-403e-aa4b-526d79eba7ec/ENCFF148BEQ.tsv",
+          "fileSizeBytes": 11893064,
+          "sha256": "cf2189be67f28ed417545a9affbd3a03448e3f03706e56efa449816d657f32be",
+          "accession": "ENCFF148BEQ",
+          "experiment": "ENCSR284YKY",
+          "tissue": "Heart",
+          "stageLabel": "E13.5",
+          "biologicalReplicate": 1,
+          "md5": "12bd29422de2c44eecb119a7651c7106"
+        },
+        {
+          "path": "rna/ENCFF836QQS.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/dfe1cbb6-9e4b-4bd1-a8c9-6d7e035c489f/ENCFF836QQS.tsv",
+          "fileSizeBytes": 11891694,
+          "sha256": "aa18e5ce133dc29654bebe813381fb06ea3bab55d7e73b3b5b0169ed516fd9ca",
+          "accession": "ENCFF836QQS",
+          "experiment": "ENCSR284YKY",
+          "tissue": "Heart",
+          "stageLabel": "E13.5",
+          "biologicalReplicate": 2,
+          "md5": "5306f761f55fd93e58406ce679703d3f"
+        },
+        {
+          "path": "rna/ENCFF868TGE.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/ce2d59e6-f52b-4ff0-8e9b-56ac1106e508/ENCFF868TGE.tsv",
+          "fileSizeBytes": 11899067,
+          "sha256": "02a536cabf18c15ac6b9dba9a4004faefa68bc99fedfd83b588931e29e7f31d6",
+          "accession": "ENCFF868TGE",
+          "experiment": "ENCSR597UZW",
+          "tissue": "Heart",
+          "stageLabel": "E15.5",
+          "biologicalReplicate": 1,
+          "md5": "f247dbab885bb09469e1844d9b99fcd9"
+        },
+        {
+          "path": "rna/ENCFF227HCW.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/4a269950-1e57-480d-a814-036d9fbabc4d/ENCFF227HCW.tsv",
+          "fileSizeBytes": 11894952,
+          "sha256": "5b70b04cc944b75ea6b855f65799ad4c2a97fe1c2cd7e284f89cdccc8116837e",
+          "accession": "ENCFF227HCW",
+          "experiment": "ENCSR597UZW",
+          "tissue": "Heart",
+          "stageLabel": "E15.5",
+          "biologicalReplicate": 2,
+          "md5": "288da4c114d0e06657394c6dffb7e6a0"
+        },
+        {
+          "path": "rna/ENCFF836WUM.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/c4d5b5a8-46c9-42ea-bd62-d8162bd6f87a/ENCFF836WUM.tsv",
+          "fileSizeBytes": 11902399,
+          "sha256": "f89a129b652a32e87aaa8e6b720c9dd3ab7a8107f22fd3c349e7e6dc7f3ee331",
+          "accession": "ENCFF836WUM",
+          "experiment": "ENCSR541XZK",
+          "tissue": "Limb",
+          "stageLabel": "E11.5",
+          "biologicalReplicate": 1,
+          "md5": "f2627f7e4a2b000a19a493ece2ae0775"
+        },
+        {
+          "path": "rna/ENCFF999RRU.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/2a8daf66-f81b-4c07-9837-ccca120c8d1b/ENCFF999RRU.tsv",
+          "fileSizeBytes": 11892619,
+          "sha256": "4d2f013c3d3a3e5b0ad71e66358f39451afd52cd7b7d06d252540ac096cfbb7f",
+          "accession": "ENCFF999RRU",
+          "experiment": "ENCSR541XZK",
+          "tissue": "Limb",
+          "stageLabel": "E11.5",
+          "biologicalReplicate": 2,
+          "md5": "0776aa76cbf0abbc325783aaff0e0577"
+        },
+        {
+          "path": "rna/ENCFF346EZY.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/929ec9f7-6ab4-4b2b-813d-e4d15103361a/ENCFF346EZY.tsv",
+          "fileSizeBytes": 11882837,
+          "sha256": "c5cc5f2433a5768bdb935b421c02e6d0a7b3f1d233bdd4d602d52fc4f3b5821f",
+          "accession": "ENCFF346EZY",
+          "experiment": "ENCSR750YSX",
+          "tissue": "Limb",
+          "stageLabel": "E12.5",
+          "biologicalReplicate": 1,
+          "md5": "6ba676925267ce72fa19628ff452412d"
+        },
+        {
+          "path": "rna/ENCFF915GEL.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/b59acb22-2cf9-4906-aae4-e47f2ecd4693/ENCFF915GEL.tsv",
+          "fileSizeBytes": 11882388,
+          "sha256": "0f620b94218aefa603a3220d68884379477e33c881cd03efb3ba3d4225aa8a96",
+          "accession": "ENCFF915GEL",
+          "experiment": "ENCSR750YSX",
+          "tissue": "Limb",
+          "stageLabel": "E12.5",
+          "biologicalReplicate": 2,
+          "md5": "d1a8e7d92af8a63213595d6482c75543"
+        },
+        {
+          "path": "rna/ENCFF710BPJ.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/f3dcbf1e-6d14-4349-8236-899dd74d564b/ENCFF710BPJ.tsv",
+          "fileSizeBytes": 11883248,
+          "sha256": "91ae01eaebdff58baea2eec95362b135345d00bb3e1146df92254fcbfa9f419d",
+          "accession": "ENCFF710BPJ",
+          "experiment": "ENCSR347SQR",
+          "tissue": "Limb",
+          "stageLabel": "E13.5",
+          "biologicalReplicate": 1,
+          "md5": "d2b21cec9408f7826b996ae0674398d0"
+        },
+        {
+          "path": "rna/ENCFF734XAZ.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/c978736e-26ff-4c9e-842b-94c83a5a53ea/ENCFF734XAZ.tsv",
+          "fileSizeBytes": 11897623,
+          "sha256": "54b8c4d18015593d42786da9a5daa461ac60fd426769b70e64b899e2d6201ad7",
+          "accession": "ENCFF734XAZ",
+          "experiment": "ENCSR347SQR",
+          "tissue": "Limb",
+          "stageLabel": "E13.5",
+          "biologicalReplicate": 2,
+          "md5": "8c54cdb4e61753dac813d1cf83c6afba"
+        },
+        {
+          "path": "rna/ENCFF525DML.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/6ac456ab-03d0-4395-a71f-d734f8f3d6c2/ENCFF525DML.tsv",
+          "fileSizeBytes": 11890339,
+          "sha256": "b4bdcba29537e034f91c291c4c98bfa626114d5ba9925275dcfbac00b7920ed5",
+          "accession": "ENCFF525DML",
+          "experiment": "ENCSR830IVQ",
+          "tissue": "Limb",
+          "stageLabel": "E15.5",
+          "biologicalReplicate": 1,
+          "md5": "ae389e0b184c68eb723fdc221c469259"
+        },
+        {
+          "path": "rna/ENCFF081SJL.tsv",
+          "url": "https://encode-public.s3.amazonaws.com/2021/03/15/f7e44d9c-e463-4c4a-bbe4-5ea2978cdb0c/ENCFF081SJL.tsv",
+          "fileSizeBytes": 11897297,
+          "sha256": "409e0266a599752e4fe96dde78cd12c3e8e52f46460a059c2da5f73d69bed244",
+          "accession": "ENCFF081SJL",
+          "experiment": "ENCSR830IVQ",
+          "tissue": "Limb",
+          "stageLabel": "E15.5",
+          "biologicalReplicate": 2,
+          "md5": "794aca8d1f42f53bbb72537c99ab26d4"
+        }
+      ]
+    },
+    {
+      "id": "mcca-gencode-m25",
+      "title": "GENCODE M25 mouse gene models with NCBI Gene and PubMed label scores",
+      "recipeId": "mcca-cell-line-atlas-mm10",
+      "releaseId": "v1",
+      "recipeCommit": "332232376c31c7ae7a2fe4299a6342602a579aef",
+      "path": "gencodeGenes-mm10.tsv",
+      "url": "https://data.genomespy.app/datasets/mcca-cell-line-atlas-mm10/v1/external-data/gencodeGenes-mm10.tsv",
+      "fileSizeBytes": 4088981,
+      "sha256": "279f9aa3dad4d4bd340f8e5348d92761d82bf2a4d26034a6dde280f13d17d7a3"
+    },
+    {
+      "id": "gorkin-2020",
+      "title": "An atlas of dynamic chromatin landscapes in mouse fetal development",
+      "doi": "10.1038/s41586-020-2093-3",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "he-2020",
+      "title": "The changing mouse embryo transcriptome at whole tissue and single-cell resolution",
+      "doi": "10.1038/s41586-020-2536-x",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "parameters": {
+    "assembly": "mm10",
+    "bigBedType": "bed4+1",
+    "sampleCount": 66,
+    "stateCount": 15,
+    "rnaConditionCount": 12,
+    "strongEnhancerStates": [
+      "En-Sd",
+      "En-Sp"
+    ],
+    "polycombState": "Hc-P",
+    "bookmarkGenes": [
+      "Ascl1",
+      "Gata4",
+      "Hopx"
+    ]
+  },
+  "tools": {
+    "python": "3.14.7",
+    "bedToBigBed": "UCSC Kent v506, bedToBigBed 2.10 (macOS arm64)",
+    "bigBedToBed": "UCSC Kent v506, bigBedToBed 1 (macOS arm64)",
+    "sort": "macOS BSD sort, LC_ALL=C"
+  },
+  "outputs": {
+    "segments": {
+      "path": "output/chromatin-states.bb",
+      "recordCount": 21327234
+    },
+    "samples": {
+      "path": "output/samples.tsv",
+      "recordCount": 66
+    },
+    "geneAnnotations": {
+      "path": "output/gencodeGenes-mm10.tsv",
+      "recordCount": 55274
+    },
+    "stateCoverage": {
+      "path": "output/state-coverage.tsv",
+      "recordCount": 990
+    }
+  },
+  "validation": {
+    "stateColors": {
+      "NS": "255,255,255",
+      "Hc-H": "255,226,226",
+      "Pr-W": "199,233,192",
+      "Pr-B": "204,204,204",
+      "Hc-P": "255,141,141",
+      "Tr-P": "222,235,247",
+      "En-Pd": "127,127,127",
+      "Pr-A": "0,109,44",
+      "En-Pp": "127,127,127",
+      "Tr-S": "8,81,156",
+      "Pr-F": "65,171,93",
+      "En-W": "255,255,198",
+      "En-Sp": "255,255,0",
+      "En-Sd": "255,255,0",
+      "Tr-I": "66,146,198"
+    },
+    "bookmarks": {
+      "Gata4": {
+        "strongEnhancerBases": {
+          "HeartE12": 32000,
+          "ForebrainE12": 0,
+          "LimbE12": 600
+        },
+        "gencodeTssState": {
+          "HeartE12": "Pr-A",
+          "ForebrainE12": "Hc-P",
+          "LimbE12": "Hc-P"
+        }
+      },
+      "Ascl1": {
+        "strongEnhancerBases": {
+          "ForebrainE12": 14600,
+          "HeartE12": 0,
+          "LimbE12": 400
+        },
+        "gencodeTssState": {
+          "ForebrainE12": "Pr-A",
+          "HeartE12": "Pr-B",
+          "LimbE12": "Pr-B"
+        }
+      },
+      "Hopx": {
+        "strongEnhancerBases": {
+          "LungE14": 0,
+          "LungE15": 800,
+          "LungE16": 1400,
+          "LungP0": 2800
+        }
+      }
+    },
+    "recordCount": 21327234,
+    "tissueCount": 12
+  },
+  "distribution": {
+    "baseUrl": "https://data.genomespy.app/datasets/encode-mouse-fetal-chromhmm-mm10/v3/",
+    "artifacts": {
+      "output/chromatin-states.bb": {
+        "fileSizeBytes": 123021125,
+        "sha256": "af03ffe60e088f552452cbae8a798d4ae80d0c4c6dcd87ed3014bddc9582b4f1"
+      },
+      "output/samples.tsv": {
+        "fileSizeBytes": 4115,
+        "sha256": "cf3ad98442b6a2647d903746ca9561ff781a8c78516c773ca872c63d047b9509"
+      },
+      "output/gencodeGenes-mm10.tsv": {
+        "fileSizeBytes": 4088981,
+        "sha256": "279f9aa3dad4d4bd340f8e5348d92761d82bf2a4d26034a6dde280f13d17d7a3"
+      },
+      "output/state-coverage.tsv": {
+        "fileSizeBytes": 24199,
+        "sha256": "7ca79444d7118d07b0d1e3537823e0b891406f229d7c6dd9811b81de04cb18c5"
+      }
+    }
+  }
+}
