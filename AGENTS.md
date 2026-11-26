@@ -22,6 +22,9 @@ must not contain dataset artifacts.
   rights evidence, or refactors that reproduce the accepted outputs exactly.
 - Prefer one obvious preparation entrypoint and readable recipe-local code.
   Add shared abstractions only after repeated need.
+- Give preparation scripts a short header explaining what they produce and how.
+  Add brief comments at major stages and explain non-obvious data formats or
+  tool behavior so readers can skim the script and follow the workflow.
 - Python entrypoints use PEP 723 metadata and uv script locks when they have
   third-party dependencies. Use type annotations, `pathlib.Path`, deterministic
   output, and fail-fast validation. R and shell are fine when clearer.
