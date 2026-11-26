@@ -13,6 +13,7 @@ Reproducible wrangling scripts and provenance for datasets used in
 | Recipe | Use | Assembly | Specs |
 | --- | --- | --- | --- |
 | [`encode-k562-re2g`](recipes/encode-k562-re2g/) | Regulatory element–gene links | GRCh38 | Link and endpoint tracks |
+| [`geo-gm12878-dpnii-hic`](recipes/geo-gm12878-dpnii-hic/) | Within-chromosome GM12878 Hi-C | hg19 | Zoomable SELL promoter contact map |
 | [`nist-hg002-grch38-bam-slice`](recipes/nist-hg002-grch38-bam-slice/) | Indexed read-alignment slice | GRCh38 | BAM pileup |
 | [`ascat-simulated-tumors-hg19`](recipes/ascat-simulated-tumors-hg19/) | Simulated allele-specific copy number | hg19 | Copy-number and purity/ploidy views |
 | [`hcc1954-castle-severus-wakhan`](recipes/hcc1954-castle-severus-wakhan/) | Matched structural variants and copy number | GRCh38 | SV links and copy-number segments |

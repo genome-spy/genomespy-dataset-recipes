@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "releaseId": "v1",
+  "recipeId": "geo-gm12878-dpnii-hic",
+  "distribution": {
+    "baseUrl": "https://data.genomespy.app/datasets/geo-gm12878-dpnii-hic/v1/",
+    "artifacts": {
+      "output/gm12878-dpnii-cis.hic": {
+        "fileSizeBytes": 384471157,
+        "sha256": "709daddbe8868b1a120e231887065539dd622b4b3b31d71da819f2c76f904d47"
+      }
+    }
+  },
+  "sources": [
+    {
+      "accession": "GSE63525",
+      "citation": "Rao et al. (2014), Cell, doi:10.1016/j.cell.2014.11.021",
+      "referenceUrl": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63525",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63525/suppl/GSE63525_GM12878_insitu_DpnII_combined_30.hic",
+      "filename": "GSE63525_GM12878_insitu_DpnII_combined_30.hic",
+      "fileSizeBytes": 4700930342,
+      "sha256": "34e048ef6fd41dc9154a297f2a64d00c896f940a1a90ea38c3c4092ac7ecb995",
+      "lastModified": "Fri, 28 Oct 2016 10:25:55 GMT",
+      "sha256Ranges": [
+        {
+          "offset": 0,
+          "bytes": 262144,
+          "sha256": "7f0c500363ba5b21539d0d26ea514ddad461b51a21cae98e9b4a3afeb1e4dd74"
+        },
+        {
+          "offset": 4336004549,
+          "bytes": 16384,
+          "sha256": "7e21bfdb3c6e4cd398bd4b3383f56f2b39b5335c1537ef5238add6720972bdb9"
+        }
+      ],
+      "selectionRationale": "The primary GEO archive serves a citable hg19 map with the SELL promoter contact. A cis-only BP derivative covers the triangle view with less storage."
+    }
+  ],
+  "parameters": {
+    "assembly": "hg19",
+    "basePairResolutions": [5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000, 2500000],
+    "normalizations": ["VC", "VC_SQRT", "KR"],
+    "transformations": [
+      "Extract raw 5 kb within-chromosome pixels with each pixel represented once.",
+      "Rebuild the original set of BP levels from the 5 kb counts, including a new whole-genome overview from cis data.",
+      "Omit cross-chromosome matrices, restriction-fragment maps and embedded QC plots and statistics.",
+      "Recompute normalization vectors on the rebuilt file."
+    ]
+  },
+  "tools": {
+    "java": { "distribution": "OpenJDK", "version": "26.0.2.1", "platform": "macOS arm64" },
+    "juicerTools": {
+      "version": "2.20.00",
+      "url": "https://github.com/aidenlab/Juicebox/releases/download/v2.20.00/juicer_tools.2.20.00.jar",
+      "filename": "juicer_tools.2.20.00.jar",
+      "fileSizeBytes": 36859360,
+      "sha256": "5de743337191a1b6b5bbc41daae4599766d4bf7073410ca2e1aa29376b306545"
+    }
+  },
+  "outputs": {
+    "matrix": {
+      "path": "output/gm12878-dpnii-cis.hic",
+      "format": "Juicer .hic v9",
+      "fileSizeBytes": 384471157,
+      "sha256": "709daddbe8868b1a120e231887065539dd622b4b3b31d71da819f2c76f904d47"
+    }
+  },
+  "validation": {
+    "cisChromosomeCount": 25,
+    "sellNonzeroPixelCountsByResolution": { "5000": 727, "10000": 207, "25000": 36 },
+    "sellObservedCountsMatchSource": true,
+    "sellVerifiedNormalizations": ["VC", "VC_SQRT", "KR"],
+    "sellCoordinateWindow": "hg19 chr1:169540000–169740000",
+    "genomeSpy": "The chr8 triangle example loaded from HTTP byte ranges in Chromium with NONE, VC, VC_SQRT, and KR.",
+    "encodeEquivalence": {
+      "experimentAccession": "ENCSR968KAY",
+      "releasedHg19Mapq30Files": ["ENCFF014VMM", "ENCFF563XES", "ENCFF482LGO", "ENCFF053BXY", "ENCFF227XJZ"],
+      "resolutionBp": 5000,
+      "cisChromosomeCount": 25,
+      "nonzeroPixelCount": 78163024,
+      "differingPixelCount": 0
+    },
+    "localRunReport": "work/verification.json"
+  }
+}

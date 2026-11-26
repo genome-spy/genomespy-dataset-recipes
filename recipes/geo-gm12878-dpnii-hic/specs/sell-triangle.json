@@ -1,0 +1,68 @@
+{
+  "description": [
+    "The SELL promoter–enhancer contact",
+    "GM12878 DpnII in situ Hi-C on hg19, derived from GEO GSE63525."
+  ],
+  "assembly": "hg19",
+  "projection": "triangle",
+  "scales": {
+    "x": {
+      "type": "locus",
+      "zoom": true,
+      "domain": [
+        { "chrom": "chr1", "pos": 169540000 },
+        { "chrom": "chr1", "pos": 169739999 }
+      ]
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "lazy": {
+          "type": "hic",
+          "url": "../output/gm12878-dpnii-cis.hic",
+          "normalization": "KR"
+        }
+      },
+      "mark": "raster",
+      "encoding": {
+        "x": { "dimension": "column", "type": "locus" },
+        "y": { "dimension": "row", "type": "locus" },
+        "color": {
+          "field": "value",
+          "type": "quantitative",
+          "title": "KR-normalized contacts",
+          "scale": { "type": "log", "scheme": "higlassfall", "clamp": true }
+        }
+      }
+    },
+    {
+      "data": { "values": [{}] },
+      "encoding": {
+        "x": { "datum": 169572500, "type": "locus" },
+        "y": { "datum": 169677500, "type": "locus" }
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "point",
+            "size": 80,
+            "fillOpacity": 0,
+            "stroke": "black",
+            "strokeWidth": 1.5,
+            "clip": true
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "text": "SELL promoter contact",
+            "baseline": "bottom",
+            "dy": -8,
+            "clip": true
+          }
+        }
+      ]
+    }
+  ]
+}
