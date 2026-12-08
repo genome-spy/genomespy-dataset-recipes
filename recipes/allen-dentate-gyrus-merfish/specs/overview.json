@@ -1,0 +1,436 @@
+{
+  "$schema": "../../../../../packages/core/dist/schema.json",
+  "title": {
+    "text": "Granule neuron maturation in the dentate gyrus",
+    "anchor": "start",
+    "frame": "bounds",
+    "fontSize": 20,
+    "subtitle": "Shift-drag to select cells. Double-click to clear. Hover a bar to highlight a state."
+  },
+  "description": "Allen Brain Cell Atlas, C57BL6J-638850.38. Yao et al. (2023), CC BY-NC 4.0.",
+  "data": {
+    "url": "../output/dentate-gyrus-cells.arrow.gz",
+    "format": {
+      "type": "arrow"
+    }
+  },
+  "params": [
+    {
+      "name": "expressionBrush"
+    },
+    {
+      "name": "tissueBrush"
+    },
+    {
+      "name": "hoveredState",
+      "persist": false
+    }
+  ],
+  "padding": 12,
+  "spacing": 20,
+  "resolve": {
+    "scale": {
+      "x": "independent",
+      "y": "independent",
+      "color": "shared"
+    }
+  },
+  "scales": {
+    "color": {
+      "type": "ordinal",
+      "domain": ["Immature", "Mature"],
+      "range": ["#bb4b25", "#176c8d"]
+    }
+  },
+  "config": {
+    "axis": {
+      "grid": true,
+      "gridColor": "#eceff2",
+      "tickCount": 5
+    },
+    "point": {
+      "filled": true,
+      "clip": true
+    }
+  },
+  "vconcat": [
+    {
+      "spacing": 20,
+      "resolve": {
+        "scale": {
+          "x": "independent",
+          "y": "independent",
+          "color": "shared"
+        }
+      },
+      "transform": [
+        {
+          "type": "identifier"
+        }
+      ],
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": {
+              "ref": "highlighted"
+            },
+            "field": "maturation",
+            "type": "nominal",
+            "legend": null
+          },
+          "value": "#d8dee2"
+        },
+        "order": {
+          "condition": {
+            "test": {
+              "ref": "highlighted"
+            },
+            "value": 1
+          },
+          "value": 0
+        },
+        "tooltip": [
+          {
+            "field": "maturation",
+            "title": "Maturation"
+          },
+          {
+            "field": "subclass",
+            "title": "Atlas subclass"
+          },
+          {
+            "field": "supertype",
+            "title": "Atlas supertype"
+          },
+          {
+            "field": "cluster",
+            "title": "Atlas cluster"
+          },
+          {
+            "field": "mappingScore",
+            "title": "Mapping score",
+            "format": ".2f"
+          },
+          {
+            "field": "cellId",
+            "title": "Cell ID"
+          }
+        ]
+      },
+      "hconcat": [
+        {
+          "name": "expression",
+          "title": "MERFISH expression UMAP",
+          "width": {
+            "grow": 1,
+            "maxPx": 410
+          },
+          "aspectRatio": 1,
+          "mark": {
+            "type": "point",
+            "size": {
+              "expr": "16 * zoomLevel()"
+            },
+            "opacity": 0.72
+          },
+          "encoding": {
+            "x": {
+              "field": "umapX",
+              "type": "quantitative",
+              "axis": {
+                "title": "UMAP 1"
+              },
+              "scale": {
+                "zero": false,
+                "zoom": true
+              }
+            },
+            "y": {
+              "field": "umapY",
+              "type": "quantitative",
+              "axis": {
+                "title": "UMAP 2"
+              },
+              "scale": {
+                "zero": false,
+                "zoom": true
+              }
+            }
+          },
+          "params": [
+            {
+              "name": "expressionBrush",
+              "push": "outer",
+              "select": {
+                "type": "interval",
+                "encodings": ["x", "y"]
+              }
+            }
+          ],
+          "predicates": {
+            "highlighted": {
+              "and": [
+                {
+                  "param": "expressionBrush",
+                  "project": "source"
+                },
+                {
+                  "param": "tissueBrush",
+                  "project": {
+                    "x": {
+                      "field": "spatialX"
+                    },
+                    "y": {
+                      "field": "spatialY"
+                    }
+                  }
+                },
+                {
+                  "param": "hoveredState",
+                  "project": {
+                    "y": {
+                      "field": "maturation"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "title": "Coronal section 38",
+          "width": {
+            "grow": 1,
+            "maxPx": 410
+          },
+          "aspectRatio": 1,
+          "encoding": {
+            "x": {
+              "field": "spatialX",
+              "type": "quantitative",
+              "axis": {
+                "title": "Section x (mm)",
+                "grid": false
+              },
+              "scale": {
+                "domain": [3.1, 5],
+                "nice": false,
+                "zoom": true
+              }
+            },
+            "y": {
+              "field": "spatialY",
+              "type": "quantitative",
+              "axis": {
+                "title": "Section y (mm)",
+                "grid": false
+              },
+              "scale": {
+                "domain": [3.25, 5.15],
+                "nice": false,
+                "reverse": true,
+                "zoom": true
+              }
+            }
+          },
+          "layer": [
+            {
+              "name": "surroundingTissue",
+              "data": {
+                "url": "../output/surrounding-tissue.arrow.gz",
+                "format": {
+                  "type": "arrow"
+                }
+              },
+              "mark": {
+                "type": "point",
+                "size": {
+                  "expr": "5 * zoomLevel()"
+                },
+                "opacity": 0.4,
+                "tooltip": null
+              },
+              "encoding": {
+                "color": {
+                  "value": "#9ba7ae"
+                },
+                "order": {
+                  "value": 0
+                },
+                "tooltip": null
+              }
+            },
+            {
+              "name": "tissue",
+              "mark": {
+                "type": "point",
+                "size": {
+                  "expr": "21 * zoomLevel()"
+                },
+                "opacity": 0.8
+              },
+              "predicates": {
+                "highlighted": {
+                  "and": [
+                    {
+                      "param": "expressionBrush",
+                      "project": "source"
+                    },
+                    {
+                      "param": "tissueBrush",
+                      "project": {
+                        "x": {
+                          "field": "spatialX"
+                        },
+                        "y": {
+                          "field": "spatialY"
+                        }
+                      }
+                    },
+                    {
+                      "param": "hoveredState",
+                      "project": {
+                        "y": {
+                          "field": "maturation"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "params": [
+            {
+              "name": "tissueBrush",
+              "push": "outer",
+              "select": {
+                "type": "interval",
+                "encodings": ["x", "y"]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "maturationComposition",
+      "title": {
+        "text": {
+          "expr": "selectionActive(expressionBrush) || selectionActive(tissueBrush) ? 'Maturation in the selection' : 'Maturation in the displayed dentate gyrus'"
+        },
+        "anchor": "start"
+      },
+      "width": {
+        "grow": 1,
+        "maxPx": 840
+      },
+      "height": 86,
+      "params": [
+        {
+          "name": "hoveredState",
+          "push": "outer",
+          "select": {
+            "type": "point",
+            "encodings": ["y"],
+            "on": "mouseover"
+          }
+        }
+      ],
+      "transform": [
+        {
+          "type": "filter",
+          "param": "expressionBrush",
+          "fields": {
+            "x": "umapX",
+            "y": "umapY"
+          },
+          "empty": true
+        },
+        {
+          "type": "filter",
+          "param": "tissueBrush",
+          "fields": {
+            "x": "spatialX",
+            "y": "spatialY"
+          },
+          "empty": true
+        },
+        {
+          "type": "aggregate",
+          "groupby": ["maturation"]
+        },
+        {
+          "type": "joinaggregate",
+          "ops": ["sum"],
+          "fields": ["count"],
+          "as": ["total"]
+        },
+        {
+          "type": "formula",
+          "expr": "datum.count / datum.total",
+          "as": "fraction"
+        }
+      ],
+      "mark": "rect",
+      "encoding": {
+        "x": {
+          "field": "fraction",
+          "type": "quantitative",
+          "axis": {
+            "title": "Share of shown cells",
+            "format": ".0%"
+          },
+          "scale": {
+            "domain": [0, 1],
+            "nice": false
+          }
+        },
+        "x2": {
+          "datum": 0
+        },
+        "y": {
+          "field": "maturation",
+          "type": "nominal",
+          "axis": {
+            "title": null,
+            "grid": false
+          },
+          "scale": {
+            "type": "band",
+            "domain": ["Immature", "Mature"],
+            "padding": 0.22
+          }
+        },
+        "color": {
+          "field": "maturation",
+          "type": "nominal",
+          "legend": null
+        },
+        "opacity": {
+          "condition": {
+            "param": "hoveredState",
+            "value": 1
+          },
+          "value": 0.45
+        },
+        "tooltip": [
+          {
+            "field": "maturation",
+            "title": "Maturation"
+          },
+          {
+            "field": "count",
+            "title": "Cells",
+            "format": ",d"
+          },
+          {
+            "field": "fraction",
+            "title": "Share of shown cells",
+            "format": ".1%"
+          }
+        ]
+      }
+    }
+  ]
+}

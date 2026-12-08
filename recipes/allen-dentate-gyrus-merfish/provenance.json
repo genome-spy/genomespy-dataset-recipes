@@ -1,0 +1,875 @@
+{
+  "schemaVersion": 2,
+  "releaseId": "v9",
+  "recipeId": "allen-dentate-gyrus-merfish",
+  "sources": [
+    {
+      "kind": "expressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.38-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.38-log2.h5ad",
+      "sha256": "1c3b3a9758f5d9f7fce6dde64f727ffde76b4dfd880d7492d80512c4978bc1be",
+      "providerMd5": "84734c87c4e0ffcc90c43f8461a5feb8",
+      "fileSizeBytes": 260848215
+    },
+    {
+      "kind": "cellAnnotation",
+      "release": "20241115",
+      "filename": "cell_metadata_with_cluster_annotation.csv",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/MERFISH-C57BL6J-638850/20241115/views/cell_metadata_with_cluster_annotation.csv",
+      "providerMd5": "b4cddf29d092d5cb29f73af1cc156f7a",
+      "fileSizeBytes": 1018613800,
+      "sha256": "d8b89700f9dc0a50a1a96889169c28106697b7b8eafdb64f3721f1ff77d1cf78"
+    },
+    {
+      "kind": "ccfCoordinates",
+      "release": "20231215",
+      "filename": "reconstructed_coordinates.csv",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/MERFISH-C57BL6J-638850-CCF/20231215/reconstructed_coordinates.csv",
+      "providerMd5": "125ecd204740b1fbccb3fb361bb63a07",
+      "fileSizeBytes": 256489776,
+      "sha256": "19eed2674c43bf9ee72b87af3c9c3bbd84ad2524c29e75ba702d89710571d163"
+    },
+    {
+      "kind": "ccfRegionNames",
+      "release": "20230630",
+      "filename": "parcellation_to_parcellation_term_membership_name.csv",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/metadata/Allen-CCF-2020/20230630/views/parcellation_to_parcellation_term_membership_name.csv",
+      "providerMd5": "6e05ccc3308fbb9bf567c5a3dd8b1402",
+      "fileSizeBytes": 75830,
+      "sha256": "043dcac0b638475d60eb65e3b67a0fe56cae497cdea937f743299911da35d084"
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.33-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.33-log2.h5ad",
+      "sha256": "3036bced43f793915ba41e21577cbc648eb28c77ebd225417a181b22e56a2070",
+      "providerMd5": "ec4d19a8a5f62029981d886f97f103be",
+      "fileSizeBytes": 174512202
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.35-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.35-log2.h5ad",
+      "sha256": "f5495321f4f224c53a104d653cb901fc2f693b8fcec0e6e921276d43cee12127",
+      "providerMd5": "d50aa5dc67eda4b226e091ee69506e0b",
+      "fileSizeBytes": 164261726
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.36-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.36-log2.h5ad",
+      "sha256": "dbc507e749310a75e030960979896786b07a66b5115a60cf8fd032ffe1a0716e",
+      "providerMd5": "d3b45184d4d9209e8b0396c4bcb9c98e",
+      "fileSizeBytes": 236328644
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.37-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.37-log2.h5ad",
+      "sha256": "08fa1dc36ea9ac5c66454ebbcd74207632c479d9bb049e137a1002c4483c0308",
+      "providerMd5": "69050a6fff3628ea9c4c48f10eac414b",
+      "fileSizeBytes": 162026110
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.39-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.39-log2.h5ad",
+      "sha256": "3b15fd88c77416a2cc1a4ffdeb2147c942743a1c9a95b3b6c7242ad439060b91",
+      "providerMd5": "8c146dddcf3a137066bf168e703692d5",
+      "fileSizeBytes": 122776618
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.40-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.40-log2.h5ad",
+      "sha256": "c1919dc37799ec3e1df1110d242f678046d94c86b840af47d63967b6b377fca6",
+      "providerMd5": "72bf0d20400cb2c76e48d7a932d16a6f",
+      "fileSizeBytes": 194721499
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.42-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.42-log2.h5ad",
+      "sha256": "e6f26714e1f6dfcc2ef00d6e59efa33161c8a5adde87e73908e293e8dde81594",
+      "providerMd5": "8d04619ab4b6abdb062a6d08753b4372",
+      "fileSizeBytes": 154940626
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.43-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.43-log2.h5ad",
+      "sha256": "471e6edff0b3cab04d25c82cc87213c8aef8ab760869800c2b71d59f538533e7",
+      "providerMd5": "8094d9a84547460efe8270e447e1fc2a",
+      "fileSizeBytes": 206961043
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.01-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.01-log2.h5ad",
+      "sha256": "d758a0f8eebc3f8b2f26e64e2f902abe723107d48c39f744dd6c0a25c19a44c2",
+      "providerMd5": "d205b1aaf9b46ac114df6c685d6c91ee",
+      "fileSizeBytes": 45806409
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.02-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.02-log2.h5ad",
+      "sha256": "6fa0c7e58249c18c1767ceb9e7dfe2d6f35c4898411256a6f23cff2c809886b5",
+      "providerMd5": "c20041de5c91df5b4c4d14a6678c0ccc",
+      "fileSizeBytes": 46472958
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.03-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.03-log2.h5ad",
+      "sha256": "07d2ee0ddf2e70b8d228cb90bb157894f88cf20d42cbfa3f52baf3029a6e5c6f",
+      "providerMd5": "d1ae911211fbcb57422a0aebddee951c",
+      "fileSizeBytes": 62127188
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.04-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.04-log2.h5ad",
+      "sha256": "ffcb97037d125458dcf0dd2e22060f41295f3dc808b298f9ed74b03f48b57f17",
+      "providerMd5": "6cfd22e1c0d0c6c380df772333eda694",
+      "fileSizeBytes": 76581317
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.05-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.05-log2.h5ad",
+      "sha256": "08ec39e2c1a360a54c0b81575eea9bc4bfed42d390d3a1d8e5c6c1089c767922",
+      "providerMd5": "f7352eb9b4dbfcc94124fc0f629ef21c",
+      "fileSizeBytes": 78246710
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.06-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.06-log2.h5ad",
+      "sha256": "ef7013b3fc535312095e86f0a489daf3f6af44949f42dfdedd58710e94b4a54f",
+      "providerMd5": "8ec7a268629eb5f86778dbe5bd44fd85",
+      "fileSizeBytes": 80625475
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.08-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.08-log2.h5ad",
+      "sha256": "3968e8eac1ff02f90903cd6b076948d473b74f74c4c2d053ddcc34627ca98bbf",
+      "providerMd5": "93ae5a038f76b45d55dfa047fe880dad",
+      "fileSizeBytes": 78475029
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.09-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.09-log2.h5ad",
+      "sha256": "0f4a2edb0183706d2e33c0b11b17f38ba578d97918d33758874469f3cef3716a",
+      "providerMd5": "e202668db160aa73a6f53435f4abb942",
+      "fileSizeBytes": 98107726
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.10-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.10-log2.h5ad",
+      "sha256": "f4cf20a60384c80f7870cdeceb9d392372d794507c9b36c3a14c7f0484d77a3a",
+      "providerMd5": "e347793be9960bf4346d2300c299785e",
+      "fileSizeBytes": 69388096
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.11-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.11-log2.h5ad",
+      "sha256": "54ba116143ec83bb8dd0e6d62540ab4f4ef5d9dfdd1c08706131922ea31282e2",
+      "providerMd5": "2418e5d77238ea732e3875b252af6968",
+      "fileSizeBytes": 75328030
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.12-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.12-log2.h5ad",
+      "sha256": "2feb1febb23a2af906b8fc3eb8ef04f4ad4296603d118befe9554e82387fcaa0",
+      "providerMd5": "d878f3e2434c64c2fde6fc5b8ba9cd65",
+      "fileSizeBytes": 81928610
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.13-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.13-log2.h5ad",
+      "sha256": "bd89c565461343530c3a473727f66babba63613999b69cd92fb8a6e1b259756d",
+      "providerMd5": "9e58fa45965e7e0ef82fe700da38ba11",
+      "fileSizeBytes": 109872469
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.14-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.14-log2.h5ad",
+      "sha256": "53fdc12fad9dc91b497e027fa7a6bf0c0d6d3f32d872dd5433433d3faf171603",
+      "providerMd5": "327692d00067a112d368cb2053dd3c9a",
+      "fileSizeBytes": 145021182
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.15-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.15-log2.h5ad",
+      "sha256": "321e941157a978d02016c0e05d6bbce1b39139599fddbeb2730a0d46da08888e",
+      "providerMd5": "9ba7e59272df17cca1d668e8286b497a",
+      "fileSizeBytes": 139361580
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.16-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.16-log2.h5ad",
+      "sha256": "de50c865256fd2ee6ea56e1d679214381f1f57dcb0c49ff62e4a1f9f9e97783c",
+      "providerMd5": "08bf16c7d8fcfcd1d5a82ded420112ec",
+      "fileSizeBytes": 159310013
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.17-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.17-log2.h5ad",
+      "sha256": "af86bb1cef8b5d1b3efe98ad324d8b015016a7ba30c8ac0d185193c8d108a62f",
+      "providerMd5": "979796c0f2e46cad48cff950778a0bde",
+      "fileSizeBytes": 119162580
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.18-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.18-log2.h5ad",
+      "sha256": "d2e05c1fb75325b80ae40b1a669079b76e077c65534d5a1c6f15c2deab698223",
+      "providerMd5": "528eb324560823b16c692c549dc03153",
+      "fileSizeBytes": 82011600
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.19-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.19-log2.h5ad",
+      "sha256": "a2ab324523c0702f01e622bea106c91495d5590d2459730e7e5826f862544481",
+      "providerMd5": "1f75da80a8f9ff7e57c19ba9a034b603",
+      "fileSizeBytes": 132262555
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.24-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.24-log2.h5ad",
+      "sha256": "8be74a99d6ab2d243c37b3b0d248f540c90d018d481410202cc647c2e3af0d1b",
+      "providerMd5": "6c613c085e2a75f148871717a66bd4d1",
+      "fileSizeBytes": 121029087
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.25-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.25-log2.h5ad",
+      "sha256": "8ea368ad5608ebf012305a44f4d5500c3c344a78c99f63622ff43397413c8e85",
+      "providerMd5": "c6775e54b36ff28a00593e452fb95ff7",
+      "fileSizeBytes": 154017087
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.26-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.26-log2.h5ad",
+      "sha256": "98a6690b122e3dd45dc11d4e375e7bfc87a5bf2c67e647dc815205cea109f041",
+      "providerMd5": "a0a4680d5ddca1e0a66d292ee0587695",
+      "fileSizeBytes": 174678642
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.27-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.27-log2.h5ad",
+      "sha256": "a43af9b4fbdef462ea7b718e37d554304164bd8eb8197c6b5590bf0c448324a0",
+      "providerMd5": "b25d0e65696a45f166bec44ab9f51935",
+      "fileSizeBytes": 117600726
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.28-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.28-log2.h5ad",
+      "sha256": "7d0b877e34eecf6095d6f8af9e7d9dbf6a5039f0b1fd8c63636a81a428f90842",
+      "providerMd5": "ecb0abc16988e157efe184ee679d3334",
+      "fileSizeBytes": 175852940
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.29-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.29-log2.h5ad",
+      "sha256": "0b935f0bc4e9bd8afb5d7c2d54979128387c1a1fd76c1c53045dd7f038481db4",
+      "providerMd5": "3d4b85a807f2dafaf87a7c5d88db2db5",
+      "fileSizeBytes": 172984776
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.30-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.30-log2.h5ad",
+      "sha256": "8455cfd7a502120a45c4d8768af92ceb3b6aec6d429480c98e678c160f491fdc",
+      "providerMd5": "af253fdfeee675e1931c3f0dccb7e3bf",
+      "fileSizeBytes": 195923025
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.31-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.31-log2.h5ad",
+      "sha256": "b9e24bf2054574157763daee884da659a64c7644165f2a6df630bf8b7a18a51b",
+      "providerMd5": "af96a999e10f85c10b23109eb9cbf717",
+      "fileSizeBytes": 189828566
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.32-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.32-log2.h5ad",
+      "sha256": "c8e335df91f4f8afd6225b5420be874810522e11dfebc4f4f3db140e46ad628f",
+      "providerMd5": "001e15e123c77e5377c01e328068ec13",
+      "fileSizeBytes": 196055357
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.44-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.44-log2.h5ad",
+      "sha256": "058c72fd922928c9bff653635abc9df4eeb88afbf6d3e3496e688bf698c0fcbd",
+      "providerMd5": "69f3890a9394090601df0d062f24e91b",
+      "fileSizeBytes": 208296020
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.45-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.45-log2.h5ad",
+      "sha256": "7983e6e6c6fa542a295027f35d99aed6b86bf80cd4c7e3c3b7b763c9e4c5dba3",
+      "providerMd5": "616bb56195da6a72f8eca7c64c58a8d8",
+      "fileSizeBytes": 211603172
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.46-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.46-log2.h5ad",
+      "sha256": "ad8dbc826a41080f9a44b59ca8c4a98aa0009792177bb7efaaa7bda4efc03fed",
+      "providerMd5": "4535db65f97459f208831b9099f371cb",
+      "fileSizeBytes": 192400641
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.47-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.47-log2.h5ad",
+      "sha256": "98368309972547c2543e26d67aacfdb49bb04f1f0d33c727a102d146d598b919",
+      "providerMd5": "edfb114755670bfd3d5f338ee5a96045",
+      "fileSizeBytes": 155229197
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.48-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.48-log2.h5ad",
+      "sha256": "6a02c75095b42cf97ee8d77ee098c7465d4fa63bdac23bf196eb79a139384b0d",
+      "providerMd5": "a43189964be4b7e2bfb2c970d61c5569",
+      "fileSizeBytes": 138595422
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.49-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.49-log2.h5ad",
+      "sha256": "a306d29b2e1afaf9e0c3a76d6fa7652c0c6e307686bcb1090f6d64ccc21313dc",
+      "providerMd5": "ee9561811d699f8563ed1254d79b5344",
+      "fileSizeBytes": 222941377
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.50-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.50-log2.h5ad",
+      "sha256": "221ae719f5c66a902ca76939b6479e51f228f78f9853bede1b6d2f467ad47796",
+      "providerMd5": "7072fad9d0c5891a23a5782f10fdb867",
+      "fileSizeBytes": 198320116
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.51-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.51-log2.h5ad",
+      "sha256": "136afb1f8b0a637d6f8e74a202a3c3500037907175b67fcbb58301a9df15b06d",
+      "providerMd5": "8c906c8a7fb3f80fd4871835b36bf3a1",
+      "fileSizeBytes": 183995249
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.52-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.52-log2.h5ad",
+      "sha256": "afc0609f7ad98bc6ab4576225f9279f263f37d6641808861c34f6eb3b16cee0f",
+      "providerMd5": "9c589f14edbbd2461580e0e7a1ed9edf",
+      "fileSizeBytes": 196883664
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.54-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.54-log2.h5ad",
+      "sha256": "eb76ae336b7837cdbf8a231ea5f26c30be819d7cc805b469f59382fb756242c3",
+      "providerMd5": "f7bd60364186b4eb73039d24e56830df",
+      "fileSizeBytes": 149921458
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.55-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.55-log2.h5ad",
+      "sha256": "65dc01c44a01f222381d521165080a50d040a1e3f8025d391d669901b439ec01",
+      "providerMd5": "cb9fcbb0d595b23ab10183bc641cd3de",
+      "fileSizeBytes": 137912485
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.56-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.56-log2.h5ad",
+      "sha256": "ebd4d8b572ebebe5896f24717cd86c09f19441e17c2984a331c274ef25885ac9",
+      "providerMd5": "585924556e12f0d8fd914fa4949a07e6",
+      "fileSizeBytes": 125126457
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.57-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.57-log2.h5ad",
+      "sha256": "d5e48772c53f3ca8b720de7cc04a3566610563c006fdb7923870a3140eeb936f",
+      "providerMd5": "7e08df3088cf765a1049970a8f667b80",
+      "fileSizeBytes": 110555539
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.58-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.58-log2.h5ad",
+      "sha256": "6ee7786985f7a30e11851712f9bae5bdb4e613d2469066ec1cb142501c82e4a1",
+      "providerMd5": "ca66bc8226adf283ad3f0e03c76d1617",
+      "fileSizeBytes": 97995010
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.59-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.59-log2.h5ad",
+      "sha256": "a96684fee0e02b2eb06e31b42280340092e09de8202bcd50cc32be315091fb39",
+      "providerMd5": "e57ce88b4d920ac17799fbac44e6b6d9",
+      "fileSizeBytes": 85044597
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.60-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.60-log2.h5ad",
+      "sha256": "baa562ae533eaececeb0b65d0e7b68baa50dec630c58be3cc168071105e53a15",
+      "providerMd5": "87d2d2eb4a8cd773cfc620e1e839318a",
+      "fileSizeBytes": 76617022
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.61-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.61-log2.h5ad",
+      "sha256": "6480f832e5f26ea439cce0011a51e117ef8cadc169d747fee3422df3a91e0bb9",
+      "providerMd5": "f10639d6de12c149876aa76a08b4397f",
+      "fileSizeBytes": 65953853
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.62-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.62-log2.h5ad",
+      "sha256": "15be635199bb2f5a3cf4c154beccd2841636cf9a59eb5daf0c81f1d94f1cae14",
+      "providerMd5": "dc9d3515ec9fd54a6206bcd09f087012",
+      "fileSizeBytes": 63778578
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.64-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.64-log2.h5ad",
+      "sha256": "9b30cb31cc3a2cf6c9206d277199abd7ca6e09ea4c8bef6a01250a651321983a",
+      "providerMd5": "d24d8e4e56f39061f57d19e1fcc41ddd",
+      "fileSizeBytes": 41627769
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.66-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.66-log2.h5ad",
+      "sha256": "205255ad154a0b1cfb3566b108cb0bd6372a7d8241b07b1dd5d10ccd60ee0f37",
+      "providerMd5": "bbc45650795c618627236cc039846794",
+      "fileSizeBytes": 54381124
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.67-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.67-log2.h5ad",
+      "sha256": "280650a850dce1bf0cd89025e71507bb70acfc262b34789dacb952046bf7306a",
+      "providerMd5": "f4ab06ac29059798c57f72b2d28b7868",
+      "fileSizeBytes": 54968893
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.68-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.68-log2.h5ad",
+      "sha256": "33b9b25168bff6b556be3b9ce5127b6dd8cf9a15a7cc1f156b8227c63730046c",
+      "providerMd5": "e6e7b381d482962f068e07aeeae1f4d1",
+      "fileSizeBytes": 30987299
+    },
+    {
+      "kind": "yearbookExpressionMatrix",
+      "release": "20240330",
+      "filename": "C57BL6J-638850.69-log2.h5ad",
+      "url": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/expression_matrices/MERFISH-C57BL6J-638850-sections/20240330/C57BL6J-638850.69-log2.h5ad",
+      "sha256": "a18c190977d1677855b98f461c34f520ed9d7f6b637728eb860a7062a574e825",
+      "providerMd5": "ae23ff340208ed27940ef7d641f2de5d",
+      "fileSizeBytes": 23282141
+    }
+  ],
+  "parameters": {
+    "providerManifest": "https://allen-brain-cell-atlas.s3.us-west-2.amazonaws.com/releases/20250531/manifest.json",
+    "section": "C57BL6J-638850.38",
+    "sectionCoordinateUnit": "mm, y down",
+    "tissueCrop": {
+      "x": [3.1, 5.0],
+      "y": [3.25, 5.15]
+    },
+    "focusCrop": {
+      "x": [3.1, 5.0],
+      "y": [3.85, 4.6]
+    },
+    "cropBoundsInclusive": true,
+    "maturationBySubclass": {
+      "038 DG-PIR Ex IMN": "Immature",
+      "037 DG Glut": "Mature"
+    },
+    "focusCellOrder": "lexicographic cell_label",
+    "expression": "Allen log2 values, 500 measured Ensembl genes, excluding 50 blank probes",
+    "pca": {
+      "nComponents": 30,
+      "svdSolver": "full"
+    },
+    "umap": {
+      "nNeighbors": 20,
+      "minDist": 0.25,
+      "metric": "euclidean",
+      "randomState": 42,
+      "nJobs": 1
+    },
+    "wholeSection": {
+      "cellOrder": "lexicographic cell_label",
+      "inputJoin": "exact intersection of section annotations and expression matrix labels",
+      "pca": {
+        "nComponents": 30,
+        "svdSolver": "randomized",
+        "randomState": 42
+      },
+      "umapFit": "all matched section cells with the same UMAP settings as the focused fit",
+      "cellGroupFromAtlasClass": {
+        "classes ending in Glut": "Glutamatergic classes",
+        "classes ending in GABA": "GABAergic classes",
+        "30 Astro-Epen": "Astrocytes & ependymal",
+        "31 OPC-Oligo": "Oligodendrocyte lineage",
+        "33 Vascular": "Vascular",
+        "34 Immune": "Immune"
+      },
+      "regions": {
+        "join": "cell_label to reconstructed coordinates, then parcellation_index to CCF name table",
+        "grayMatterLevel": "CCF division",
+        "otherCategories": {
+          "fiber tracts": "Fiber tracts",
+          "ventricular systems": "Ventricles",
+          "brain, unassigned": "Unassigned",
+          "unassigned": "Unassigned"
+        }
+      },
+      "arrowEncoding": {
+        "cellId": "utf8",
+        "coordinatesAndMappingScore": "float32",
+        "dictionaryIndexTypes": {
+          "atlasClass": "int8",
+          "subclass": "int16",
+          "supertype": "int16",
+          "cluster": "int16",
+          "cellGroup": "int8",
+          "region": "int8"
+        }
+      }
+    },
+    "yearbook": {
+      "sections": [33, 35, 36, 37, 38, 39, 40, 42, 43],
+      "inputJoin": "exact intersection of per-section expression and annotation cell labels",
+      "cellOrder": "ascending section number, then lexicographic cell_label",
+      "trainingCellsPerSection": 4000,
+      "umapEpochs": 120,
+      "transformBatchSize": 16384,
+      "model": "30-component randomized PCA and Euclidean UMAP with 20 neighbors, min_dist 0.25, and fit and transform seeds of 42",
+      "sectionIdType": "uint8",
+      "additionalCellGroups": {
+        "21 MB Dopa": "Dopaminergic cells",
+        "32 OEC": "Olfactory ensheathing cells"
+      }
+    },
+    "fullYearbook": {
+      "sections": [
+        1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 24, 25,
+        26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 37, 38, 39, 40, 42, 43, 44, 45,
+        46, 47, 48, 49, 50, 51, 52, 54, 55, 56, 57, 58, 59, 60, 61, 62, 64, 66,
+        67, 68, 69
+      ],
+      "inputJoin": "exact intersection of per-section expression and annotation cell labels",
+      "cellOrder": "ascending section number, then lexicographic cell_label",
+      "trainingCellsPerSection": 600,
+      "umapEpochs": 120,
+      "transformBatchSize": 16384,
+      "projectionWorkers": 4,
+      "model": "30-component randomized PCA and Euclidean UMAP with 20 neighbors, min_dist 0.25, and fit and transform seeds of 42",
+      "sectionIdType": "uint8",
+      "additionalCellGroups": {
+        "21 MB Dopa": "Dopaminergic cells",
+        "32 OEC": "Olfactory ensheathing cells",
+        "22 MB-HB Sero": "Serotonergic cells"
+      },
+      "output": "output/full-section-yearbook-cells.arrow.gz",
+      "drawRankSeed": 42,
+      "drawRank": "uint32, one-based position in a seeded permutation of all matched cells"
+    }
+  },
+  "tools": {
+    "python": "3.12.13",
+    "h5py": "3.15.1",
+    "numpy": "2.2.6",
+    "pyarrow": "24.0.0",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "umap-learn": "0.5.11",
+    "pynndescent": "0.8.0",
+    "numba": "0.68.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "outputs": {
+    "output/dentate-gyrus-cells.arrow.gz": {
+      "fileSizeBytes": 29680,
+      "sha256": "5edaea9a9fe1981be1ee81cc8cf8ae81faeff871744360c967e8640f7118abd6",
+      "rows": 876
+    },
+    "output/surrounding-tissue.arrow.gz": {
+      "fileSizeBytes": 44298,
+      "sha256": "cfc75642ab7fc43d508ae0181ef891e0246db0c7604fada8a62edc51188db9e5",
+      "rows": 6613
+    },
+    "output/whole-section-cells.arrow.gz": {
+      "fileSizeBytes": 2977164,
+      "sha256": "0528c8124cd627ddffe4684455fb5d52c09f5a61dcab4416e301a4615742afd8",
+      "rows": 120065
+    },
+    "output/section-yearbook-cells.arrow.gz": {
+      "fileSizeBytes": 21044069,
+      "sha256": "a371018afa76ba611b6dcdda1634022f908810febfae2c00a71a087002684760",
+      "rows": 850500
+    },
+    "output/full-section-yearbook-cells.arrow.gz": {
+      "fileSizeBytes": 109119621,
+      "sha256": "8ef9ebc49991b869e08ea096311e2d26b50054db80b8874463f8b4871cdbcec1",
+      "rows": 3936337
+    }
+  },
+  "validation": {
+    "maturationCounts": {
+      "Immature": 37,
+      "Mature": 839
+    },
+    "uniqueLinkedCellIds": 876,
+    "surroundingCells": 6613,
+    "providerMd5Verified": true,
+    "pinnedSha256Verified": true,
+    "expressionRowsMatched": true,
+    "finiteUmapCoordinates": true,
+    "arrowRoundTripVerified": true,
+    "focusRebuildMatchedV1Sha256": true,
+    "wholeSection": {
+      "annotationRows": 120186,
+      "expressionRows": 129959,
+      "matchedUniqueCellIds": 120065,
+      "annotationOnlyRows": 121,
+      "expressionOnlyRows": 9894,
+      "subclasses": 164,
+      "finiteCoordinates": true,
+      "spatialBoundsMm": [0, 11],
+      "pcaTop30VarianceRatioToCovarianceSolver": 0.9999802,
+      "cellGroupCounts": {
+        "Astrocytes & ependymal": 21053,
+        "GABAergic classes": 16343,
+        "Glutamatergic classes": 47900,
+        "Immune": 1988,
+        "Oligodendrocyte lineage": 19748,
+        "Vascular": 13033
+      },
+      "regionCounts": {
+        "Cortical subplate": 5692,
+        "Fiber tracts": 16721,
+        "Hippocampal formation": 10393,
+        "Hypothalamus": 13241,
+        "Isocortex": 35431,
+        "Olfactory areas": 5162,
+        "Pallidum": 1863,
+        "Striatum": 9314,
+        "Thalamus": 19626,
+        "Unassigned": 1266,
+        "Ventricles": 1356
+      },
+      "v4ValuesMatchExceptFloat32MappingScore": true,
+      "mappingScoreMaxAbsoluteRoundingError": 2.9802290968383716e-8
+    },
+    "yearbook": {
+      "matchedUniqueCells": 850500,
+      "rowsBySection": {
+        "33": 85807,
+        "35": 87352,
+        "36": 115675,
+        "37": 90030,
+        "38": 120065,
+        "39": 71996,
+        "40": 104461,
+        "42": 75433,
+        "43": 99681
+      },
+      "section38CellIdsMatchWholeSection": true,
+      "trainingCells": 36000,
+      "cellsWithoutCcfAssignment": 19373,
+      "broadCellGroups": 8,
+      "finiteCoordinates": true,
+      "arrowRoundTripVerified": true,
+      "measuredGeneOrderMatchesAcrossSections": true
+    },
+    "fullYearbook": {
+      "matchedUniqueCells": 3936337,
+      "rowsBySection": {
+        "1": 23376,
+        "2": 25780,
+        "3": 30533,
+        "4": 43031,
+        "5": 45896,
+        "6": 46512,
+        "8": 46993,
+        "9": 69210,
+        "10": 42070,
+        "11": 47665,
+        "12": 50570,
+        "13": 71203,
+        "14": 94357,
+        "15": 80305,
+        "16": 80428,
+        "17": 58865,
+        "18": 44309,
+        "19": 62624,
+        "24": 64192,
+        "25": 73752,
+        "26": 79282,
+        "27": 58012,
+        "28": 79114,
+        "29": 77743,
+        "30": 91017,
+        "31": 91951,
+        "32": 93478,
+        "33": 85807,
+        "35": 87352,
+        "36": 115675,
+        "37": 90030,
+        "38": 120065,
+        "39": 71996,
+        "40": 104461,
+        "42": 75433,
+        "43": 99681,
+        "44": 112033,
+        "45": 105253,
+        "46": 98539,
+        "47": 82584,
+        "48": 77117,
+        "49": 100179,
+        "50": 92787,
+        "51": 98885,
+        "52": 93186,
+        "54": 87113,
+        "55": 63907,
+        "56": 57160,
+        "57": 51972,
+        "58": 44695,
+        "59": 37480,
+        "60": 33434,
+        "61": 32393,
+        "62": 33129,
+        "64": 22269,
+        "66": 26208,
+        "67": 29243,
+        "68": 20040,
+        "69": 13963
+      },
+      "sectionCount": 59,
+      "nineSectionCellIdsMatch": true,
+      "measuredGeneOrderMatchesAcrossSections": true,
+      "trainingCells": 35400,
+      "cellsWithoutCcfAssignment": 198787,
+      "broadCellGroups": 9,
+      "finiteCoordinates": true,
+      "arrowRoundTripVerified": true,
+      "sectionsInTopThreePercentByRowOrder": 59,
+      "drawOrderMatchesPreviousRelease": true
+    }
+  },
+  "limitations": [
+    "Sections from one adult mouse. Both the whole-section and yearbook tables include only cells matched by label across Allen expression and annotations.",
+    "Maturation labels are atlas assignments derived from subclass.",
+    "The expression UMAP is exploratory and contains only measured MERFISH genes.",
+    "The yearbook uses a PCA and UMAP fit on a section-stratified sample. Most yearbook cells are out-of-sample projections."
+  ],
+  "distribution": {
+    "baseUrl": "https://data.genomespy.app/datasets/allen-dentate-gyrus-merfish/v9/",
+    "artifacts": {
+      "output/whole-section-cells.arrow.gz": {
+        "fileSizeBytes": 2977164,
+        "sha256": "0528c8124cd627ddffe4684455fb5d52c09f5a61dcab4416e301a4615742afd8"
+      },
+      "output/full-section-yearbook-cells.arrow.gz": {
+        "fileSizeBytes": 109119621,
+        "sha256": "8ef9ebc49991b869e08ea096311e2d26b50054db80b8874463f8b4871cdbcec1"
+      }
+    }
+  }
+}
