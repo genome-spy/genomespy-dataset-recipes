@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 2,
+  "recipeId": "pan-ukb-ldl-gwas",
+  "releaseId": "v1",
+  "sources": [
+    {
+      "id": "gwas",
+      "file": "biomarkers-30780-both_sexes-irnt.tsv.bgz",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/sumstats_flat_files/biomarkers-30780-both_sexes-irnt.tsv.bgz",
+      "sha256": "4ef3a62b6622e160b6a7cd55c2d0c80369557eabce9b7f9bbe23b20140997002",
+      "fileSizeBytes": 2287194146
+    },
+    {
+      "id": "panel",
+      "file": "1000G_Phase3_plinkfiles.tgz",
+      "url": "https://zenodo.org/records/7768714/files/1000G_Phase3_plinkfiles.tgz",
+      "sha256": "18383e998035521270d158b0aa4e546d269fc938f6e8490ff6916b644330f5df",
+      "fileSizeBytes": 288277344
+    },
+    {
+      "id": "genes",
+      "file": "ncbiRefSeq.txt.gz",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/ncbiRefSeq.txt.gz",
+      "sha256": "25d7be987073d8ecadb042da87837bfc469e432ec044353a5f28c8e9fa893238",
+      "fileSizeBytes": 4607905
+    },
+    {
+      "id": "priority",
+      "file": "refSeqGenes-hg38-release232.tsv.gz",
+      "url": "https://data.genomespy.app/genomes/hg38/refSeqGenes-hg38-release232.tsv.gz",
+      "sha256": "cae440420a7b587c1534d650c2c47a45331f0142ffa7beebdf422b9e239e29ef",
+      "fileSizeBytes": 1239087
+    }
+  ],
+  "parameters": {
+    "assembly": "GRCh37 / hg19 autosomes",
+    "coordinates": "0-based, half-open",
+    "phenotype": "30780 LDL direct, both sexes, inverse rank normal transform",
+    "ancestry": "EUR",
+    "participants": 400223,
+    "filter": "low_confidence_EUR=false, finite neglog10_pval_EUR, biallelic SNP alleles, 0.05 <= af_EUR <= 0.95",
+    "match": "chromosome, position and unordered pair of forward-strand alleles",
+    "reference": "1000G.EUR.QC, autosomes 1-22, allele 1 count in FAM order",
+    "referenceSamples": 489,
+    "overview": {
+      "backgroundProbability": 0.125,
+      "generator": "NumPy default_rng seeded by chromosome number",
+      "pValueThreshold": 5e-08,
+      "minimumRetainedBinWidth": 8192
+    },
+    "binsBp": [
+      524288,
+      131072,
+      32768,
+      8192,
+      2048,
+      512,
+      128
+    ],
+    "selection": "first maximum float32 association score within each occupied zero-based bin",
+    "genes": "Union exons by overlapping transcript span, symbol, strand and chromosome. Use the last release 232 score per symbol or zero when absent."
+  },
+  "tools": {
+    "platform": "macOS arm64",
+    "python": "3.12.13",
+    "uv": "0.11.4",
+    "numpy": "2.4.6",
+    "pyarrow": "24.0.0",
+    "pysam": "0.24.0",
+    "htslib": "1.23.1",
+    "zlib": "1.2.12"
+  },
+  "validation": {
+    "phenotypeManifest": {
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/sumstats_release/phenotype_manifest.tsv.bgz",
+      "sha256": "58343c50b06be5cee7a56a1d1a38c30065aa4321a8d8e6b3471d971e0a5b812c",
+      "phenotypeQcEUR": "PASS"
+    },
+    "autosomes": 22,
+    "matchedSNPs": 5851825,
+    "overviewSNPs": 1035573,
+    "additionalSNPs": 4816252,
+    "genes": 28379,
+    "indexedTracks": 9,
+    "presetMarkers": [
+      "rs429358",
+      "rs7412",
+      "rs12740374"
+    ],
+    "browser": {
+      "renderer": "WebGL",
+      "apoe": {
+        "markers": 74,
+        "uniquePairsIncludingDiagonal": 2775
+      },
+      "sort1": {
+        "markers": 136,
+        "uniquePairsIncludingDiagonal": 9316
+      },
+      "check": "Independent PLINK decode and pairwise NumPy correlation. All shared sample counts matched and maximum absolute r² error was below 3e-8."
+    },
+    "limitations": [
+      "Reference LD uses a separate European panel.",
+      "Zoomed-out matrices use selected variants.",
+      "Only three gene lanes are displayed."
+    ]
+  },
+  "outputs": {
+    "overview.arrow.gz": {
+      "path": "output/overview.arrow.gz",
+      "fileSizeBytes": 12564469,
+      "sha256": "a617175c28a9fb007e1bef45aec87832a35446848e17c84e0c7d5af1cd6fbcfa",
+      "records": 1035573
+    },
+    "refseq-hg19.tsv.gz": {
+      "path": "output/refseq-hg19.tsv.gz",
+      "fileSizeBytes": 1287243,
+      "sha256": "f54d6ffc7db5386118e04704f8d18df321ea3c9dd1fe1fcd1e399e0cd5fccc5d",
+      "records": 28379
+    },
+    "extra.tsv.gz": {
+      "path": "output/extra.tsv.gz",
+      "fileSizeBytes": 77847359,
+      "sha256": "ce70b080ece68073fa304a70689f56803307e9667d1af43c37626a4973ff9bac",
+      "records": 4816252
+    },
+    "extra.tsv.gz.tbi": {
+      "path": "output/extra.tsv.gz.tbi",
+      "fileSizeBytes": 1453489,
+      "sha256": "c2c378a53863d5b5320cec1de4598483a2e91e1387cde0c7a41301642b41b345"
+    },
+    "all.tsv.gz": {
+      "path": "output/all.tsv.gz",
+      "fileSizeBytes": 589296173,
+      "sha256": "4f99e5a78c7c0b1c468ddec6f8a899435df8a80277d339a59685a2c6e5cbf933",
+      "records": 5851825
+    },
+    "all.tsv.gz.tbi": {
+      "path": "output/all.tsv.gz.tbi",
+      "fileSizeBytes": 1705707,
+      "sha256": "5465d8cb08b3992d9bfdabfce531d2594886d8abfa3e37d99e004fb166d48620"
+    },
+    "524288.tsv.gz": {
+      "path": "output/524288.tsv.gz",
+      "fileSizeBytes": 725955,
+      "sha256": "863453650e548c253144b2075370ba4e862538d42e80d236532037efaf67ba85",
+      "records": 5147
+    },
+    "524288.tsv.gz.tbi": {
+      "path": "output/524288.tsv.gz.tbi",
+      "fileSizeBytes": 66848,
+      "sha256": "17e324cac874fedaba906af03c210fbe9049ae5a7afb119bd735cffc4f584ad7"
+    },
+    "131072.tsv.gz": {
+      "path": "output/131072.tsv.gz",
+      "fileSizeBytes": 2792304,
+      "sha256": "2cbd4ed0c8919f1686cb3bd257e4b96f5853722fb25fb0c78c7444761f659e39",
+      "records": 20389
+    },
+    "131072.tsv.gz.tbi": {
+      "path": "output/131072.tsv.gz.tbi",
+      "fileSizeBytes": 228120,
+      "sha256": "1494cb50c55862e53114f4f5aa573541b6792e4bd5854a06772baa4a8e279ab2"
+    },
+    "32768.tsv.gz": {
+      "path": "output/32768.tsv.gz",
+      "fileSizeBytes": 10517195,
+      "sha256": "9694c37669ebafe9122dd087431ff712cd77cd65a49f08afa62761fbcaad5b13",
+      "records": 80969
+    },
+    "32768.tsv.gz.tbi": {
+      "path": "output/32768.tsv.gz.tbi",
+      "fileSizeBytes": 777278,
+      "sha256": "7503a6d7b014044dbb5641bdf8f47fcfc5983cba1075b12a5fac883bd8e462e3"
+    },
+    "8192.tsv.gz": {
+      "path": "output/8192.tsv.gz",
+      "fileSizeBytes": 37755576,
+      "sha256": "8a5d45964472f69c0d75d01fe631e51bba8cad79e03a5242aa360c28c08a86f9",
+      "records": 320803
+    },
+    "8192.tsv.gz.tbi": {
+      "path": "output/8192.tsv.gz.tbi",
+      "fileSizeBytes": 1460277,
+      "sha256": "9ff5533905628cfaeefe970248a957907fa251dd5b893e34205379e2eef49acd"
+    },
+    "2048.tsv.gz": {
+      "path": "output/2048.tsv.gz",
+      "fileSizeBytes": 132720025,
+      "sha256": "f30fb1d7884edc5e07c1e1b3596bf2365d0d4db5479157d546960e7734f6d72b",
+      "records": 1195770
+    },
+    "2048.tsv.gz.tbi": {
+      "path": "output/2048.tsv.gz.tbi",
+      "fileSizeBytes": 1501739,
+      "sha256": "ea3ff15ee0c4cae0aee1d3ea5dd19fd9ef5b4af430371f59080d215b67f0e820"
+    },
+    "512.tsv.gz": {
+      "path": "output/512.tsv.gz",
+      "fileSizeBytes": 330435603,
+      "sha256": "0816760058448e0fe41afa87741f967234e474ae940b6be59c06cf5622ec1563",
+      "records": 3085352
+    },
+    "512.tsv.gz.tbi": {
+      "path": "output/512.tsv.gz.tbi",
+      "fileSizeBytes": 1588357,
+      "sha256": "cba6c5ceab3644c362bfbbf07f78968dfc91176685423e7d26b7f21216618bf5"
+    },
+    "128.tsv.gz": {
+      "path": "output/128.tsv.gz",
+      "fileSizeBytes": 490389584,
+      "sha256": "6fb3231ea5c853ae6331e5943355f7c4e5a4d3c4107b434ba89be22e51716624",
+      "records": 4743361
+    },
+    "128.tsv.gz.tbi": {
+      "path": "output/128.tsv.gz.tbi",
+      "fileSizeBytes": 1660600,
+      "sha256": "48d5abd86dbe4f3a8179443f2eac42da4ff977d69069fd53abb440fa178b4cb5"
+    }
+  }
+}
