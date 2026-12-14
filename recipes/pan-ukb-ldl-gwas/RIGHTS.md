@@ -2,7 +2,7 @@
 
 ## Scope
 
-The [input and output inventory](provenance.json) covers four inputs.
+The [input and output inventory](provenance.json) covers five inputs.
 The Arrow overview and additional association records are reduced Pan-UKB
 results. The indexed dosage strings are transformed reference genotypes,
 including a dense extract and seven subsets selected by association score.
@@ -22,15 +22,18 @@ accompany the corresponding extracts.
   confirms that 1000 Genomes Project data are available without embargo.
   The dosage strings preserve sample order and individual calls even though
   the output omits identifiers.
-- [UCSC conditions](https://www.genome.ucsc.edu/conditions.html) direct users
-  to the annotation provider. The [NCBI data policy](https://www.ncbi.nlm.nih.gov/About/disclaimer.html)
-  places no additional NCBI restrictions on distribution of molecular data,
-  while noting possible third-party rights. The gene coordinates and exon
-  structure come from the UCSC hg19 ncbiRefSeq table.
-- The [GenomeSpy RefSeq example](https://genomespy.app/docs/examples/genomic-data/refseq-genes/)
-  describes citation-count scores. We use only symbols and scores from its
-  release 232 file. The example supplies no separate redistribution terms for
-  those scores.
+- [UCSC's data terms](https://genome.ucsc.edu/license/) allow reuse of
+  downloaded table data subject to provider restrictions. The two hg19
+  tables supply RefSeq coordinates, exon structure and the mapping from
+  transcript accessions to Gene IDs.
+- The [NCBI data policy](https://www.ncbi.nlm.nih.gov/About/disclaimer.html)
+  places no additional NCBI restrictions on distribution of molecular
+  mapping data, while noting possible third-party rights. The recipe uses
+  RefSeq annotations and factual gene-to-publication links from
+  [NCBI Gene](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/gene-processing/geneftp/).
+  We count distinct human PubMed IDs per Gene ID. The output contains
+  only the count alongside each gene model. It includes no article text,
+  abstracts or bibliographic records.
 
 ## Conditions
 
@@ -39,15 +42,14 @@ Credit UK Biobank (project 31063), Pan-UKB and
 Steven Gazal and the [1000 Genomes Project Consortium](https://doi.org/10.1038/nature15393).
 Link the sources and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
 retain applicable notices and identify the filtering, matching, sampling,
-recoding and compression. Acknowledge NCBI RefSeq, UCSC and GenomeSpy for
-the gene track. Observe applicable data-use and privacy requirements.
+recoding and compression. Acknowledge UCSC and NCBI/NLM for RefSeq, Gene and
+PubMed mappings. Observe applicable data-use and privacy requirements.
 
 ## Decision
 
-Local-only: unresolved.
+Eligible for GenomeSpy-managed hosting under the conditions above.
 
-Confirm permission to redistribute the citation-count scores or replace
-them with an independently licensed source before hosting the bundle.
+This decision covers the fingerprinted v2 outputs in the inventory.
 The recipe's CC0 dedication does not extend to datasets.
 
 Reviewed: 2026-12-14

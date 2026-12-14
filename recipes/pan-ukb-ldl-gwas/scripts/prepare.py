@@ -21,6 +21,7 @@ import tarfile
 from collections import defaultdict
 from collections.abc import Iterator
 from contextlib import ExitStack
+from itertools import groupby
 from pathlib import Path
 from typing import BinaryIO
 
@@ -32,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "output"
 WORK = ROOT / "work"
 META = json.loads((ROOT / "provenance.json").read_text(encoding="utf-8"))
+ARTIFACTS = META["distribution"]["artifacts"]
 CHROMS = range(1, 23)
 LEVELS = [524288, 131072, 32768, 8192, 2048, 512, 128]
 SAMPLES = 489
@@ -42,21 +44,30 @@ def digest(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def inputs() -> dict[str, Path]:
+def inputs(current_pubmed: bool) -> dict[str, Path]:
     """Reuse verified inputs and never treat a partial download as complete."""
     paths = {}
     for item in META["sources"]:
-        path = ROOT / "download" / item["file"]
+        live = current_pubmed and item["id"] == "pubmed"
+        path = (WORK if live else ROOT / "download") / item["file"]
         path.parent.mkdir(exist_ok=True)
         candidate = path
-        if not path.exists():
+        if live or not path.exists():
             print(f"Downloading {path.name}", flush=True)
             candidate = path.with_suffix(path.suffix + ".part")
             subprocess.run(
                 ["curl", "-fsSL", "--retry", "3", "-o", str(candidate), item["url"]],
                 check=True,
             )
-        if digest(candidate) != item["sha256"]:
+        sha = digest(candidate)
+        if live:
+            print(f"Local preview with current gene2pubmed SHA-256 {sha}")
+        elif sha != item["sha256"]:
+            if item["id"] == "pubmed":
+                raise ValueError(
+                    "NCBI gene2pubmed checksum differs from the release. "
+                    "For a local preview, rerun with --current-pubmed."
+                )
             raise ValueError(f"Unexpected SHA-256 for {candidate.name}")
         if candidate != path:
             candidate.replace(path)
@@ -235,14 +246,29 @@ def build(gwas: Path) -> None:
             arrow.write_table(data)
 
 
-def genes(refseq: Path, priorities: Path) -> None:
+def label_scores(pubmed: Path) -> dict[int, int]:
+    """Count distinct PubMed links per human Gene ID, one gene at a time."""
+    scores: dict[int, int] = {}
+    with gzip.open(pubmed, "rb") as f:
+        if f.readline().split() != [b"#tax_id", b"GeneID", b"PubMed_ID"]:
+            raise ValueError("Unexpected gene2pubmed header")
+        rows = (line.split() for line in f if line.startswith(b"9606\t"))
+        for gene_id, group in groupby(rows, key=lambda row: int(row[1])):
+            if gene_id in scores:
+                raise ValueError("Expected gene2pubmed grouped by Gene ID")
+            scores[gene_id] = len({int(row[2]) for row in group})
+    return scores
+
+
+def genes(refseq: Path, links: Path, pubmed: Path) -> None:
     """Merge overlapping transcripts on the same strand, keeping disjoint loci."""
-    with gzip.open(priorities, "rt", encoding="utf-8") as f:
-        scores = {
-            r["symbol"]: int(r["score"]) for r in csv.DictReader(f, delimiter="\t")
-        }
-    transcripts: dict[tuple[str, str, str], list[list[tuple[int, int]]]] = defaultdict(
-        list
+    scores = label_scores(pubmed)
+    # Match versioned hg19 RefSeq accessions to Gene IDs before merging isoforms.
+    with gzip.open(links, "rt", encoding="utf-8") as f:
+        ids = {row[0]: int(row[6]) for row in csv.reader(f, delimiter="\t")}
+
+    transcripts: dict[tuple[str, str, str, int], list[list[tuple[int, int]]]] = (
+        defaultdict(list)
     )
     with gzip.open(refseq, "rt", encoding="utf-8") as f:
         autosomes = {f"chr{c}" for c in CHROMS}
@@ -250,14 +276,14 @@ def genes(refseq: Path, priorities: Path) -> None:
             if row[2] not in autosomes:
                 continue
             lefts, rights = (map(int, col.rstrip(",").split(",")) for col in row[9:11])
-            transcripts[row[12], row[2], row[3]].append(
+            transcripts[row[12], row[2], row[3], ids[row[1]]].append(
                 list(zip(lefts, rights, strict=True))
             )
 
     # Transcript spans determine loci. Merge overlapping exons within each locus.
     with gzip.GzipFile(WORK / "refseq-hg19.tsv.gz", "wb", mtime=0) as out:
         out.write(b"symbol\tchrom\tstart\tlength\tstrand\tscore\texons\n")
-        for (symbol, chrom, strand), records in sorted(transcripts.items()):
+        for (symbol, chrom, strand, gene_id), records in sorted(transcripts.items()):
             loci: list[list[tuple[int, int]]] = []
             right = -1
             for record in sorted(records):
@@ -281,13 +307,13 @@ def genes(refseq: Path, priorities: Path) -> None:
                 out.write(
                     (
                         f"{symbol}\t{chrom}\t{start}\t{end - start}\t{strand}\t"
-                        f"{scores.get(symbol, 0)}\t{runs}\n"
+                        f"{scores.get(gene_id, 0)}\t{runs}\n"
                     ).encode()
                 )
 
 
-def validate(folder: Path) -> None:
-    """Check the file contract, the two presets and every accepted fingerprint."""
+def validate(folder: Path, *, current_pubmed: bool = False) -> None:
+    """Check the file contract, the two presets and pinned fingerprints."""
     chroms = [f"chr{i}" for i in CHROMS]
     with gzip.open(folder / "overview.arrow.gz", "rb") as f:
         table = pa.ipc.open_stream(f).read_all()
@@ -323,32 +349,45 @@ def validate(folder: Path) -> None:
                 if not hits.keys() >= {"rs429358", "rs7412", "rs12740374"}:
                     raise ValueError("Missing preset markers")
     with gzip.open(folder / "refseq-hg19.tsv.gz", "rt", encoding="utf-8") as genes_file:
-        names = {r["symbol"] for r in csv.DictReader(genes_file, delimiter="\t")}
-        if not {"APOE", "SORT1"} <= names:
-            raise ValueError("Missing preset genes")
-    for item in META["outputs"].values():
-        path = folder / Path(item["path"]).name
+        labels = {
+            r["symbol"]: int(r["score"])
+            for r in csv.DictReader(genes_file, delimiter="\t")
+        }
+        if any(labels.get(symbol, 0) <= 0 for symbol in ("APOE", "SORT1")):
+            raise ValueError("Missing or unscored preset genes")
+
+    for relative, item in ARTIFACTS.items():
+        path = folder / Path(relative).name
+        if current_pubmed and path.name == "refseq-hg19.tsv.gz":
+            continue
         if digest(path) != item["sha256"]:
             raise ValueError(f"Unexpected output checksum: {path.name}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--verify-only", action="store_true", help="Check existing outputs offline"
     )
-    if parser.parse_args().verify_only:
+    mode.add_argument(
+        "--current-pubmed",
+        action="store_true",
+        help="Preview current NCBI counts without pinning label scores",
+    )
+    args = parser.parse_args()
+    if args.verify_only:
         validate(OUT)
     else:
-        paths = inputs()
+        paths = inputs(args.current_pubmed)
         WORK.mkdir(exist_ok=True)
         unpack(paths["panel"])
-        genes(paths["genes"], paths["priority"])
+        genes(paths["genes"], paths["links"], paths["pubmed"])
         build(paths["gwas"])
-        validate(WORK)
+        validate(WORK, current_pubmed=args.current_pubmed)
         OUT.mkdir(exist_ok=True)
-        for item in META["outputs"].values():
-            target = ROOT / item["path"]
+        for relative in ARTIFACTS:
+            target = ROOT / relative
             (WORK / target.name).replace(target)
     print("Validated the LDL overview, indexed tracks and RefSeq genes.")
 

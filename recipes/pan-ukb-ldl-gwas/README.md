@@ -14,7 +14,7 @@ of 489 people. Reference LD can differ from LD in the GWAS cohort.
 ## Build from scratch
 
 Run from the root of this repository with [uv](https://docs.astral.sh/uv/)
-and curl. Allow about 2.6 GB of downloads and 8 GB of free disk space for
+and curl. Allow about 2.9 GB of downloads and 8 GB of free disk space for
 inputs, unpacked files and outputs. No pre-existing data, cloud credentials,
 GenomeSpy checkout or system installation of PLINK or Tabix is needed.
 
@@ -22,14 +22,25 @@ GenomeSpy checkout or system installation of PLINK or Tabix is needed.
 uv run --locked --script recipes/pan-ukb-ldl-gwas/scripts/prepare.py
 ```
 
-The script verifies downloaded files against [provenance.json](provenance.json)
-and reuses verified downloads on later runs. If an upstream file changes,
-check its version before accepting a new fingerprint. Run the following to
-check the generated files again without downloading or rebuilding them.
+The script checks five downloads against [provenance.json](provenance.json)
+and reuses verified files. To check all 20 release files offline, run
 
 ```sh
 uv run --locked --script recipes/pan-ukb-ldl-gwas/scripts/prepare.py --verify-only
 ```
+
+NCBI replaces `gene2pubmed.gz` in place. For an exact v2 rebuild, keep the
+verified 2026-12-14 file in `download/`. If NCBI has since updated the file,
+a fresh checkout can still build a local preview with current label scores.
+
+```sh
+uv run --locked --script recipes/pan-ukb-ldl-gwas/scripts/prepare.py --current-pubmed
+```
+
+This option downloads the current table into `work/`, prints its checksum
+and writes the preview to the usual `output/` directory. Only the PubMed
+input and scored gene file can differ from v2. The other 19 files must
+match exactly. The offline check always requires the pinned release.
 
 ## Preview
 
@@ -78,8 +89,14 @@ zero-based, with exclusive ends. The plot displays one-based positions.
   genotype track and the extra associations use BGZF with a companion
   `.tbi` index.
 - `refseq-hg19.tsv.gz` supplies [gene annotations](specs/genes.json).
-  Overlapping transcripts with the same symbol, strand and chromosome share
-  an exon union. Only label priorities come from the scored hg38 table.
+  We map versioned hg19 RefSeq transcripts to NCBI Gene IDs using the
+  hg19 `ncbiRefSeqLink` table. Overlapping transcripts with the same
+  Gene ID, symbol, strand and chromosome share an exon union.
+
+Label priority is the number of distinct PubMed IDs linked to that human
+Gene ID in [NCBI Gene](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/gene-processing/geneftp/).
+Genes without links get zero. These counts determine which labels fit
+on screen and have no effect on association scores or LD.
 
 ## Interpretation and checks
 
@@ -96,5 +113,3 @@ variants. The accepted file fingerprints and validation results are in
 ## Data rights
 
 See [RIGHTS.md](RIGHTS.md) for attribution and redistribution conditions.
-Keep the generated bundle local pending confirmation of the label scores'
-redistribution terms.
