@@ -1,0 +1,64 @@
+{
+  "name": "segments",
+  "title": "Copy number",
+  "data": { "url": "../output/copy-number-segments.tsv.gz", "format": { "type": "tsv", "parse": { "sample": "string", "chrom": "string", "start": "integer", "end": "integer", "cn": "number" } } },
+  "description": "Drag the copy-number gradient to hide segments outside the selected range. Double-click the gradient to clear.",
+  "params": [
+    { "name": "cnRange", "select": { "type": "interval", "encodings": ["color"] }, "bind": "legend" }
+  ],
+  "mark": { "type": "rect", "minWidth": 0.6 },
+  "encoding": {
+    "sample": { "field": "sample" },
+    "x": { "chrom": "chrom", "pos": "start", "type": "locus" },
+    "x2": { "chrom": "chrom", "pos": "end" },
+    "opacity": {
+      "condition": { "param": "cnRange", "value": 1 },
+      "value": 0
+    },
+    "color": {
+      "field": "cn", "type": "quantitative", "title": "Copy number",
+      "scale": {
+        "domain": [0,1,2,3,5,12],
+        "range": ["#133b98","#5499db","#f4f4f4","#fa9a82","#de3938","#830923"],
+        "clamp": true
+      }
+    }
+  },
+  "aggregateSamples": [{
+    "name": "frequency",
+    "title": { "text": "Gain / loss", "style": "overlay", "fontSize": 10 },
+    "description": "Fraction of all samples in this group with a gain (above) or loss (below). Gaps contribute neither.",
+    "height": 84,
+    "padding": { "bottom": 4 },
+    "params": [
+      { "name": "gainCN", "value": 2.5, "bind": { "input": "range", "min": 2.1, "max": 8, "step": 0.1, "name": "Gain ≥ CN", "debounce": 200 } },
+      { "name": "lossCN", "value": 1.5, "bind": { "input": "range", "min": 0, "max": 1.9, "step": 0.1, "name": "Loss ≤ CN", "debounce": 200 } }
+    ],
+    "encoding": {
+      "opacity": { "value": 1 },
+      "y": { "field": "signedFraction", "type": "quantitative", "title": null, "scale": { "domain": [-1,1] }, "axis": { "format": ".0%", "tickCount": 5 } }
+    },
+    "layer": [
+      {
+        "name": "gains",
+        "transform": [
+          { "type": "filter", "expr": "datum.cn >= gainCN" },
+          { "type": "coverage", "chrom": "chrom", "start": "start", "end": "end" },
+          { "type": "formula", "expr": "datum.coverage / sampleCount", "as": "signedFraction" }
+        ],
+        "mark": { "type": "rect", "minOpacity": 1 },
+        "encoding": { "color": { "value": "#d94540" } }
+      },
+      {
+        "name": "losses",
+        "transform": [
+          { "type": "filter", "expr": "datum.cn <= lossCN" },
+          { "type": "coverage", "chrom": "chrom", "start": "start", "end": "end" },
+          { "type": "formula", "expr": "-datum.coverage / sampleCount", "as": "signedFraction" }
+        ],
+        "mark": { "type": "rect", "minOpacity": 1 },
+        "encoding": { "color": { "value": "#3074bf" } }
+      }
+    ]
+  }]
+}

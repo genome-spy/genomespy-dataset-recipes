@@ -1,0 +1,86 @@
+{
+  "$schema": "https://cdn.jsdelivr.net/npm/@genome-spy/app@1.4.0/dist/schema.json",
+  "assembly": "hg19",
+  "specId": "GLASS glioma",
+  "description": [
+    "GLASS • Primary and recurrent glioma samples from AmpliconRepository",
+    "Each row is a specimen. Color shows continuous CNVkit copy number around CN 2, without purity or ploidy correction. The strip marks AmpliconClassifier features, including LowCN calls.",
+    "Drag the copy-number gradient to hide heatmap segments outside the selected range. Summaries stay unchanged. Double-click the gradient to reset.",
+    "Right-click ecDNA to group samples. Search EGFR or CDKN2A, then right-click a segment to sort by copy number at that position.",
+    "Shift-drag across sample rows to highlight SVs with either breakpoint in the selected region. Click outside to clear.",
+    "Press E over a row to see amplicon SV arcs. Hover or click a link to highlight it. These calls cover reconstructed regions only.",
+    "GLASS data adapted from AmpliconRepository under CC BY 4.0. Reference annotations from UCSC and NCBI RefSeq."
+  ],
+  "spacing": 6,
+  "vconcat": [
+    { "import": { "url": "cytobands.json" } },
+    {
+      "name": "samples",
+      "title": { "text": "GLASS glioma", "orient": "none" },
+      "stickySummaries": true,
+      "samples": {
+        "identity": {
+          "data": { "url": "../output/samples.tsv" },
+          "idField": "sample", "displayNameField": "label"
+        }
+      },
+      "metadata": {
+        "sources": [{
+          "name": "GLASS",
+          "initialLoad": "*",
+          "excludeColumns": ["label"],
+          "backend": { "backend": "data", "data": { "url": "../output/samples.tsv" } },
+          "attributes": {
+            "source": { "type": "nominal", "description": "Sample identifier prefix within GLASS.", "scale": { "domain": ["GLSS","TCGA"], "range": ["#b4d8d0","#405d76"] } },
+            "caseId": { "type": "nominal", "description": "Shared case identifier for the two visits." },
+            "visit": { "type": "nominal", "scale": { "domain": ["Primary", "Recurrence 1", "Recurrence 2"], "range": ["#adc9df", "#52548d", "#211e48"] } },
+            "ecDNA": { "type": "nominal", "description": "Any ecDNA feature, including LowCN calls.", "scale": { "domain": ["No","Yes"], "range": ["#edf0f3","#009783"] } },
+            "ecDNATrajectory": {
+              "type": "nominal",
+              "description": "ecDNA detection at primary to sampled recurrence, including LowCN calls. Both visits share this label. No primary denotes two recurrent specimens.",
+              "scale": {
+                "domain": ["Negative to Negative", "Negative to Positive", "Positive to Negative", "Positive to Positive", "No primary"],
+                "range": ["#e6ecf2", "#2f82bf", "#e3843c", "#006b5c", "#aaa2b7"]
+              }
+            },
+            "BFB": { "type": "nominal", "description": "Only one BFB call, flagged LowCN.", "scale": { "domain": ["No","Yes"], "range": ["#edf0f3","#8637bd"] } },
+            "linear": { "type": "nominal", "description": "Any Linear feature.", "scale": { "domain": ["No","Yes"], "range": ["#edf0f3","#e6a000"] } },
+            "complex": { "type": "nominal", "description": "Any Complex-non-cyclic feature.", "scale": { "domain": ["No","Yes"], "range": ["#edf0f3","#25304b"] } },
+            "FAN": { "type": "nominal", "description": "Any FAN feature.", "scale": { "domain": ["No","Yes"], "range": ["#edf0f3","#de4fa4"] } },
+            "anyAmplicon": { "type": "nominal", "description": "At least one classified feature, including LowCN calls.", "scale": { "domain": ["No","Yes"], "range": ["#edf0f3","#536b89"] } },
+            "amplicons": { "type": "quantitative", "description": "Distinct AA amplicons with classified features." },
+            "features": { "type": "quantitative" },
+            "lowCN": { "type": "quantitative", "description": "Features flagged LowCN by the classifier." },
+            "svCount": { "type": "quantitative", "description": "Junctions in amplicon SV summaries only. Zero does not exclude other rearrangements." },
+            "maxCN": { "type": "quantitative", "description": "Highest CNVkit estimate on a displayed segment." }
+          }
+        }]
+      },
+      "sampleYAxis": { "minSampleHeight": 38, "mode": "top" },
+      "spec": {
+        "params": [{
+          "name": "brush",
+          "select": {
+            "type": "interval", "encodings": ["x"],
+            "zoom": "wheel[event.shiftKey]",
+            "mark": {
+              "fill": "#7355ce", "fillOpacity": 0.06,
+              "stroke": "#372377", "strokeOpacity": 0.85, "measure": "inside",
+              "shadowColor": "white", "shadowOpacity": 0.9, "shadowBlur": 12
+            }
+          }
+        }],
+        "resolve": { "scale": { "color": "independent" } },
+        "axes": { "x": { "orient": "bottom", "grid": false, "chromGrid": true, "chromGridDash": [3,3], "chromGridColor": "#b7bfca" } },
+        "layer": [
+          { "import": { "url": "segments.json" } },
+          { "import": { "url": "amplicons.json" } },
+          { "import": { "url": "sv.json" } }
+        ],
+        "config": { "legendTrack": { "disable": false, "style": null } }
+      }
+    },
+    { "import": { "url": "genes.json" } }
+  ],
+  "config": { "legend": { "disable": true } }
+}

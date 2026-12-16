@@ -1,0 +1,123 @@
+{
+  "name": "junctions",
+  "title": "Amplicon SVs",
+  "description": "Reconstructed junctions only. Press E over a sample to expand the rows. Horizontal feet point into the retained sequence.",
+  "configurableVisibility": true,
+  "data": {
+    "url": "../output/structural-variants.tsv.gz",
+    "format": { "type": "tsv", "parse": {
+      "sample": "string", "junction": "string", "chrom1": "string", "chrom2": "string",
+      "pos1": "integer", "pos2": "integer", "strand1": "string", "strand2": "string",
+      "orientation": "string", "svType": "string", "features": "string", "reads": "integer", "homologyLength": "integer"
+    } }
+  },
+  "params": [
+    { "name": "fadeScale", "value": 1, "bind": { "input": "range", "name": "Fade distance", "min": 0.1, "max": 3.5, "step": 0.05 } },
+    { "name": "footLength", "value": 6, "bind": { "input": "range", "name": "Foot length (px)", "min": 1, "max": 16, "step": 1 } },
+    { "name": "ink", "value": 0.65, "bind": { "input": "range", "name": "Opacity", "min": 0.1, "max": 1, "step": 0.05 } },
+    { "name": "lineWidth", "value": 1.2, "bind": { "input": "range", "name": "Stroke width", "min": 0.5, "max": 3, "step": 0.1 } },
+    { "name": "alwaysShow", "value": false, "bind": { "input": "checkbox", "name": "Show in compact rows" } },
+    { "name": "rowVisibility", "expr": "alwaysShow ? 1 : linearstep(6, 14, height)" }
+  ],
+  "encoding": { "sample": { "field": "sample" }, "y": { "value": 0 } },
+  "layer": [
+    {
+      "name": "breakends",
+      "transform": [
+        { "type": "regexFold", "columnRegex": ["^chrom([12])$", "^pos([12])$", "^strand([12])$"], "asKey": "side", "asValue": ["chrom", "pos", "strand"] }
+      ],
+      "mark": { "type": "rule", "size": { "expr": "lineWidth" }, "clip": "x", "tooltip": null },
+      "encoding": {
+        "x": { "type": "locus", "chrom": "chrom", "pos": "pos", "band": 0 },
+        "x2": { "chrom": "chrom", "pos": "pos", "band": 0 },
+        "xOffset": {
+          "field": "strand", "type": "nominal",
+          "scale": {
+            "type": "ordinal", "domain": ["+", "-"],
+            "range": [{ "expr": "-footLength" }, { "expr": "footLength" }]
+          }
+        },
+        "color": {
+          "condition": { "param": "brush", "empty": false, "project": { "x": "x" }, "value": "#ff0000" },
+          "value": "#14141c"
+        },
+        "opacity": {
+          "condition": { "param": "brush", "empty": false, "project": { "x": "x" }, "value": 1 },
+          "value": { "expr": "ink * rowVisibility" }
+        }
+      }
+    },
+    {
+      "name": "coincident-breakends",
+      "title": "Foldback at a single boundary",
+      "transform": [
+        { "type": "filter", "expr": "datum.chrom1 == datum.chrom2 && datum.pos1 == datum.pos2" }
+      ],
+      "mark": { "type": "point", "size": 42 },
+      "encoding": {
+        "x": { "type": "locus", "chrom": "chrom1", "pos": "pos1", "band": 0 },
+        "color": { "condition": { "param": "brush", "empty": false, "value": "#ff0000" }, "value": "#101019" },
+        "opacity": { "condition": { "param": "brush", "empty": false, "value": 1 }, "value": { "expr": "rowVisibility" } },
+        "tooltip": [
+          { "field": "sample" }, { "field": "junction" },
+          { "field": "reads", "title": "Supporting reads" },
+          { "field": "features", "title": "Feature classes" }, { "field": "orientation" }
+        ]
+      }
+    },
+    {
+      "name": "adjacency",
+      "transform": [
+        { "type": "filter", "expr": "datum.chrom1 != datum.chrom2 || datum.pos1 < datum.pos2" }
+      ],
+      "title": "Amplicon junction",
+      "params": [
+        { "name": "hoverSV", "select": { "type": "point", "on": "mouseover" }, "persist": false },
+        { "name": "pinSV", "select": { "type": "point", "on": "click" } }
+      ],
+      "mark": {
+        "type": "link", "clip": "x", "minPickingSize": 4, "segments": 101,
+        "arcHeightFactor": 0.6, "minArcHeight": 3,
+        "arcFadingDistance": { "expr": "[0.3 * height * pow(fadeScale, 2), 2 * height * pow(fadeScale, 2)]" }
+      },
+      "encoding": {
+        "x": { "type": "locus", "chrom": "chrom1", "pos": "pos1", "band": 0 },
+        "x2": { "chrom": "chrom2", "pos": "pos2", "band": 0 },
+        "order": {
+          "condition": { "param": "brush", "empty": false, "value": 1 },
+          "value": 0
+        },
+        "key": [{ "field": "sample" }, { "field": "junction" }],
+        "color": {
+          "value": "#101019",
+          "condition": [
+            { "param": "pinSV", "empty": false, "value": "#ffbb00" },
+            { "param": "hoverSV", "empty": false, "value": "#00cdff" },
+            { "param": "brush", "empty": false, "value": "#ff0000" }
+          ]
+        },
+        "size": {
+          "value": { "expr": "lineWidth" },
+          "condition": [
+            { "param": "pinSV", "empty": false, "value": 3 },
+            { "param": "hoverSV", "empty": false, "value": 2.5 },
+            { "param": "brush", "empty": false, "value": 2.5 }
+          ]
+        },
+        "opacity": {
+          "value": { "expr": "ink * rowVisibility" },
+          "condition": [
+            { "param": "pinSV", "empty": false, "value": 1 },
+            { "param": "hoverSV", "empty": false, "value": 1 },
+            { "param": "brush", "empty": false, "value": 1 }
+          ]
+        },
+        "tooltip": [
+          { "field": "sample" }, { "field": "junction" },
+          { "field": "svType", "title": "SV type" }, { "field": "reads", "title": "Supporting reads" },
+          { "field": "features", "title": "Feature classes" }, { "field": "orientation" }
+        ]
+      }
+    }
+  ]
+}

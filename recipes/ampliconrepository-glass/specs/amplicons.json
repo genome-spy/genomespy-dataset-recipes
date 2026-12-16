@@ -1,0 +1,21 @@
+{
+  "name": "features",
+  "title": "AmpliconClassifier",
+  "configurableVisibility": true,
+  "data": { "url": "../output/amplicons.tsv.gz", "format": { "type": "tsv" } },
+  "mark": { "type": "rect", "minWidth": 2, "minHeight": 1.5, "minOpacity": 1 },
+  "encoding": {
+    "sample": { "field": "sample" },
+    "x": { "chrom": "chrom", "pos": "start", "type": "locus" },
+    "x2": { "chrom": "chrom", "pos": "end" },
+    "y": { "value": 0 },
+    "y2": { "value": 0.3 },
+    "color": {
+      "field": "classification", "type": "nominal",
+      "scale": {
+        "domain": ["ecDNA","BFB","Linear","Complex-non-cyclic","FAN"],
+        "range": ["#009783","#8637bd","#e6a000","#25304b","#de4fa4"]
+      }
+    }
+  }
+}

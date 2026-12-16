@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 2,
+  "releaseId": "v4",
+  "recipeId": "ampliconrepository-glass",
+  "sources": [
+    {
+      "path": "download/cytoBand.txt.gz",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/cytoBand.txt.gz",
+      "sha256": "f9b82309b2bca1eb9d91a5cb2c6aa0528351158e6e20b51d82cca36d01735cba"
+    },
+    {
+      "path": "download/glass.tar.gz",
+      "url": "https://ampliconrepository.org/api/v1/projects/6af24fe23dbb2718e062b512/download/",
+      "sha256": "4e7da94e61d83111e682cb48ca7c7f629a755ce6e713d31a4258e6ec89cc2b45",
+      "project": "GLASS",
+      "version": 9,
+      "projectUrl": "https://ampliconrepository.org/api/v1/projects/6af24fe23dbb2718e062b512/",
+      "publication": "https://pubmed.ncbi.nlm.nih.gov/39402156/"
+    },
+    {
+      "path": "download/refGene.txt.gz",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/refGene.txt.gz",
+      "sha256": "28e7fe22cf1923a6887c7b60e6004c75987f810b8374d4d396021a34ac0410d1"
+    }
+  ],
+  "parameters": {
+    "assembly": "GRCh37 / hg19",
+    "coordinates": "BED zero-based half-open, chr1–22/X/Y, clip terminal overflow",
+    "selection": "All GLASS v9 samples. Include LowCN. NA means no features.",
+    "copyNumber": "Original CNVkit BED column 5, gain >=2.5, loss <=1.5, group size denominator",
+    "labels": "Longest refGene transcript per chromosome and symbol, prioritize EGFR CDKN2A PDGFRA CDK4 MDM2 PTEN, then length",
+    "junctions": "All *_SV_summary.tsv rows. Zero-based interbase boundary = pos for minus, pos + 1 for plus. Junction ID is amplicon and one-based summary row. Order boundaries by hg19 locus with their strands and recompute orientation in display order.",
+    "metadata": "Source is the sample prefix. Case is the first three ID components. Presence flags include LowCN. Both rows share the primary to observed recurrence ecDNA trajectory. R1/R2 pairs have no primary."
+  },
+  "tools": {
+    "python": "3.12.13",
+    "GenomeSpyApp": "1.4.0",
+    "upstream": {
+      "AmpliconClassifier": "2.0.1",
+      "AmpliconArchitect": "1.3.r2",
+      "AmpliconSuite": "0.1344.1",
+      "aggregator": "8.3.1"
+    }
+  },
+  "outputs": {
+    "amplicons.tsv.gz": {
+      "path": "output/amplicons.tsv.gz",
+      "records": 470,
+      "fileSizeBytes": 8011,
+      "sha256": "676ca29b089fe733b72f23dc464a5eb0ffb68ee6c8361df703ed92b39feb9123"
+    },
+    "bands.tsv": {
+      "path": "output/bands.tsv",
+      "records": 862,
+      "fileSizeBytes": 30794,
+      "sha256": "e38efa9962898bfdd26be7274f77b4c251b023ec6acbc167575ab4b0a1fdad67"
+    },
+    "copy-number-segments.tsv.gz": {
+      "path": "output/copy-number-segments.tsv.gz",
+      "records": 637788,
+      "fileSizeBytes": 9681783,
+      "sha256": "024a5d6b999bd6d2b073182dbbd7ac45898c216b82a0dd5f9ea7c9c11d11dcc4"
+    },
+    "genes.tsv.gz": {
+      "path": "output/genes.tsv.gz",
+      "records": 28389,
+      "fileSizeBytes": 1255781,
+      "sha256": "28074af82adc3f5aa0fd930608d45ad7d4e0fe5623ca6b37ad5d4bd785b1b5a5"
+    },
+    "structural-variants.tsv.gz": {
+      "path": "output/structural-variants.tsv.gz",
+      "records": 907,
+      "fileSizeBytes": 16387,
+      "sha256": "903081ac7ad93446314dddd03b24e820b729b8b399869def38b738f97900467b"
+    },
+    "samples.tsv": {
+      "path": "output/samples.tsv",
+      "records": 140,
+      "fileSizeBytes": 19315,
+      "sha256": "b8b9beee673066b4dc6a267bf8cd7ea69706b528e603436f060c2e39ceda7d8c"
+    }
+  },
+  "validation": {
+    "samples": 140,
+    "casePrefixes": 70,
+    "noFeatures": 81,
+    "ecDNApositive": 39,
+    "amplicons": 289,
+    "features": 293,
+    "lowCN": 73,
+    "classes": {
+      "ecDNA": 45,
+      "BFB": 1,
+      "FAN": 5,
+      "Linear": 228,
+      "Complex-non-cyclic": 14
+    },
+    "overlappingSegments": 0,
+    "autosomalFractionRange": [
+      0.9360384,
+      0.9378098
+    ],
+    "clippedOneBase": [
+      "chr1",
+      "chr19"
+    ],
+    "checks": "Match sample paths, assembly, chromosome bounds, finite CN, sorted disjoint BED runs, feature BED vs CSV locations and output hashes.",
+    "limitations": "Repeated visits, incomplete coverage, no purity, ploidy or sex adjustment. Sole BFB flagged LowCN.",
+    "summaryGraphPairs": 837,
+    "samplesWithJunctions": 59,
+    "uniqueOrientedSampleJunctions": 907,
+    "verifiedGraphEdges": 907,
+    "interchromosomal": 47,
+    "reversedEndpointPairs": 29,
+    "ascendingArcs": 902,
+    "coincidentFoldbacks": 5,
+    "trajectoryCases": {
+      "Positive to Positive": 13,
+      "Negative to Negative": 41,
+      "Positive to Negative": 7,
+      "No primary": 6,
+      "Negative to Positive": 3
+    },
+    "sourceSamples": {
+      "GLSS": 106,
+      "TCGA": 34
+    },
+    "positiveSamples": {
+      "ecDNA": 39,
+      "BFB": 1,
+      "FAN": 5,
+      "complex": 12,
+      "linear": 26,
+      "anyAmplicon": 59
+    }
+  },
+  "distribution": {
+    "baseUrl": "https://data.genomespy.app/datasets/ampliconrepository-glass/v4/",
+    "artifacts": {
+      "output/amplicons.tsv.gz": {
+        "fileSizeBytes": 8011,
+        "sha256": "676ca29b089fe733b72f23dc464a5eb0ffb68ee6c8361df703ed92b39feb9123"
+      },
+      "output/bands.tsv": {
+        "fileSizeBytes": 30794,
+        "sha256": "e38efa9962898bfdd26be7274f77b4c251b023ec6acbc167575ab4b0a1fdad67"
+      },
+      "output/copy-number-segments.tsv.gz": {
+        "fileSizeBytes": 9681783,
+        "sha256": "024a5d6b999bd6d2b073182dbbd7ac45898c216b82a0dd5f9ea7c9c11d11dcc4"
+      },
+      "output/genes.tsv.gz": {
+        "fileSizeBytes": 1255781,
+        "sha256": "28074af82adc3f5aa0fd930608d45ad7d4e0fe5623ca6b37ad5d4bd785b1b5a5"
+      },
+      "output/samples.tsv": {
+        "fileSizeBytes": 19315,
+        "sha256": "b8b9beee673066b4dc6a267bf8cd7ea69706b528e603436f060c2e39ceda7d8c"
+      },
+      "output/structural-variants.tsv.gz": {
+        "fileSizeBytes": 16387,
+        "sha256": "903081ac7ad93446314dddd03b24e820b729b8b399869def38b738f97900467b"
+      }
+    }
+  }
+}
