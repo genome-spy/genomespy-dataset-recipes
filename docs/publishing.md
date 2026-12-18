@@ -1,7 +1,7 @@
 # Publishing recipe outputs
 
 The repository includes a manifest-driven S3 publisher. Its publication
-operations only process recipe IDs named on the command line. A
+operations only process recipes selected on the command line. A
 `distribution.baseUrl` records hosting eligibility and placement; it never
 causes a recipe to be published implicitly.
 
@@ -56,14 +56,19 @@ a release.
 
 ## Commands
 
+All commands accept recipe IDs or paths to recipe directories in this checkout.
+For shell tab completion, type `recipes/` followed by part of the name and press
+Tab. A trailing slash is fine. You can mix IDs and paths in one command.
+Each recipe is processed once, in the order you first specify it.
+
 Check which declared recipe artifacts are absent from S3:
 
 ```bash
 ./tools/publish_dataset.py status
 ```
 
-With no recipe IDs, `status` checks every recipe that declares a managed-hosting
-artifact inventory. Give one or more IDs after `status` to limit the report.
+By default, `status` checks every recipe that declares a managed-hosting
+artifact inventory. Give one or more IDs or paths to limit the report.
 This action is read-only, does not imply that every listed recipe should be
 uploaded, and works even when the ignored local `output/` files are absent. It
 uses paginated S3 listings to compare object presence and size with
@@ -75,20 +80,19 @@ publishable recipe need not actually be published.
 Preview an explicitly selected release without writing:
 
 ```bash
-./tools/publish_dataset.py plan encode-k562-re2g
+./tools/publish_dataset.py plan recipes/ensembl-human-mouse-synteny/
 ```
 
 Publish exactly the selected recipe or recipes:
 
 ```bash
-./tools/publish_dataset.py publish \
-  encode-k562-re2g nist-hg002-grch38-bam-slice
+./tools/publish_dataset.py publish recipes/ensembl-human-mouse-synteny/
 ```
 
 Verify an existing release without uploading:
 
 ```bash
-./tools/publish_dataset.py verify encode-k562-re2g
+./tools/publish_dataset.py verify ensembl-human-mouse-synteny
 ```
 
 `publish` and `verify` check the public CloudFront URLs, byte ranges, content

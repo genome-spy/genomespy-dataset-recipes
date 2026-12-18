@@ -70,5 +70,5 @@ do not replace it; publish corrected bytes under a new `releaseId`.
 
 Use the [repository publishing tool](publishing.md) for explicit, manual
 publication. Its read-only `status` action can inventory all eligible recipes,
-but publication still requires recipe IDs named by the caller and uploads only
+but publication still requires explicit recipe IDs or paths and uploads only
 objects listed in `distribution.artifacts`.

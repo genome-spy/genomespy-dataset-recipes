@@ -23,8 +23,9 @@ def test_cc0_scope_covers_repository_authored_material() -> None:
         assert not is_cc0_covered(path)
 
 
-def test_rejects_data_in_working_directory(tmp_path: Path) -> None:
-    artifact = tmp_path / "recipes" / "example" / "output" / "result.tsv"
+@pytest.mark.parametrize("filename", ["result.tsv", "result.bedpe"])
+def test_rejects_data_in_working_directory(tmp_path: Path, filename: str) -> None:
+    artifact = tmp_path / "recipes" / "example" / "output" / filename
     artifact.parent.mkdir(parents=True)
     artifact.write_text("x\n1\n", encoding="utf-8")
 

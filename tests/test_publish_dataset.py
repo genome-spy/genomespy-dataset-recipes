@@ -43,6 +43,46 @@ def test_parser_requires_explicit_recipe_for_write_actions(tmp_path: Path) -> No
     assert args.recipes == ["example-recipe"]
 
 
+def test_publish_accepts_recipe_paths_and_ids_once_in_order(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    recipes = tmp_path / "recipes"
+    (recipes / "example").mkdir(parents=True)
+    (recipes / "another").mkdir()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(publish, "RECIPES_DIR", recipes.resolve())
+
+    args = publish.parse_args(
+        [
+            "publish",
+            "recipes/example/",
+            "another",
+            str(recipes / "example"),
+            "--bucket",
+            "example-bucket",
+            "--config",
+            "missing.toml",
+        ]
+    )
+    assert args.recipes == ["example", "another"]
+
+
+def test_rejects_unrelated_or_nested_directories_with_a_recipe_name(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    recipes = tmp_path / "recipes"
+    (recipes / "example" / "output").mkdir(parents=True)
+    (recipes / "output").mkdir()
+    (tmp_path / "example").mkdir()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(publish, "RECIPES_DIR", recipes.resolve())
+
+    options = ["--bucket", "example-bucket", "--config", "missing.toml"]
+    for path in ("./example/", "recipes/example/output/"):
+        with pytest.raises(SystemExit):
+            publish.parse_args(["publish", path, *options])
+
+
 def test_status_can_scan_without_explicit_recipes(tmp_path: Path) -> None:
     args = publish.parse_args(
         [
@@ -121,6 +161,11 @@ def test_local_config_rejects_unknown_keys(tmp_path: Path) -> None:
 
     with pytest.raises(publish.PublicationError, match="unknown key"):
         publish.load_config(config)
+
+
+@pytest.mark.parametrize("path", ["results.tsv", "synteny.bedpe"])
+def test_tabular_content_type(path: str) -> None:
+    assert publish.content_type(path) == "text/tab-separated-values; charset=utf-8"
 
 
 def test_load_release_uses_only_manifest_artifacts(

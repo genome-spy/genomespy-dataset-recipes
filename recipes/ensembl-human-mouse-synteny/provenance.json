@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 2,
+  "releaseId": "v2",
+  "recipeId": "ensembl-human-mouse-synteny",
+  "sources": [
+    {
+      "provider": "Ensembl Compara",
+      "release": 102,
+      "baseUrl": "https://ftp.ensembl.org/pub/release-102/mysql/ensembl_compara_102/",
+      "mouse": "mm10",
+      "mouseAssembly": "GRCm38",
+      "mouseGenomeDbId": 134,
+      "speciesSetId": 35673,
+      "methodLinkSpeciesSetId": 10080,
+      "sha256": {
+        "dnafrag.txt.gz": "7c136d8dbd7bffa91b3398312cd7387f4889296bb5c637d7321b7fd0943c7617",
+        "dnafrag_region.txt.gz": "a4baa5aa2ebaa6c9862de5c0e28ae62e770411de486c4ab5ba444e856fa5b885",
+        "genome_db.txt.gz": "c32ae500874bf5195d1c6d1f84108dd716f3d97695db457810ac3aef1c648e5c",
+        "method_link.txt.gz": "8f940ae33b125be80c59659be1a199ff46e6488ca7f7d9a8b1566febbd1edcce",
+        "method_link_species_set.txt.gz": "68d84a3f019ea9cc9588ed10223f30044c7f6e5a68013698b9593178c305a308",
+        "species_set.txt.gz": "423e0b0e846acac30213cae31e0f3c852858cc62130089d71a65d6e72eee0cc8",
+        "synteny_region.txt.gz": "23d904196dfe7826cd74808a60e20ddf1059e035c8ade171185a67d188cdb492"
+      }
+    },
+    {
+      "provider": "Ensembl Compara",
+      "release": 116,
+      "baseUrl": "https://ftp.ensembl.org/pub/release-116/mysql/ensembl_compara_116/",
+      "mouse": "mm39",
+      "mouseAssembly": "GRCm39",
+      "mouseGenomeDbId": 459,
+      "speciesSetId": 81088,
+      "methodLinkSpeciesSetId": 10444,
+      "sha256": {
+        "dnafrag.txt.gz": "5f09cfda2f3971ce00f19ced02d2b8de84950b447724e4d5dac25defa4494714",
+        "dnafrag_region.txt.gz": "4b61a912107171b7302303975771619e65052c51498c69d4e3db8cf45149e5ab",
+        "genome_db.txt.gz": "727a54c724377b874a98a004131f00b3cc789ffd368f8a2b709a1dcb519e14b4",
+        "method_link.txt.gz": "cabcad0ebb9a691f770eb886dd89dda06475d9cd1ca095c071a940e4e40f527a",
+        "method_link_species_set.txt.gz": "1046eb83e18528b54f2dea717733cb888f8514ab36559b4bb2532bb490c8edc7",
+        "species_set.txt.gz": "3bcd6f12d161dba18af5452a4fe21f59f7ab176943277f7c2b8fcdecb3dd38f1",
+        "synteny_region.txt.gz": "dc4ea8802a9fb7828d6242c8b7477fc5967b194be8cc59c9bf5cbde6c366aae3"
+      }
+    },
+    {
+      "provider": "UCSC",
+      "assembly": "hg38",
+      "baseUrl": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/",
+      "sha256": {
+        "cytoBand.txt.gz": "e514e48b0a12a516fd5231b44241a20a282f290bdd6131cadcddc6276ee26082"
+      }
+    },
+    {
+      "provider": "UCSC",
+      "assembly": "mm10",
+      "baseUrl": "https://hgdownload.soe.ucsc.edu/goldenPath/mm10/database/",
+      "sha256": {
+        "cytoBand.txt.gz": "30513728ad2afc50fc75e0ba1d48e5602c491d5b7313505bb5c5e2a9c67bd2e5"
+      }
+    },
+    {
+      "provider": "UCSC",
+      "assembly": "mm39",
+      "baseUrl": "https://hgdownload.soe.ucsc.edu/goldenPath/mm39/database/",
+      "sha256": {
+        "cytoBand.txt.gz": "59002f887dda1f4295ef2acabcc7634d0f06b45137122644f1004b277398c48d"
+      }
+    }
+  ],
+  "parameters": {
+    "humanAssembly": "GRCh38",
+    "humanGenomeDbId": 150,
+    "method": "SYNTENY",
+    "methodLinkId": 101,
+    "selection": "All reference nuclear chromosome pairs in each Ensembl Compara analysis. No merging, length cutoffs or liftOver.",
+    "coordinates": "Convert one-based inclusive intervals to zero-based half-open intervals by subtracting one from each start. Prefix the chromosome names with chr. Keep both intervals ascending.",
+    "sort": [
+      "chrom1 in human karyotype order",
+      "start1",
+      "name as integer"
+    ],
+    "format": "Headerless BEDPE with human first and mouse second. The name is the Ensembl synteny_region_id. A dot denotes an unavailable score. Encode each dnafrag_strand as + or -.",
+    "cytobands": "Keep all autosomes, chrX and chrY in karyotype order for hg38, mm10 and mm39, in that order. Prepend the assembly to the five UCSC cytoBand fields. Preserve zero-based, half-open coordinates, band names and stains."
+  },
+  "tools": {
+    "python": "3.12.13",
+    "uv": "0.10.8",
+    "dependencies": "Python standard library only"
+  },
+  "outputs": {
+    "mm10": {
+      "path": "output/synteny-hg38-mm10.bedpe",
+      "recordCount": 363,
+      "fields": [
+        "chrom1",
+        "start1",
+        "end1",
+        "chrom2",
+        "start2",
+        "end2",
+        "name",
+        "score",
+        "strand1",
+        "strand2"
+      ]
+    },
+    "mm39": {
+      "path": "output/synteny-hg38-mm39.bedpe",
+      "recordCount": 366,
+      "fields": [
+        "chrom1",
+        "start1",
+        "end1",
+        "chrom2",
+        "start2",
+        "end2",
+        "name",
+        "score",
+        "strand1",
+        "strand2"
+      ]
+    },
+    "cytobands": {
+      "path": "output/cytobands.tsv",
+      "recordCount": 1669,
+      "fields": ["assembly", "chrom", "start", "end", "band", "stain"]
+    }
+  },
+  "validation": {
+    "mm10": {
+      "regions": 363,
+      "excluded": [],
+      "forward": 190,
+      "reverse": 173,
+      "chromosomePairs": 123,
+      "overlappingMouseSpans": 75,
+      "chr16ToChr8": {
+        "regionIds": [
+          51562,
+          51563,
+          51564
+        ],
+        "relativeStrands": [
+          "+",
+          "-",
+          "+"
+        ]
+      }
+    },
+    "mm39": {
+      "regions": 367,
+      "excluded": [
+        {
+          "syntenyRegionId": 192130,
+          "reason": "Mouse scaffold GL456233.2"
+        }
+      ],
+      "forward": 192,
+      "reverse": 174,
+      "chromosomePairs": 123,
+      "overlappingMouseSpans": 78,
+      "chr12ToChr5Detail": {
+        "regionIds": [
+          191828,
+          191829,
+          191830
+        ],
+        "relativeStrands": [
+          "+",
+          "-",
+          "+"
+        ]
+      }
+    },
+    "cytobands": {
+      "hg38": 862,
+      "mm10": 403,
+      "mm39": 404,
+      "coverage": "Named bands cover all 66 reference nuclear chromosomes from zero to the GenomeSpy chromosome length without gaps or overlaps.",
+      "ribbon": "Filtering for bands overlapping hg38 chr16:46000000-90300000 and mm10 chr8:84500000-124500000 reproduced all 23 original bands, SVG geometry and zoom limits."
+    },
+    "overlapDefinition": "Count a mouse span once if it intersects the union of spans earlier in ascending mouse chromosome and lower-bound order.",
+    "genomeSpy": "GenomeSpy Core ecc748ee2. Both BEDPE files match v1 byte for byte. All endpoints within built-in hg38 and corresponding mouse chromosome lengths. Unique region IDs, ascending human positions and strand agreement in both files. Headless SVG verified the overview, three directed rules in the detail and three ribbons with the mm10 extract."
+  },
+  "distribution": {
+    "baseUrl": "https://data.genomespy.app/datasets/ensembl-human-mouse-synteny/v2/",
+    "artifacts": {
+      "output/synteny-hg38-mm10.bedpe": {
+        "fileSizeBytes": 21572,
+        "sha256": "7f465122bd0666c78add1295a1b30c1df66e56977f146e964ff47a0eefb2dae8"
+      },
+      "output/synteny-hg38-mm39.bedpe": {
+        "fileSizeBytes": 22109,
+        "sha256": "e2cb7e2db359583616595fbe49594d421bc79bb3e01d911548bf055185bd2f14"
+      },
+      "output/cytobands.tsv": {
+        "fileSizeBytes": 66742,
+        "sha256": "2583c93363893a5aff524988813ea8aeb585a541592ae42e2f3b08a5d45f62cd"
+      }
+    }
+  },
+  "limitations": [
+    "The lines summarize regions of conserved order at Compara resolution. They can span gaps and local rearrangements.",
+    "The orientation is relative to increasing human coordinates. Mouse spans may overlap, so the blocks are unsuitable for base-level coordinate conversion."
+  ]
+}

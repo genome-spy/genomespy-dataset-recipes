@@ -28,6 +28,7 @@ DATA_SUFFIXES = {
     ".bam",
     ".bcf",
     ".bed",
+    ".bedpe",
     ".bigwig",
     ".bw",
     ".csv",
