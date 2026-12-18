@@ -368,7 +368,7 @@ def content_type(path: str) -> str:
         return "application/json"
     if lowered.endswith(".md"):
         return "text/markdown; charset=utf-8"
-    if lowered.endswith(".tsv"):
+    if lowered.endswith((".tsv", ".bedpe")):
         return "text/tab-separated-values; charset=utf-8"
     if lowered.endswith((".txt", ".vcf", ".gistic")):
         return "text/plain; charset=utf-8"

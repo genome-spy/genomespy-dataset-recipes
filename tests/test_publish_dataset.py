@@ -123,6 +123,11 @@ def test_local_config_rejects_unknown_keys(tmp_path: Path) -> None:
         publish.load_config(config)
 
 
+@pytest.mark.parametrize("path", ["results.tsv", "synteny.bedpe"])
+def test_tabular_content_type(path: str) -> None:
+    assert publish.content_type(path) == "text/tab-separated-values; charset=utf-8"
+
+
 def test_load_release_uses_only_manifest_artifacts(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

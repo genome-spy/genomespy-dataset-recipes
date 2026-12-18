@@ -1,0 +1,74 @@
+{
+  "description": [
+    "Reading synteny block orientation",
+    "Human chromosome 12 and mouse chromosome 5 share three large blocks in this window. The middle block runs in the opposite direction.",
+    "Ensembl Compara release 116, GRCh38 and GRCm39, synteny analysis 10444."
+  ],
+  "title": "Conserved order and a reversal",
+  "name": "blocks",
+  "data": {
+    "url": "../output/synteny-hg38-mm39.bedpe",
+    "format": { "type": "bedpe" }
+  },
+  "transform": [
+    {
+      "type": "filter",
+      "expr": "datum.name == '191828' || datum.name == '191829' || datum.name == '191830'"
+    },
+    {
+      "type": "formula",
+      "expr": "datum.strand1 == datum.strand2 ? '+' : '-'",
+      "as": "orientation"
+    },
+    {
+      "type": "formula",
+      "expr": "datum.orientation == '+' ? datum.start2 : datum.end2",
+      "as": "mouseFrom"
+    },
+    {
+      "type": "formula",
+      "expr": "datum.orientation == '+' ? datum.end2 : datum.start2",
+      "as": "mouseTo"
+    }
+  ],
+
+  "mark": { "type": "rule", "size": 4, "strokeCap": "round" },
+  "encoding": {
+    "x": {
+      "type": "locus",
+      "chrom": "chrom1",
+      "pos": "start1",
+      "scale": {
+        "type": "locus",
+        "assembly": "hg38",
+        "domain": [
+          { "chrom": "chr12", "pos": 107500000 },
+          { "chrom": "chr12", "pos": 132000000 }
+        ]
+      },
+      "title": "Human chr12 (hg38)"
+    },
+    "x2": { "chrom": "chrom1", "pos": "end1" },
+    "y": {
+      "type": "locus",
+      "chrom": "chrom2",
+      "pos": "mouseFrom",
+      "scale": {
+        "type": "locus",
+        "assembly": "mm39",
+        "domain": [
+          { "chrom": "chr5", "pos": 113000000 },
+          { "chrom": "chr5", "pos": 130000000 }
+        ]
+      },
+      "title": "Mouse chr5 (mm39)"
+    },
+    "y2": { "chrom": "chrom2", "pos": "mouseTo" },
+    "color": {
+      "type": "nominal",
+      "field": "orientation",
+      "scale": { "domain": ["+", "-"], "range": ["#246b87", "#ce5a1b"] },
+      "legend": { "title": "Orientation" }
+    }
+  }
+}

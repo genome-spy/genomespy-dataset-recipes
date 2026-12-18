@@ -1,0 +1,48 @@
+{
+  "description": [
+    "Human–mouse synteny",
+    "Each segment connects the boundaries of one syntenic block. A downward slope indicates reverse orientation relative to human.",
+    "Ensembl Compara release 102, GRCh38 and GRCm38, synteny analysis 10080."
+  ],
+  "title": "Human–mouse synteny",
+  "name": "blocks",
+  "data": {
+    "url": "../output/synteny-hg38-mm10.bedpe",
+    "format": { "type": "bedpe" }
+  },
+  "transform": [
+    {
+      "type": "formula",
+      "expr": "datum.strand1 == datum.strand2 ? datum.start2 : datum.end2",
+      "as": "mouseFrom"
+    },
+    {
+      "type": "formula",
+      "expr": "datum.strand1 == datum.strand2 ? datum.end2 : datum.start2",
+      "as": "mouseTo"
+    }
+  ],
+
+  "mark": { "type": "rule", "size": 2, "strokeCap": "round" },
+  "encoding": {
+    "x": {
+      "type": "locus",
+      "scale": { "type": "locus", "assembly": "hg38" },
+      "chrom": "chrom1",
+      "pos": "start1",
+      "axis": { "chromGrid": true },
+      "title": "Human (hg38)"
+    },
+    "x2": { "chrom": "chrom1", "pos": "end1" },
+    "y": {
+      "type": "locus",
+      "scale": { "type": "locus", "assembly": "mm10" },
+      "chrom": "chrom2",
+      "pos": "mouseFrom",
+      "axis": { "chromGrid": true },
+      "title": "Mouse (mm10)"
+    },
+    "y2": { "chrom": "chrom2", "pos": "mouseTo" },
+    "color": { "type": "nominal", "field": "chrom2", "legend": null }
+  }
+}
