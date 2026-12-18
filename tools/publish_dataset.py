@@ -168,6 +168,24 @@ def target_or_environment(
     return None
 
 
+def recipe_argument(value: str) -> str:
+    """Accept an ID or a path to that recipe in this checkout."""
+
+    if RECIPE_ID.fullmatch(value):
+        return value
+
+    path = Path(value)
+    if (
+        RECIPE_ID.fullmatch(path.name)
+        and path.is_dir()
+        and path.resolve() == RECIPES_DIR / path.name
+    ):
+        return path.name
+    raise argparse.ArgumentTypeError(
+        f"expected a recipe ID or a directory under {RECIPES_DIR}, got {value!r}"
+    )
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     """Parse a deliberately opt-in publication command."""
 
@@ -198,10 +216,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "recipes",
         nargs="*",
-        metavar="RECIPE_ID",
+        type=recipe_argument,
+        metavar="RECIPE",
         help=(
-            "recipe IDs; status checks all publishable recipes when omitted, "
-            "but write-capable actions always require explicit IDs"
+            "recipe IDs or directory paths such as recipes/encode-k562-re2g/. "
+            "Only status may omit recipes to check all publishable releases."
         ),
     )
     parser.add_argument(
@@ -267,8 +286,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help=f"Origin header used for CORS checks (default: {DEFAULT_CORS_ORIGIN})",
     )
     args = parser.parse_args(arguments)
+    # An ID and a tab-completed path can select the same release.
+    args.recipes = list(dict.fromkeys(args.recipes))
     if args.action != "status" and not args.recipes:
-        parser.error(f"{args.action} requires at least one explicit recipe ID")
+        parser.error(f"{args.action} requires at least one recipe ID or directory")
     if not args.bucket:
         parser.error(
             "no bucket configured; use --bucket, GENOMESPY_DATA_BUCKET, or a target"
