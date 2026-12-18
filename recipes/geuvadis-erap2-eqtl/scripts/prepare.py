@@ -18,9 +18,9 @@ import subprocess
 import tarfile
 from collections import defaultdict
 from contextlib import ExitStack
-from itertools import groupby
+from io import TextIOWrapper
 from pathlib import Path
-from typing import Any, BinaryIO
+from typing import BinaryIO, NamedTuple
 
 import numpy as np  # type: ignore[import-not-found]
 import py2bit  # type: ignore[import-not-found]
@@ -43,40 +43,21 @@ def digest(path: Path) -> str:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def acquire(published_genes: bool, current_labels: bool) -> None:
+def acquire() -> None:
     for folder in (RAW, WORK, OUT):
         folder.mkdir(exist_ok=True)
-    sources = META["sources"]
-    if published_genes:
-        # The NCBI literature links change daily. The released gene track
-        # preserves the exact label priorities without requiring an old dump.
-        dist = META["distribution"]
-        sources = [
-            s
-            for s in sources
-            if s["file"] in {"expression.txt.gz", "panel.tgz", "hg19.2bit"}
-        ] + [
-            dict(
-                file="genes.json.gz",
-                url=dist["baseUrl"] + "genes.json.gz",
-                sha256=dist["artifacts"]["output/genes.json.gz"]["sha256"],
-            )
-        ]
-    for source in sources:
-        live = current_labels and source["file"] == "gene2pubmed.gz"
-        path = RAW / ("current-gene2pubmed.gz" if live else source["file"])
+    for source in META["sources"]:
+        path = RAW / source["file"]
         if not path.exists():
             tmp = path.with_suffix(".part")
             subprocess.run(
                 ["curl", "-fLsS", "--retry", "3", "-o", str(tmp), source["url"]],
                 check=True,
             )
-            if not live and digest(tmp) != source["sha256"]:
-                raise ValueError(
-                    f"Bad download: {path.name}. Check the pinned version in README.md."
-                )
+            if digest(tmp) != source["sha256"]:
+                raise ValueError(f"Download differs from provenance.json: {path.name}")
             tmp.replace(path)
-        elif not live and digest(path) != source["sha256"]:
+        elif digest(path) != source["sha256"]:
             raise ValueError(f"Changed input: {path.name}")
     with tarfile.open(RAW / "panel.tgz") as archive:
         archive.extractall(WORK, filter="data")
@@ -101,16 +82,17 @@ def phenotype(ids: list[str]) -> tuple[list[int], np.ndarray]:
     return order, trait / np.linalg.norm(trait)
 
 
-def build_genes(current_labels: bool) -> list[dict[str, Any]]:
-    """Construct autosomal hg19 loci and give more studied genes label priority."""
-    links_file = "current-gene2pubmed.gz" if current_labels else "gene2pubmed.gz"
-    with gzip.open(RAW / links_file, "rb") as f:
-        links = (r.split() for r in f if r.startswith(b"9606\t"))
-        priority = {
-            gene: len({r[2] for r in rows})
-            for gene, rows in groupby(links, key=lambda x: int(x[1]))
-        }
+class Gene(NamedTuple):
+    chrom: str
+    start: int
+    end: int
+    symbol: str
+    strand: str
+    exons: str
 
+
+def build_genes() -> list[Gene]:
+    """Merge overlapping RefSeq transcripts into autosomal hg19 loci."""
     with gzip.open(RAW / "ncbiRefSeqLink.txt.gz", "rt", encoding="utf-8") as f:
         ids = {r[0]: int(r[6]) for r in csv.reader(f, delimiter="\t")}
 
@@ -130,7 +112,7 @@ def build_genes(current_labels: bool) -> list[dict[str, Any]]:
             )
 
     genes = []
-    for (symbol, chrom, strand, gene_id), transcripts in sorted(models.items()):
+    for (symbol, chrom, strand, _), transcripts in sorted(models.items()):
         spans: list[list[tuple[int, int]]] = []
         last = -1
         for transcript in sorted(transcripts):
@@ -151,31 +133,18 @@ def build_genes(current_labels: bool) -> list[dict[str, Any]]:
                     runs.extend([left - end, right - left])
                 end = right
             genes.append(
-                dict(
-                    chrom=chrom,
-                    label=symbol,
-                    symbol=symbol,
-                    locus=symbol,
-                    description="",
-                    strand=strand,
-                    start=start,
-                    end=end,
-                    score=float(priority.get(gene_id, 0)),
-                    exons=",".join(map(str, runs)),
-                )
+                Gene(chrom, start, end, symbol, strand, ",".join(map(str, runs)))
             )
-    return sorted(genes, key=lambda g: (int(g["chrom"][3:]), g["start"]))
+    return sorted(genes, key=lambda g: (int(g.chrom[3:]), g.start))
 
 
-def overlaps(chrom: str, bp: np.ndarray, genes: list[dict[str, Any]]) -> list[str]:
+def overlaps(chrom: str, bp: np.ndarray, genes: list[Gene]) -> list[str]:
     """Gene bodies include introns. Report all overlaps in symbol order."""
     result = [""] * len(bp)
-    for gene in sorted(
-        (g for g in genes if g["chrom"] == chrom), key=lambda g: g["symbol"]
-    ):
-        lo, hi = bp.searchsorted([gene["start"], gene["end"]])
+    for gene in sorted((g for g in genes if g.chrom == chrom), key=lambda g: g.symbol):
+        lo, hi = bp.searchsorted([gene.start, gene.end])
         for j in range(lo, hi):
-            result[j] += (", " if result[j] else "") + gene["symbol"]
+            result[j] += (", " if result[j] else "") + gene.symbol
     return [v or "None" for v in result]
 
 
@@ -193,7 +162,7 @@ def scan(
     order: list[int],
     y: np.ndarray,
     streams: dict[int, BinaryIO],
-    genes: list[dict[str, Any]],
+    genes: list[Gene],
     sequence: str,
     offset: int,
 ) -> pa.Table:
@@ -292,15 +261,16 @@ def scan(
     )
 
 
-def build(published_genes: bool, current_labels: bool) -> None:
-    acquire(published_genes, current_labels)
-    if published_genes:
-        with gzip.open(RAW / "genes.json.gz", "rt", encoding="utf-8") as gene_file:
-            genes = json.load(gene_file)
-    else:
-        genes = build_genes(current_labels)
-    with gzip.GzipFile(OUT / "genes.json.gz", "wb", mtime=0) as sink:
-        sink.write(json.dumps(genes, separators=(",", ":")).encode())
+def build() -> None:
+    acquire()
+    genes = build_genes()
+    with (
+        gzip.GzipFile(OUT / "genes.tsv.gz", "wb", mtime=0) as sink,
+        TextIOWrapper(sink, encoding="utf-8", newline="") as text,
+    ):
+        gene_writer = csv.writer(text, delimiter="\t", lineterminator="\n")
+        gene_writer.writerow(Gene._fields)
+        gene_writer.writerows(genes)
     if len(genes) != META["outputs"]["genes"]["recordCount"]:
         raise ValueError("Unexpected gene count")
     ids = donors(1)
@@ -337,43 +307,28 @@ def build(published_genes: bool, current_labels: bool) -> None:
         writer.write_table(summary)
 
 
-def verify(current_labels: bool) -> None:
-    for filename, record in META["distribution"]["artifacts"].items():
+def verify() -> None:
+    artifacts = META["distribution"]["artifacts"]
+    for filename, record in artifacts.items():
         path = ROOT / filename
-        if current_labels and path.name == "genes.json.gz":
-            # A local preview may differ only in which labels get priority.
-            with gzip.open(path, "rt", encoding="utf-8") as file:
-                genes = json.load(file)
-            for gene in genes:
-                del gene["score"]
-            data = json.dumps(genes, separators=(",", ":")).encode()
-            if hashlib.sha256(data).hexdigest() != META["validation"]["lociSha256"]:
-                raise ValueError("Gene models changed")
-            continue
         if (
             path.stat().st_size != record["fileSizeBytes"]
             or digest(path) != record["sha256"]
         ):
             raise ValueError(f"Unexpected output: {filename}")
-        if filename.endswith(".tsv.gz"):
+        if filename + ".tbi" in artifacts:
             with pysam.TabixFile(str(path)) as indexed:
                 if indexed.contigs != AUTOSOMES or not next(
                     indexed.fetch("chr5", 95980000, 96520000), None
                 ):
                     raise ValueError(f"Missing ERAP2 records in {filename}")
-    if current_labels:
-        print("Preview verified with local label priorities. Do not publish.")
-    else:
-        print("All release files match.")
+    print("All release files match.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--verify-only", action="store_true")
-    mode.add_argument("--published-genes", action="store_true")
-    mode.add_argument("--current-labels", action="store_true")
+    parser.add_argument("--verify-only", action="store_true")
     args = parser.parse_args()
     if not args.verify_only:
-        build(args.published_genes, args.current_labels)
-    verify(args.current_labels)
+        build()
+    verify()

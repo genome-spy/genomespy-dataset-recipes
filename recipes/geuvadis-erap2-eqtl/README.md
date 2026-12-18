@@ -8,35 +8,21 @@ and the linkage disequilibrium (LD) calculation can use the same 344 people.
 
 ## Prepare
 
-Run from the repository root with uv, curl, a C compiler for py2bit and
-about 6 GB of free space. For a local preview using current NCBI literature
-counts, run the following command.
+From the repository root, run the following command with uv, curl and a
+C compiler for py2bit. Allow about 6 GB of free space.
 
 ```sh
-uv run --locked --script recipes/geuvadis-erap2-eqtl/scripts/prepare.py --current-labels
+uv run --locked --script recipes/geuvadis-erap2-eqtl/scripts/prepare.py
 ```
 
-This mode caches the first download of the changing NCBI Gene to PubMed
-mapping as `download/current-gene2pubmed.gz`. Only the priorities of
-overlapping gene labels may differ. The script checks the remaining gene
-fields and all 19 other files against [provenance.json](provenance.json).
-Keep this preview local.
+The script downloads five public inputs (about 1.2 GB), verifies their
+checksums and builds all 20 files in `output/`, including the gene track
+and nine Tabix indexes. It checks each file's size and SHA-256 against
+[provenance.json](provenance.json) and queries the ERAP2 region in every
+indexed table.
 
-For an exact v1 build, use one of these options.
-
-- Run the same command without a flag with the pinned inputs in `download/`.
-  The script fetches missing files and rejects changed checksums. The
-  original `gene2pubmed.gz` snapshot is from 14 December 2026 and the
-  upstream URL changes regularly.
-- Replace `--current-labels` with `--published-genes` to reuse the verified
-  v1 gene track and rebuild the other files from the expression matrix,
-  genotype panel and hg19 sequence. For the first upload, put the supplied
-  v1 `genes.json.gz` in `download/`. Subsequent builds can fetch it from
-  the release URL automatically.
-
-Both release modes check the byte size and SHA-256 of every output and
-query the ERAP2 region in every indexed table. Use `--verify-only` to
-repeat these checks on existing files without fetching inputs.
+Repeat the command to rebuild using verified downloads. Add `--verify-only`
+to check existing outputs without fetching inputs or rebuilding.
 
 ## Explore
 
@@ -49,11 +35,25 @@ Arrow reader and Tabix source enabled.
 - Zoom out to compare ERAP2 with the rest of the autosomes. The overview
   loads independently of the LD matrix. Zoom in to see individual variants
   and gene models.
-- Hover over a matrix cell to see the two variants and their r². GenomeSpy
-  selects representative variants by genomic position and association
-  strength and computes squared Pearson correlations of their dosage
-  vectors in the browser, separately for each chromosome. At spans of
-  10 kb or less the input includes all tested variants in the window.
+- Follow the curved lines from genomic positions to evenly spaced matrix
+  columns. Hover over a cell to see the two variant IDs and their r².
+
+## How to read the spec
+
+Start with the four views in `vconcat`. They share the genomic x axis.
+The Manhattan plot uses one `variants` template for the overview, regional
+detail and variants selected for LD. The overview loads at startup even
+when only the regional data are visible.
+
+The top-level transforms choose a genotype file based on the visible span.
+At wide spans they keep the strongest association in each bin. At 10 kb
+or less, the input includes all tested variants in the window.
+
+For each chromosome, `pearsonR2Matrix` computes squared correlations
+between dosage vectors in the browser. The result stores each pair once.
+Row `i` starts at `i * (i + 1) / 2` and contains `i + 1` values. The
+`ld` view draws each row as a raster tile and passes both marker IDs and
+the cell value to the standard tooltip.
 
 ## Data and methods
 
@@ -76,7 +76,8 @@ associations cannot establish causality.
   These are individual-level genotypes. Seven smaller tables named by bin
   width in bp retain one peak per nonempty bin. Each BGZF table has a
   companion Tabix index.
-- `genes.json.gz` contains 28,379 autosomal loci with merged RefSeq exons.
-  Counts of distinct linked PubMed records determine label priority.
+- `genes.tsv.gz` has one row per autosomal locus (28,379 rows). The `exons`
+  column alternates gap and exon lengths from the start of the locus.
+  When labels overlap, the plot gives longer genes priority.
 
 See [rights and attribution](RIGHTS.md) before reusing the files.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "recipeId": "geuvadis-erap2-eqtl",
-  "releaseId": "v1",
+  "releaseId": "v2",
   "sources": [
     {
       "file": "expression.txt.gz",
@@ -32,12 +32,6 @@
       "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/ncbiRefSeqLink.txt.gz",
       "sha256": "d92371fb330b004278bfed5c2a6d9c6d904b574037f4adfb3849d925d08f7db2",
       "fileSizeBytes": 9794309
-    },
-    {
-      "file": "gene2pubmed.gz",
-      "url": "https://ftp.ncbi.nlm.nih.gov/gene/DATA/gene2pubmed.gz",
-      "sha256": "c3a395dc17ae439de6f2587c48db402ba67083ca0ef1e521be78b43526a162e1",
-      "fileSizeBytes": 295373457
     }
   ],
   "parameters": {
@@ -56,7 +50,7 @@
     "model": "Two-sided marginal t test of BIM A1 dosage, intercept only under null, 342 residual degrees of freedom",
     "selection": "Complete polymorphic autosomal biallelic SNPs. Maximum score per nonempty bin, first in file breaks ties.",
     "overview": "All scores >= 5, a seeded 3.5% sample (NumPy default_rng seeded by chromosome number) and bin peaks from 8192 bp up.",
-    "genes": "Merge intersecting or touching transcripts by chromosome, strand, symbol and Gene ID, with union exons. Label priority counts distinct linked human PubMed IDs.",
+    "genes": "Merge intersecting or touching transcripts by chromosome, strand, symbol and Gene ID, with union exons. Longer loci have higher label priority.",
     "alleles": "Orient the SNP alleles by matching the hg19 base. The tested allele remains BIM A1.",
     "coordinates": "Zero-based, half-open autosomal hg19 intervals. Displayed positions are one-based."
   },
@@ -68,7 +62,7 @@
     "py2bit": "1.0.1"
   },
   "distribution": {
-    "baseUrl": "https://data.genomespy.app/datasets/geuvadis-erap2-eqtl/v1/",
+    "baseUrl": "https://data.genomespy.app/datasets/geuvadis-erap2-eqtl/v2/",
     "artifacts": {
       "output/128.tsv.gz": {
         "fileSizeBytes": 562662338,
@@ -142,9 +136,9 @@
         "fileSizeBytes": 1525439,
         "sha256": "5f91da0d1acea2b49dee19bd839857b1b318ea4d9bdd2fd6888e40356ef86dd1"
       },
-      "output/genes.json.gz": {
-        "fileSizeBytes": 1736767,
-        "sha256": "cee02642ef70cf00e9c5ca5a40c1b94b7dbd376fa9786fc01ba316e18a3d3540"
+      "output/genes.tsv.gz": {
+        "fileSizeBytes": 1310666,
+        "sha256": "a64ad62a7dee1bb5fdfd62835d0de303c61e892486f94bb45f487d3109568ffe"
       },
       "output/overview.arrow.gz": {
         "fileSizeBytes": 8996434,
@@ -168,9 +162,17 @@
       ]
     },
     "genes": {
-      "path": "output/genes.json.gz",
+      "path": "output/genes.tsv.gz",
       "recordCount": 28379,
-      "format": "Gzipped JSON array, alternating gap and exon lengths from transcript start"
+      "format": "Gzipped TSV with a header. Exons alternate gap and exon lengths from the locus start.",
+      "fields": [
+        "chrom",
+        "start",
+        "end",
+        "symbol",
+        "strand",
+        "exons"
+      ]
     },
     "detail": {
       "path": "output/detail.tsv.gz",
@@ -219,7 +221,6 @@
     "limitations": [
       "Unadjusted marginal associations. No correction for ancestry or technical variation.",
       "Sampled overview. LD uses a subset above 10 kb. Overlaps include introns and do not imply regulation."
-    ],
-    "lociSha256": "0165b073797de242e1047f5438dd7e149e2425d0ff1e9f9c3f9ef95fc2ab86ad"
+    ]
   }
 }

@@ -3,12 +3,12 @@
 ## Scope
 
 The [input and output inventory](provenance.json) covers the expression
-matrix, the European Phase 3 PLINK panel, hg19 sequence, RefSeq models
-and NCBI gene-to-publication links. The Arrow file contains a
-subset of association results. The indexed tables contain derived scores
-and individual genotype dosages for matched samples. They omit sample
-labels and expression measurements. The dosage strings preserve individual
-genotypes in a consistent order and must not be described as anonymous.
+matrix, the European Phase 3 PLINK panel, hg19 sequence and RefSeq gene
+models. The Arrow file contains a subset of association results. The
+indexed tables contain derived scores and individual genotype dosages
+for matched samples. They omit sample labels and expression measurements.
+The dosage strings preserve individual genotypes in a consistent order
+and must not be described as anonymous.
 
 ## Evidence and interpretation
 
@@ -28,9 +28,8 @@ genotypes in a consistent order and must not be described as anonymous.
   exon intervals and annotate overlapping genes.
 - [NCBI's policy](https://www.ncbi.nlm.nih.gov/About/disclaimer.html)
   permits redistribution of molecular mapping data subject to third-party
-  rights. The gene track includes RefSeq coordinates and counts of links
-  from [NCBI Gene](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/gene-processing/geneftp/)
-  to PubMed. It contains no abstracts or publication text.
+  rights. The gene track contains RefSeq gene names, coordinates, strands
+  and merged exons.
 
 ## Conditions
 
