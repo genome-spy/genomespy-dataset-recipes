@@ -5,9 +5,13 @@
 The two BEDPE files are extracts of Ensembl Compara's GRCh38–GRCm38 and GRCh38–GRCm39
 synteny analyses in [release 102](https://ftp.ensembl.org/pub/release-102/mysql/ensembl_compara_102/)
 and [release 116](https://ftp.ensembl.org/pub/release-116/mysql/ensembl_compara_116/).
-They contain chromosome names, interval bounds, region IDs and both
-strands. This assessment excludes sequence, alignments, cytobands and the
-previous Synteny Portal fixture.
+They contain chromosome names, interval bounds, region IDs and both strands.
+
+`cytobands.tsv` combines the UCSC `cytoBand.txt.gz` tables for
+[hg38](https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBand.txt.gz),
+[mm10](https://hgdownload.soe.ucsc.edu/goldenPath/mm10/database/cytoBand.txt.gz)
+and [mm39](https://hgdownload.soe.ucsc.edu/goldenPath/mm39/database/cytoBand.txt.gz).
+It adds an assembly column and keeps the autosomes, chrX and chrY.
 
 ## Evidence and interpretation
 
@@ -19,6 +23,13 @@ describes the project's computation of syntenic regions from pairwise genome
 alignments. The extracts contain those computed results and essential reference
 metadata. I found no separate restrictions for these results.
 
+UCSC's database download notices for
+[hg38](https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/),
+[mm10](https://hgdownload.soe.ucsc.edu/goldenPath/mm10/database/) and
+[mm39](https://hgdownload.soe.ucsc.edu/goldenPath/mm39/database/) allow reuse
+of these tables for any purpose. The mm10 exception concerns UniProt data in
+`knownGene`, which this recipe does not use.
+
 ## Conditions
 
 Follow the [EMBL-EBI attribution terms](https://www.ebi.ac.uk/about/terms-of-use/)
@@ -26,6 +37,10 @@ and [Ensembl citation guidance](https://jun2026.archive.ensembl.org/info/about/p
 Identify Ensembl Compara, the release and assemblies, cite the Ensembl overview
 ([Dyer et al., 2025](https://doi.org/10.1093/nar/gkae1071)) and retain the
 source links and description of filtering and endpoint conversion.
+
+Credit the UCSC Genome Browser for the cytobands and identify the assembly
+and source table. The download notices impose no additional conditions on
+these fields.
 
 ## Decision
 

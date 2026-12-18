@@ -1,9 +1,10 @@
 {
   "schemaVersion": 2,
-  "releaseId": "v1",
+  "releaseId": "v2",
   "recipeId": "ensembl-human-mouse-synteny",
   "sources": [
     {
+      "provider": "Ensembl Compara",
       "release": 102,
       "baseUrl": "https://ftp.ensembl.org/pub/release-102/mysql/ensembl_compara_102/",
       "mouse": "mm10",
@@ -22,6 +23,7 @@
       }
     },
     {
+      "provider": "Ensembl Compara",
       "release": 116,
       "baseUrl": "https://ftp.ensembl.org/pub/release-116/mysql/ensembl_compara_116/",
       "mouse": "mm39",
@@ -38,6 +40,30 @@
         "species_set.txt.gz": "3bcd6f12d161dba18af5452a4fe21f59f7ab176943277f7c2b8fcdecb3dd38f1",
         "synteny_region.txt.gz": "dc4ea8802a9fb7828d6242c8b7477fc5967b194be8cc59c9bf5cbde6c366aae3"
       }
+    },
+    {
+      "provider": "UCSC",
+      "assembly": "hg38",
+      "baseUrl": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/",
+      "sha256": {
+        "cytoBand.txt.gz": "e514e48b0a12a516fd5231b44241a20a282f290bdd6131cadcddc6276ee26082"
+      }
+    },
+    {
+      "provider": "UCSC",
+      "assembly": "mm10",
+      "baseUrl": "https://hgdownload.soe.ucsc.edu/goldenPath/mm10/database/",
+      "sha256": {
+        "cytoBand.txt.gz": "30513728ad2afc50fc75e0ba1d48e5602c491d5b7313505bb5c5e2a9c67bd2e5"
+      }
+    },
+    {
+      "provider": "UCSC",
+      "assembly": "mm39",
+      "baseUrl": "https://hgdownload.soe.ucsc.edu/goldenPath/mm39/database/",
+      "sha256": {
+        "cytoBand.txt.gz": "59002f887dda1f4295ef2acabcc7634d0f06b45137122644f1004b277398c48d"
+      }
     }
   ],
   "parameters": {
@@ -52,7 +78,8 @@
       "start1",
       "name as integer"
     ],
-    "format": "Headerless BEDPE with human first and mouse second. The name is the Ensembl synteny_region_id. A dot denotes an unavailable score. Encode each dnafrag_strand as + or -."
+    "format": "Headerless BEDPE with human first and mouse second. The name is the Ensembl synteny_region_id. A dot denotes an unavailable score. Encode each dnafrag_strand as + or -.",
+    "cytobands": "Keep all autosomes, chrX and chrY in karyotype order for hg38, mm10 and mm39, in that order. Prepend the assembly to the five UCSC cytoBand fields. Preserve zero-based, half-open coordinates, band names and stains."
   },
   "tools": {
     "python": "3.12.13",
@@ -91,6 +118,11 @@
         "strand1",
         "strand2"
       ]
+    },
+    "cytobands": {
+      "path": "output/cytobands.tsv",
+      "recordCount": 1669,
+      "fields": ["assembly", "chrom", "start", "end", "band", "stain"]
     }
   },
   "validation": {
@@ -139,11 +171,18 @@
         ]
       }
     },
+    "cytobands": {
+      "hg38": 862,
+      "mm10": 403,
+      "mm39": 404,
+      "coverage": "Named bands cover all 66 reference nuclear chromosomes from zero to the GenomeSpy chromosome length without gaps or overlaps.",
+      "ribbon": "Filtering for bands overlapping hg38 chr16:46000000-90300000 and mm10 chr8:84500000-124500000 reproduced all 23 original bands, SVG geometry and zoom limits."
+    },
     "overlapDefinition": "Count a mouse span once if it intersects the union of spans earlier in ascending mouse chromosome and lower-bound order.",
-    "genomeSpy": "GenomeSpy Core 3ce24d1dd. All endpoints within built-in hg38 and corresponding mouse chromosome lengths. Unique region IDs, ascending human positions and strand agreement in both files. Headless SVG verified the overview, three directed rules in the detail and three ribbons with the mm10 extract."
+    "genomeSpy": "GenomeSpy Core ecc748ee2. Both BEDPE files match v1 byte for byte. All endpoints within built-in hg38 and corresponding mouse chromosome lengths. Unique region IDs, ascending human positions and strand agreement in both files. Headless SVG verified the overview, three directed rules in the detail and three ribbons with the mm10 extract."
   },
   "distribution": {
-    "baseUrl": "https://data.genomespy.app/datasets/ensembl-human-mouse-synteny/v1/",
+    "baseUrl": "https://data.genomespy.app/datasets/ensembl-human-mouse-synteny/v2/",
     "artifacts": {
       "output/synteny-hg38-mm10.bedpe": {
         "fileSizeBytes": 21572,
@@ -152,6 +191,10 @@
       "output/synteny-hg38-mm39.bedpe": {
         "fileSizeBytes": 22109,
         "sha256": "e2cb7e2db359583616595fbe49594d421bc79bb3e01d911548bf055185bd2f14"
+      },
+      "output/cytobands.tsv": {
+        "fileSizeBytes": 66742,
+        "sha256": "2583c93363893a5aff524988813ea8aeb585a541592ae42e2f3b08a5d45f62cd"
       }
     }
   },

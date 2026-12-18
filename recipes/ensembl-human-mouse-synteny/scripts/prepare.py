@@ -6,7 +6,7 @@
 # dependencies = []
 # ///
 
-"""Write human–mouse BEDPE by pairing Ensembl Compara intervals by region ID."""
+"""Pair Ensembl Compara regions as BEDPE and gather UCSC reference cytobands."""
 
 import gzip
 import hashlib
@@ -22,9 +22,9 @@ RECORD = json.loads((ROOT / "provenance.json").read_text(encoding="utf-8"))
 HUMAN = RECORD["parameters"]["humanGenomeDbId"]
 
 
-def fetch(source: dict[str, Any]) -> Path:
+def fetch(source: dict[str, Any], directory: str) -> Path:
     """Check the compressed table bytes before using either cached or new files."""
-    folder = ROOT / "download" / str(source["release"])
+    folder = ROOT / "download" / directory
     folder.mkdir(parents=True, exist_ok=True)
     for name, digest in source["sha256"].items():
         path = folder / name
@@ -81,6 +81,12 @@ class Interval(NamedTuple):
     strand: str
 
 
+def chromosomes(assembly: str) -> list[str]:
+    """Reference nuclear chromosomes in karyotype order."""
+    autosomes = {"hg38": 22, "mm10": 19, "mm39": 19}[assembly]
+    return [f"chr{i}" for i in range(1, autosomes + 1)] + ["chrX", "chrY"]
+
+
 def extract(folder: Path, source: dict[str, Any]) -> bytes:
     mlss = source["methodLinkSpeciesSetId"]
     regions: dict[int, list[tuple[str, int, int, int]]] = {
@@ -120,7 +126,7 @@ def extract(folder: Path, source: dict[str, Any]) -> bytes:
 
         blocks.append((sides[HUMAN], key, sides[source["mouseGenomeDbId"]]))
 
-    order = [f"chr{i}" for i in range(1, 23)] + ["chrX", "chrY"]
+    order = chromosomes("hg38")
     blocks.sort(key=lambda b: (order.index(b[0].chrom), b[0].start, b[1]))
 
     # BEDPE keeps both intervals ascending. Compara supplies no block score.
@@ -132,25 +138,59 @@ def extract(folder: Path, source: dict[str, Any]) -> bytes:
     return body.encode("ascii")
 
 
-def main() -> None:
-    for source in RECORD["sources"]:
-        folder = fetch(source)
-        check_analysis(folder, source)
-        data = extract(folder, source)
-        name = RECORD["outputs"][source["mouse"]]["path"]
-        expected = RECORD["distribution"]["artifacts"][name]
-        if (
-            len(data) != expected["fileSizeBytes"]
-            or hashlib.sha256(data).hexdigest() != expected["sha256"]
-        ):
-            raise ValueError(f"Output differs from the accepted extract for {name}")
+def cytobands(folder: Path, assembly: str) -> Iterator[str]:
+    """Keep UCSC's zero-based, half-open intervals and original stain labels."""
+    bands: dict[str, list[list[str]]] = {name: [] for name in chromosomes(assembly)}
+    for row in rows(folder, "cytoBand"):
+        if row[0] in bands:
+            bands[row[0]].append(row)
 
-        path = ROOT / name
-        path.parent.mkdir(exist_ok=True)
-        temporary = path.with_suffix(".part")
-        temporary.write_bytes(data)
-        temporary.replace(path)
-        print(f"{path.name}: {len(data.splitlines())} verified regions")
+    # Each chromosome's bands must tile it in order, starting at base zero.
+    for chrom, intervals in bands.items():
+        if not intervals:
+            raise ValueError(f"Missing cytobands for {assembly} {chrom}")
+        position = 0
+        for _, start, end, band, stain in intervals:
+            if not (position == int(start) < int(end) and band and stain):
+                raise ValueError(f"Invalid band at {assembly} {chrom}:{start}")
+            position = int(end)
+            yield f"{assembly}\t{chrom}\t{start}\t{end}\t{band}\t{stain}\n"
+
+
+def write_verified(key: str, data: bytes, *, header: bool = False) -> None:
+    output = RECORD["outputs"][key]
+    name = output["path"]
+    expected = RECORD["distribution"]["artifacts"][name]
+    if (
+        data.count(b"\n") != output["recordCount"] + int(header)
+        or len(data) != expected["fileSizeBytes"]
+        or hashlib.sha256(data).hexdigest() != expected["sha256"]
+    ):
+        raise ValueError(f"Output differs from the accepted extract for {name}")
+
+    path = ROOT / name
+    path.parent.mkdir(exist_ok=True)
+    temporary = path.with_suffix(".part")
+    temporary.write_bytes(data)
+    temporary.replace(path)
+    print(f"{path.name}: {output['recordCount']} verified records")
+
+
+def main() -> None:
+    bands = ["assembly\tchrom\tstart\tend\tband\tstain\n"]
+    for source in RECORD["sources"]:
+        match source["provider"]:
+            case "Ensembl Compara":
+                folder = fetch(source, str(source["release"]))
+                check_analysis(folder, source)
+                write_verified(source["mouse"], extract(folder, source))
+            case "UCSC":
+                assembly = source["assembly"]
+                bands.extend(cytobands(fetch(source, assembly), assembly))
+            case _:
+                raise ValueError(f"Unknown provider: {source['provider']}")
+
+    write_verified("cytobands", "".join(bands).encode("ascii"), header=True)
 
 
 if __name__ == "__main__":
