@@ -31,7 +31,7 @@ Reproducible wrangling scripts and provenance for datasets used in
 | [`mcca-cell-line-atlas-mm10`](recipes/mcca-cell-line-atlas-mm10/) | Mouse cancer cell-line multi-omics atlas | mm10 | Metadata, copy ratios, mutations, expression, genes, and bookmark tour |
 | [`depmap-cell-line-rna-seq`](recipes/depmap-cell-line-rna-seq/) | DepMap 24Q4 expression: 60 cell lines and 72 variable genes | Categorical display | Heatmap, both dendrograms, and cell-line annotations |
 | [`refseq-lambda-phage-cds`](recipes/refseq-lambda-phage-cds/) | GenBank CDS annotations normalized for a compact phage genome | NC_001416.1 | Strand-directed gene map with piled-up product labels |
-| [`pan-ukb-ldl-gwas`](recipes/pan-ukb-ldl-gwas/) | Pan-UKB LDL associations and 1000 Genomes reference genotypes | GRCh37 | Manhattan plot, RefSeq genes and on-demand LD |
+| [`geuvadis-erap2-eqtl`](recipes/geuvadis-erap2-eqtl/) | ERAP2 expression associations in 344 donors | hg19 | Manhattan plot, gene models and on-demand LD matrix |
 
 ## How recipes work
 

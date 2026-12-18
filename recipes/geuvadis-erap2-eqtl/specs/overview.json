@@ -1,0 +1,1889 @@
+{
+  "width": "container",
+  "scales": {
+    "x": {
+      "type": "locus",
+      "name": "genome",
+      "domain": [
+        {
+          "chrom": "chr5",
+          "pos": 95980000
+        },
+        {
+          "chrom": "chr5",
+          "pos": 96519999
+        }
+      ],
+      "zoom": {
+        "extent": [
+          {
+            "chrom": "chr1"
+          },
+          {
+            "chrom": "chr22"
+          }
+        ]
+      }
+    }
+  },
+  "resolve": {
+    "scale": {
+      "x": "shared",
+      "y": "independent",
+      "color": "independent"
+    }
+  },
+  "spacing": 2,
+  "params": [
+    {
+      "name": "ldHover",
+      "value": null,
+      "persist": false
+    },
+    {
+      "name": "ldCursor",
+      "persist": false
+    },
+    {
+      "name": "ldMid",
+      "expr": "ldCursor && isValid(ldCursor.values.x) ? linearize('x',ldCursor.values.x) : -1"
+    },
+    {
+      "name": "ldLeft",
+      "expr": "ldMid >= 0 ? ldMid - ldCursor.values.y / 2 : -1"
+    },
+    {
+      "name": "ldRight",
+      "expr": "ldMid >= 0 ? ldMid + ldCursor.values.y / 2 : -1"
+    },
+    {
+      "name": "cutoff",
+      "value": 7.3,
+      "bind": {
+        "input": "range",
+        "name": "−log₁₀(p) cutoff",
+        "min": 0,
+        "max": 90,
+        "step": 0.1
+      }
+    },
+    {
+      "name": "widthBp",
+      "expr": "ceil(domain('x')[1])-floor(domain('x')[0])"
+    },
+    {
+      "name": "binSize",
+      "expr": "widthBp <= 10000 ? 0 : widthBp <= 40960 ? 128 : widthBp <= 163840 ? 512 : widthBp <= 655360 ? 2048 : widthBp <= 2621440 ? 8192 : widthBp <= 10485760 ? 32768 : widthBp <= 41943040 ? 131072 : 524288"
+    },
+    {
+      "name": "blockSize",
+      "expr": "max(2048, 16 * binSize)"
+    },
+    {
+      "name": "leftBp",
+      "expr": "binSize == 524288 ? 0 : floor(domain('x')[0])"
+    },
+    {
+      "name": "rightBp",
+      "expr": "binSize == 524288 ? 2881033286 : ceil(domain('x')[1])"
+    },
+    {
+      "name": "targetBin",
+      "expr": "binSize && binSize < 524288 ? max(binSize, 4 * binSize * pow(widthBp / (320 * binSize), 2)) : max(binSize, 1)"
+    },
+    {
+      "name": "level",
+      "expr": "targetBin <= max(binSize, 1) ? max(binSize, 1) : targetBin <= 2 * binSize ? 2 * binSize : 4 * binSize"
+    },
+    {
+      "name": "splits",
+      "expr": "floor(4 * (level / targetBin - 1))"
+    }
+  ],
+  "vconcat": [
+    {
+      "name": "genomicTracks",
+      "resolve": {
+        "scale": {
+          "x": "shared",
+          "y": "independent",
+          "color": "independent"
+        }
+      },
+      "spacing": 2,
+      "params": [
+        {
+          "name": "baseSize",
+          "expr": "clamp(9000000 / span(domain('x')), 3, 32)"
+        }
+      ],
+      "vconcat": [
+        {
+          "name": "region",
+          "spacing": 2,
+          "resolve": {
+            "scale": {
+              "x": "shared",
+              "y": "independent",
+              "color": "independent"
+            }
+          },
+          "vconcat": [
+            {
+              "height": 196,
+              "config": {
+                "point": {
+                  "clip": "x",
+                  "cullByVisibleRange": "y"
+                }
+              },
+              "resolve": {
+                "scale": {
+                  "color": "independent"
+                }
+              },
+              "encoding": {
+                "y": {
+                  "field": "score",
+                  "type": "quantitative",
+                  "scale": {
+                    "type": "symlog",
+                    "constant": 4,
+                    "domain": [
+                      {
+                        "expr": "max(0, 2 / sqrt(zoomLevel('x')) - 0.1)"
+                      },
+                      90
+                    ],
+                    "nice": false,
+                    "zero": false
+                  },
+                  "axis": {
+                    "title": "−log10(p)",
+                    "values": [
+                      0,
+                      1,
+                      3,
+                      6,
+                      10,
+                      20,
+                      40,
+                      80
+                    ]
+                  }
+                }
+              },
+              "layer": [
+                {
+                  "layer": [
+                    {
+                      "mark": {
+                        "type": "point",
+                        "opacity": 0.8
+                      },
+                      "encoding": {},
+                      "visible": {
+                        "expr": "widthBp > 2000000"
+                      }
+                    },
+                    {
+                      "transform": [
+                        {
+                          "type": "filter",
+                          "expr": "datum.score >= cutoff"
+                        }
+                      ],
+                      "mark": {
+                        "type": "point",
+                        "opacity": 1,
+                        "strokeWidth": 0,
+                        "tooltip": null
+                      },
+                      "encoding": {
+                        "color": {
+                          "value": "#58baff"
+                        }
+                      },
+                      "visible": {
+                        "expr": "widthBp > 2000000"
+                      }
+                    }
+                  ],
+                  "encoding": {
+                    "x": {
+                      "field": "bp",
+                      "type": "locus",
+                      "axis": {
+                        "title": null
+                      }
+                    },
+                    "size": {
+                      "field": "score",
+                      "type": "quantitative",
+                      "scale": {
+                        "type": "symlog",
+                        "constant": 80,
+                        "domain": {
+                          "expr": "domain('y')"
+                        },
+                        "range": [
+                          {
+                            "expr": "baseSize"
+                          },
+                          {
+                            "expr": "baseSize + 50"
+                          }
+                        ],
+                        "clamp": true
+                      },
+                      "legend": null
+                    },
+                    "color": {
+                      "field": "odd",
+                      "type": "nominal",
+                      "scale": {
+                        "domain": [
+                          0,
+                          1
+                        ],
+                        "range": [
+                          "#186875",
+                          "#63a69d"
+                        ]
+                      },
+                      "legend": null
+                    },
+                    "tooltip": [
+                      {
+                        "field": "marker",
+                        "title": "Variant"
+                      },
+                      {
+                        "field": "score",
+                        "title": "−log₁₀(p)",
+                        "format": ".5g"
+                      },
+                      {
+                        "field": "genes",
+                        "title": "Feature overlap"
+                      },
+                      {
+                        "title": "REF",
+                        "expr": "slice(datum.change,0,1)"
+                      },
+                      {
+                        "title": "ALT",
+                        "expr": "slice(datum.change,4,5)"
+                      },
+                      {
+                        "title": "Sample size",
+                        "expr": "344"
+                      }
+                    ]
+                  },
+                  "data": {
+                    "url": "../output/overview.arrow.gz",
+                    "format": {
+                      "type": "arrow"
+                    }
+                  },
+                  "transform": [
+                    {
+                      "type": "linearizeGenomicCoordinate",
+                      "chrom": "chrom",
+                      "pos": "start",
+                      "as": "bp"
+                    }
+                  ]
+                },
+                {
+                  "layer": [
+                    {
+                      "mark": {
+                        "type": "point",
+                        "opacity": 0.8
+                      },
+                      "encoding": {}
+                    },
+                    {
+                      "transform": [
+                        {
+                          "type": "filter",
+                          "expr": "datum.score >= cutoff"
+                        }
+                      ],
+                      "mark": {
+                        "type": "point",
+                        "opacity": 1,
+                        "strokeWidth": 0,
+                        "tooltip": null
+                      },
+                      "encoding": {
+                        "color": {
+                          "value": "#58baff"
+                        }
+                      }
+                    }
+                  ],
+                  "encoding": {
+                    "x": {
+                      "field": "bp",
+                      "type": "locus",
+                      "axis": {
+                        "title": null
+                      }
+                    },
+                    "size": {
+                      "field": "score",
+                      "type": "quantitative",
+                      "legend": null
+                    },
+                    "color": {
+                      "field": "odd",
+                      "type": "nominal",
+                      "scale": {
+                        "domain": [
+                          0,
+                          1
+                        ],
+                        "range": [
+                          "#186875",
+                          "#63a69d"
+                        ]
+                      },
+                      "legend": null
+                    },
+                    "tooltip": [
+                      {
+                        "field": "marker",
+                        "title": "Variant"
+                      },
+                      {
+                        "field": "score",
+                        "title": "−log₁₀(p)",
+                        "format": ".5g"
+                      },
+                      {
+                        "field": "genes",
+                        "title": "Feature overlap"
+                      },
+                      {
+                        "title": "REF",
+                        "expr": "slice(datum.change,0,1)"
+                      },
+                      {
+                        "title": "ALT",
+                        "expr": "slice(datum.change,4,5)"
+                      },
+                      {
+                        "title": "Sample size",
+                        "expr": "344"
+                      }
+                    ]
+                  },
+                  "data": {
+                    "lazy": {
+                      "type": "tabix",
+                      "url": "../output/detail.tsv.gz",
+                      "windowSize": 2000000,
+                      "debounce": 0,
+                      "debounceMode": "window",
+                      "parse": {
+                        "start": "number",
+                        "score": "number",
+                        "odd": "number"
+                      }
+                    }
+                  },
+                  "visible": {
+                    "expr": "widthBp <= 2000000"
+                  },
+                  "transform": [
+                    {
+                      "type": "linearizeGenomicCoordinate",
+                      "chrom": "chrom",
+                      "pos": "start",
+                      "as": "bp"
+                    }
+                  ]
+                },
+                {
+                  "resolve": {
+                    "scale": {
+                      "color": "independent"
+                    }
+                  },
+                  "encoding": {
+                    "x": {
+                      "field": "bp",
+                      "type": "locus",
+                      "axis": {
+                        "title": null
+                      }
+                    },
+                    "tooltip": [
+                      {
+                        "field": "marker",
+                        "title": "Variant"
+                      },
+                      {
+                        "field": "score",
+                        "title": "−log₁₀(p)",
+                        "format": ".5g"
+                      },
+                      {
+                        "field": "genes",
+                        "title": "Feature overlap"
+                      },
+                      {
+                        "title": "REF",
+                        "expr": "slice(datum.change,0,1)"
+                      },
+                      {
+                        "title": "ALT",
+                        "expr": "slice(datum.change,4,5)"
+                      },
+                      {
+                        "title": "Sample size",
+                        "expr": "344"
+                      },
+                      {
+                        "field": "key",
+                        "title": "Position and alleles"
+                      }
+                    ]
+                  },
+                  "layer": [
+                    {
+                      "params": [
+                        {
+                          "name": "ldHover",
+                          "push": "outer",
+                          "persist": false,
+                          "select": {
+                            "type": "point",
+                            "on": "pointerover",
+                            "toggle": false
+                          }
+                        }
+                      ],
+                      "mark": {
+                        "type": "point",
+                        "stroke": "#433630",
+                        "strokeWidth": 0,
+                        "tooltip": {
+                          "handler": "default",
+                          "params": {
+                            "genomicCoordinates": {
+                              "x": {
+                                "mode": "disabled"
+                              },
+                              "y": {
+                                "mode": "disabled"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "encoding": {
+                        "size": {
+                          "field": "score",
+                          "type": "quantitative",
+                          "legend": null
+                        },
+                        "color": {
+                          "field": "odd",
+                          "type": "nominal",
+                          "scale": {
+                            "domain": [
+                              0,
+                              1
+                            ],
+                            "range": [
+                              "#186875",
+                              "#63a69d"
+                            ]
+                          },
+                          "legend": null
+                        }
+                      }
+                    },
+                    {
+                      "transform": [
+                        {
+                          "type": "filter",
+                          "expr": "datum.score >= cutoff"
+                        }
+                      ],
+                      "mark": {
+                        "type": "point",
+                        "opacity": 1,
+                        "strokeWidth": 0,
+                        "tooltip": null
+                      },
+                      "encoding": {
+                        "color": {
+                          "value": "#58baff"
+                        },
+                        "size": {
+                          "field": "score",
+                          "type": "quantitative",
+                          "legend": null
+                        }
+                      }
+                    },
+                    {
+                      "transform": [
+                        {
+                          "type": "filter",
+                          "expr": "ldHover && ldHover.datum ? datum.key == ldHover.datum.key : ldLeft >= datum.lo && ldRight < datum.hi && (ldLeft >= datum.a && ldLeft < datum.b || ldRight >= datum.a && ldRight < datum.b)"
+                        }
+                      ],
+                      "mark": {
+                        "type": "point",
+                        "filled": false,
+                        "size": 300,
+                        "strokeWidth": 1.25,
+                        "tooltip": null
+                      },
+                      "encoding": {
+                        "color": {
+                          "value": "#425c70"
+                        }
+                      }
+                    }
+                  ],
+                  "transform": [
+                    {
+                      "type": "flatten",
+                      "fields": [
+                        "starts",
+                        "markers",
+                        "scores",
+                        "overlaps",
+                        "changes",
+                        "keys"
+                      ],
+                      "as": [
+                        "start",
+                        "marker",
+                        "score",
+                        "genes",
+                        "change",
+                        "key"
+                      ],
+                      "index": "slot"
+                    },
+                    {
+                      "type": "formula",
+                      "as": "bp",
+                      "expr": "datum.offset + datum.start"
+                    },
+                    {
+                      "type": "formula",
+                      "as": "lo",
+                      "expr": "datum.origin"
+                    },
+                    {
+                      "type": "formula",
+                      "as": "hi",
+                      "expr": "datum.origin + datum.step * datum.count"
+                    },
+                    {
+                      "type": "formula",
+                      "as": "a",
+                      "expr": "datum.origin + datum.slot * datum.step"
+                    },
+                    {
+                      "type": "formula",
+                      "as": "b",
+                      "expr": "datum.a + datum.step"
+                    },
+                    {
+                      "type": "formula",
+                      "as": "column",
+                      "expr": "datum.a + (datum.step-1)/2"
+                    },
+                    {
+                      "type": "project",
+                      "fields": [
+                        "bp",
+                        "column",
+                        "marker",
+                        "score",
+                        "key",
+                        "genes",
+                        "change",
+                        "odd",
+                        "a",
+                        "b",
+                        "lo",
+                        "hi"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "data": {
+                    "values": [
+                      {}
+                    ]
+                  },
+                  "mark": {
+                    "type": "rule",
+                    "strokeDash": [
+                      6,
+                      4
+                    ],
+                    "size": 1.3,
+                    "color": "#58baff",
+                    "tooltip": null
+                  },
+                  "encoding": {
+                    "x": {
+                      "value": 0
+                    },
+                    "x2": {
+                      "value": 1
+                    },
+                    "y": {
+                      "datum": {
+                        "expr": "cutoff"
+                      },
+                      "type": "quantitative"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "geneAnnotations",
+              "height": {
+                "step": 23
+              },
+              "data": {
+                "url": "../output/genes.json.gz",
+                "format": {
+                  "type": "json"
+                }
+              },
+              "transform": [
+                {
+                  "type": "linearizeGenomicCoordinate",
+                  "chrom": "chrom",
+                  "pos": "start",
+                  "as": "left"
+                },
+                {
+                  "type": "formula",
+                  "expr": "datum.left + datum.end - datum.start",
+                  "as": "right"
+                },
+                {
+                  "type": "formula",
+                  "expr": "(datum.left + datum.right) / 2",
+                  "as": "center"
+                },
+                {
+                  "type": "formula",
+                  "expr": "isValid(datum.score) ? datum.score : datum.end - datum.start",
+                  "as": "priority"
+                },
+                {
+                  "type": "pileup",
+                  "start": "left",
+                  "end": "right",
+                  "as": "lane",
+                  "preference": "strand",
+                  "preferredOrder": [
+                    "-",
+                    "+"
+                  ]
+                }
+              ],
+              "encoding": {
+                "y": {
+                  "field": "row",
+                  "type": "ordinal",
+                  "scale": {
+                    "type": "index",
+                    "align": 0,
+                    "paddingInner": 0.65,
+                    "paddingOuter": 0.325,
+                    "domain": [
+                      0,
+                      3
+                    ],
+                    "reverse": true,
+                    "zoom": false
+                  },
+                  "axis": null
+                }
+              },
+              "layer": [
+                {
+                  "transform": [
+                    {
+                      "type": "formula",
+                      "expr": "min(2, datum.lane)",
+                      "as": "row"
+                    }
+                  ],
+                  "encoding": {
+                    "color": {
+                      "value": "#909090"
+                    }
+                  },
+                  "layer": [
+                    {
+                      "opacity": {
+                        "unitsPerPixel": [
+                          100000,
+                          40000
+                        ],
+                        "values": [
+                          0,
+                          1
+                        ]
+                      },
+                      "transform": [
+                        {
+                          "type": "filter",
+                          "expr": "isValid(datum.exons) && datum.exons != ''"
+                        },
+                        {
+                          "type": "project",
+                          "fields": [
+                            "row",
+                            "left",
+                            "exons",
+                            "symbol",
+                            "label",
+                            "locus",
+                            "description",
+                            "strand"
+                          ]
+                        },
+                        {
+                          "type": "flattenCompressedExons",
+                          "start": "left"
+                        }
+                      ],
+                      "mark": {
+                        "type": "rect",
+                        "minOpacity": 0.2,
+                        "minWidth": 0.5,
+                        "tooltip": {
+                          "handler": "refseqgene"
+                        }
+                      },
+                      "encoding": {
+                        "x": {
+                          "field": "exonStart",
+                          "type": "locus",
+                          "axis": null
+                        },
+                        "x2": {
+                          "field": "exonEnd"
+                        },
+                        "tooltip": [
+                          {
+                            "field": "label",
+                            "title": "Gene"
+                          },
+                          {
+                            "field": "locus",
+                            "title": "Locus"
+                          },
+                          {
+                            "field": "description",
+                            "title": "Description"
+                          },
+                          {
+                            "field": "strand",
+                            "title": "Strand"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "opacity": {
+                        "unitsPerPixel": [
+                          100000,
+                          40000
+                        ],
+                        "values": [
+                          0,
+                          1
+                        ]
+                      },
+                      "mark": {
+                        "type": "rule",
+                        "minLength": 0.5,
+                        "size": 1,
+                        "tooltip": {
+                          "handler": "refseqgene"
+                        }
+                      },
+                      "encoding": {
+                        "x": {
+                          "field": "left",
+                          "type": "locus",
+                          "axis": null
+                        },
+                        "x2": {
+                          "field": "right"
+                        },
+                        "search": [
+                          {
+                            "field": "label"
+                          },
+                          {
+                            "field": "locus"
+                          }
+                        ],
+                        "tooltip": [
+                          {
+                            "field": "label",
+                            "title": "Gene"
+                          },
+                          {
+                            "field": "locus",
+                            "title": "Locus"
+                          },
+                          {
+                            "field": "description",
+                            "title": "Description"
+                          },
+                          {
+                            "field": "strand",
+                            "title": "Strand"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "transform": [
+                    {
+                      "type": "formula",
+                      "expr": "min(2, datum.lane)",
+                      "as": "row"
+                    },
+                    {
+                      "type": "measureText",
+                      "fontSize": 11,
+                      "field": "label",
+                      "as": "labelWidth"
+                    },
+                    {
+                      "type": "filterScoredLabels",
+                      "lane": "row",
+                      "score": "priority",
+                      "width": "labelWidth",
+                      "pos": "center",
+                      "padding": 5
+                    }
+                  ],
+                  "layer": [
+                    {
+                      "mark": {
+                        "type": "text",
+                        "size": 11,
+                        "yOffset": 10,
+                        "tooltip": {
+                          "handler": "refseqgene"
+                        }
+                      },
+                      "encoding": {
+                        "x": {
+                          "field": "center",
+                          "type": "locus",
+                          "axis": null
+                        },
+                        "text": {
+                          "field": "label"
+                        },
+                        "tooltip": [
+                          {
+                            "field": "label",
+                            "title": "Gene"
+                          },
+                          {
+                            "field": "locus",
+                            "title": "Locus"
+                          },
+                          {
+                            "field": "description",
+                            "title": "Description"
+                          },
+                          {
+                            "field": "strand",
+                            "title": "Strand"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "opacity": {
+                        "unitsPerPixel": [
+                          100000,
+                          40000
+                        ],
+                        "values": [
+                          0,
+                          1
+                        ]
+                      },
+                      "mark": {
+                        "type": "point",
+                        "yOffset": 10,
+                        "size": 50,
+                        "tooltip": null
+                      },
+                      "encoding": {
+                        "x": {
+                          "field": "center",
+                          "type": "locus",
+                          "axis": null
+                        },
+                        "xOffset": {
+                          "expr": "(datum.labelWidth / 2 + 5) * (datum.strand == '-' ? -1 : 1)",
+                          "scale": null
+                        },
+                        "color": {
+                          "value": "black"
+                        },
+                        "shape": {
+                          "field": "strand",
+                          "type": "nominal",
+                          "scale": {
+                            "domain": [
+                              "-",
+                              "+"
+                            ],
+                            "range": [
+                              "triangle-left",
+                              "triangle-right"
+                            ]
+                          },
+                          "legend": null
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ldReadout",
+          "height": 18,
+          "transform": [
+            {
+              "type": "filter",
+              "expr": "ldLeft >= datum.origin && ldRight < datum.origin + datum.step * datum.count"
+            },
+            {
+              "type": "formula",
+              "expr": "floor((ldLeft - datum.origin) / datum.step)",
+              "as": "col"
+            },
+            {
+              "type": "formula",
+              "expr": "floor((ldRight - datum.origin) / datum.step)",
+              "as": "row"
+            },
+            {
+              "type": "formula",
+              "expr": "datum.ld.value[datum.row*(datum.row+1)/2+datum.col]",
+              "as": "value"
+            },
+            {
+              "type": "formula",
+              "expr": "(width < 620 ? datum.keys[datum.col] : datum.labels[datum.col]) + '   /   ' + (width < 620 ? datum.keys[datum.row] : datum.labels[datum.row]) + '   r^2 = ' + format(datum.value, '.5g')",
+              "as": "pair"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "size": 12,
+            "color": "#10303e",
+            "tooltip": null
+          },
+          "encoding": {
+            "x": {
+              "value": 0.5
+            },
+            "y": {
+              "value": 0.5
+            },
+            "text": {
+              "field": "pair"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "height": 36,
+      "params": [
+        {
+          "name": "ldHover",
+          "push": "outer",
+          "persist": false,
+          "select": {
+            "type": "point",
+            "on": "pointerover",
+            "toggle": false
+          }
+        }
+      ],
+      "mark": {
+        "type": "link",
+        "linkShape": "diagonal",
+        "segments": 24,
+        "tooltip": {
+          "handler": "default",
+          "params": {
+            "genomicCoordinates": {
+              "x": {
+                "mode": "disabled"
+              },
+              "y": {
+                "mode": "disabled"
+              }
+            }
+          }
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "bp",
+          "type": "locus",
+          "axis": null
+        },
+        "x2": {
+          "field": "column"
+        },
+        "y": {
+          "value": 1
+        },
+        "y2": {
+          "value": 0
+        },
+        "color": {
+          "expr": "(ldHover && ldHover.datum ? datum.key == ldHover.datum.key : ldLeft >= datum.lo && ldRight < datum.hi && (ldLeft >= datum.a && ldLeft < datum.b || ldRight >= datum.a && ldRight < datum.b)) ? 1 : 0",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "range": [
+              "#36826f",
+              "#425c70"
+            ]
+          },
+          "legend": null
+        },
+        "size": {
+          "expr": "(ldHover && ldHover.datum ? datum.key == ldHover.datum.key : ldLeft >= datum.lo && ldRight < datum.hi && (ldLeft >= datum.a && ldLeft < datum.b || ldRight >= datum.a && ldRight < datum.b)) ? 2 : 1",
+          "scale": null,
+          "legend": null
+        },
+        "opacity": {
+          "value": 0.8
+        },
+        "tooltip": [
+          {
+            "field": "marker",
+            "title": "Variant"
+          },
+          {
+            "field": "score",
+            "title": "−log₁₀(p)",
+            "format": ".5g"
+          },
+          {
+            "field": "genes",
+            "title": "Feature overlap"
+          },
+          {
+            "title": "REF",
+            "expr": "slice(datum.change,0,1)"
+          },
+          {
+            "title": "ALT",
+            "expr": "slice(datum.change,4,5)"
+          },
+          {
+            "title": "Sample size",
+            "expr": "344"
+          },
+          {
+            "field": "key",
+            "title": "Position and alleles"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "type": "flatten",
+          "fields": [
+            "starts",
+            "markers",
+            "scores",
+            "overlaps",
+            "changes",
+            "keys"
+          ],
+          "as": [
+            "start",
+            "marker",
+            "score",
+            "genes",
+            "change",
+            "key"
+          ],
+          "index": "slot"
+        },
+        {
+          "type": "formula",
+          "as": "bp",
+          "expr": "datum.offset + datum.start"
+        },
+        {
+          "type": "formula",
+          "as": "lo",
+          "expr": "datum.origin"
+        },
+        {
+          "type": "formula",
+          "as": "hi",
+          "expr": "datum.origin + datum.step * datum.count"
+        },
+        {
+          "type": "formula",
+          "as": "a",
+          "expr": "datum.origin + datum.slot * datum.step"
+        },
+        {
+          "type": "formula",
+          "as": "b",
+          "expr": "datum.a + datum.step"
+        },
+        {
+          "type": "formula",
+          "as": "column",
+          "expr": "datum.a + (datum.step-1)/2"
+        },
+        {
+          "type": "project",
+          "fields": [
+            "bp",
+            "column",
+            "marker",
+            "score",
+            "key",
+            "genes",
+            "change",
+            "odd",
+            "a",
+            "b",
+            "lo",
+            "hi"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "matrixTracks",
+      "spacing": 2,
+      "resolve": {
+        "scale": {
+          "x": "shared",
+          "y": "independent",
+          "color": "independent"
+        }
+      },
+      "vconcat": [
+        {
+          "height": 3,
+          "mark": {
+            "type": "rule",
+            "color": "#36826f",
+            "opacity": 0.75,
+            "size": 1,
+            "tooltip": null
+          },
+          "encoding": {
+            "x": {
+              "field": "column",
+              "type": "locus",
+              "axis": null
+            },
+            "y": {
+              "value": 1
+            },
+            "y2": {
+              "value": 0
+            }
+          },
+          "transform": [
+            {
+              "type": "flatten",
+              "fields": [
+                "starts",
+                "markers",
+                "scores",
+                "overlaps",
+                "changes",
+                "keys"
+              ],
+              "as": [
+                "start",
+                "marker",
+                "score",
+                "genes",
+                "change",
+                "key"
+              ],
+              "index": "slot"
+            },
+            {
+              "type": "formula",
+              "as": "bp",
+              "expr": "datum.offset + datum.start"
+            },
+            {
+              "type": "formula",
+              "as": "lo",
+              "expr": "datum.origin"
+            },
+            {
+              "type": "formula",
+              "as": "hi",
+              "expr": "datum.origin + datum.step * datum.count"
+            },
+            {
+              "type": "formula",
+              "as": "a",
+              "expr": "datum.origin + datum.slot * datum.step"
+            },
+            {
+              "type": "formula",
+              "as": "b",
+              "expr": "datum.a + datum.step"
+            },
+            {
+              "type": "formula",
+              "as": "column",
+              "expr": "datum.a + (datum.step-1)/2"
+            },
+            {
+              "type": "project",
+              "fields": [
+                "bp",
+                "column",
+                "marker",
+                "score",
+                "key",
+                "genes",
+                "change",
+                "odd",
+                "a",
+                "b",
+                "lo",
+                "hi"
+              ]
+            }
+          ]
+        },
+        {
+          "vconcat": [
+            {
+              "viewportHeight": 280,
+              "facet": {
+                "field": "panel",
+                "header": null
+              },
+              "spec": {
+                "name": "ld",
+                "width": "container",
+                "projection": {
+                  "type": "triangle",
+                  "direction": "down"
+                },
+                "height": {
+                  "expr": "max(280,ceil(width*0.5)+3)"
+                },
+                "params": [
+                  {
+                    "name": "ldCursor",
+                    "push": "outer",
+                    "persist": false,
+                    "ruler": {
+                      "encodings": [
+                        "x",
+                        "y"
+                      ],
+                      "snap": false,
+                      "display": "none"
+                    }
+                  }
+                ],
+                "resolve": {
+                  "scale": {
+                    "color": "independent"
+                  }
+                },
+                "layer": [
+                  {
+                    "mark": {
+                      "type": "raster",
+                      "tooltip": null
+                    },
+                    "encoding": {
+                      "x": {
+                        "dimension": "column",
+                        "type": "locus",
+                        "axis": null
+                      },
+                      "y": {
+                        "dimension": "row",
+                        "type": "locus"
+                      },
+                      "color": {
+                        "field": "r2",
+                        "type": "quantitative",
+                        "scale": {
+                          "domain": [
+                            0,
+                            0.1,
+                            0.5,
+                            1
+                          ],
+                          "range": [
+                            "#fff8ed",
+                            "#f5d399",
+                            "#df8254",
+                            "#9d342a"
+                          ]
+                        },
+                        "title": "LD (r^2)",
+                        "legend": null
+                      }
+                    },
+                    "transform": [
+                      {
+                        "type": "project",
+                        "fields": [
+                          "origin",
+                          "step",
+                          "ld.value"
+                        ],
+                        "as": [
+                          "origin",
+                          "step",
+                          "packed"
+                        ]
+                      },
+                      {
+                        "type": "flatten",
+                        "fields": [
+                          "packed"
+                        ],
+                        "as": [
+                          "cell"
+                        ],
+                        "index": "pair"
+                      },
+                      {
+                        "type": "formula",
+                        "as": "i",
+                        "expr": "floor((sqrt(8*datum.pair+1)-1)/2)"
+                      },
+                      {
+                        "type": "aggregate",
+                        "groupby": [
+                          "origin",
+                          "step",
+                          "i"
+                        ],
+                        "fields": [
+                          "cell"
+                        ],
+                        "ops": [
+                          "values"
+                        ],
+                        "as": [
+                          "rowValues"
+                        ]
+                      },
+                      {
+                        "type": "formula",
+                        "as": "dimensions",
+                        "expr": "{column:{origin:datum.origin, step:datum.step, count:datum.i+1},row:{origin:datum.origin+datum.i*datum.step, step:datum.step, count:1}}"
+                      },
+                      {
+                        "type": "formula",
+                        "as": "fields",
+                        "expr": "{r2:datum.rowValues}"
+                      }
+                    ]
+                  },
+                  {
+                    "transform": [
+                      {
+                        "type": "flatten",
+                        "fields": [
+                          "starts",
+                          "markers",
+                          "scores",
+                          "overlaps",
+                          "changes",
+                          "keys"
+                        ],
+                        "as": [
+                          "start",
+                          "marker",
+                          "score",
+                          "genes",
+                          "change",
+                          "key"
+                        ],
+                        "index": "slot"
+                      },
+                      {
+                        "type": "formula",
+                        "as": "bp",
+                        "expr": "datum.offset + datum.start"
+                      },
+                      {
+                        "type": "formula",
+                        "as": "lo",
+                        "expr": "datum.origin"
+                      },
+                      {
+                        "type": "formula",
+                        "as": "hi",
+                        "expr": "datum.origin + datum.step * datum.count"
+                      },
+                      {
+                        "type": "formula",
+                        "as": "a",
+                        "expr": "datum.origin + datum.slot * datum.step"
+                      },
+                      {
+                        "type": "formula",
+                        "as": "b",
+                        "expr": "datum.a + datum.step"
+                      },
+                      {
+                        "type": "formula",
+                        "as": "column",
+                        "expr": "datum.a + (datum.step-1)/2"
+                      },
+                      {
+                        "type": "project",
+                        "fields": [
+                          "bp",
+                          "column",
+                          "marker",
+                          "score",
+                          "key",
+                          "genes",
+                          "change",
+                          "odd",
+                          "a",
+                          "b",
+                          "lo",
+                          "hi"
+                        ]
+                      },
+                      {
+                        "type": "filter",
+                        "expr": "ldHover && ldHover.datum ? datum.key == ldHover.datum.key : ldLeft >= datum.lo && ldRight < datum.hi && (ldLeft >= datum.a && ldLeft < datum.b || ldRight >= datum.a && ldRight < datum.b)"
+                      },
+                      {
+                        "type": "formula",
+                        "expr": "[datum.a,datum.b]",
+                        "as": "edges"
+                      },
+                      {
+                        "type": "flatten",
+                        "fields": [
+                          "edges"
+                        ],
+                        "as": [
+                          "edge"
+                        ]
+                      }
+                    ],
+                    "encoding": {
+                      "color": {
+                        "value": "#425c70"
+                      },
+                      "x": {
+                        "field": "edge",
+                        "type": "locus",
+                        "band": 0,
+                        "axis": null
+                      },
+                      "y": {
+                        "field": "edge",
+                        "type": "locus",
+                        "band": 0
+                      }
+                    },
+                    "layer": [
+                      {
+                        "mark": {
+                          "type": "rule",
+                          "size": 1,
+                          "tooltip": null
+                        },
+                        "encoding": {
+                          "x": {
+                            "field": "a",
+                            "type": "locus",
+                            "band": 0,
+                            "axis": null
+                          },
+                          "x2": {
+                            "field": "lo",
+                            "band": 0
+                          }
+                        }
+                      },
+                      {
+                        "mark": {
+                          "type": "rule",
+                          "size": 1,
+                          "tooltip": null
+                        },
+                        "encoding": {
+                          "y": {
+                            "field": "b",
+                            "type": "locus",
+                            "band": 0
+                          },
+                          "y2": {
+                            "field": "hi",
+                            "band": 0
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "resolve": {
+            "scale": {
+              "x": "shared"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "padding": 10,
+  "data": {
+    "lazy": {
+      "type": "tabix",
+      "url": {
+        "expr": "'../output/' + (binSize ? binSize : 'all') + '.tsv.gz'"
+      },
+      "windowSize": {
+        "expr": "binSize === 524288 ? 3100000000 : max(20000, binSize * 400)"
+      },
+      "debounce": 0,
+      "debounceMode": "window",
+      "parse": {
+        "start": "number",
+        "score": "number",
+        "odd": "number",
+        "offset": "number",
+        "chromSize": "number",
+        "calls": "string"
+      }
+    }
+  },
+  "transform": [
+    {
+      "type": "formula",
+      "as": "left",
+      "expr": "max(0,(floor((leftBp - datum.offset)/blockSize) - 1) * blockSize)"
+    },
+    {
+      "type": "formula",
+      "as": "right",
+      "expr": "min(datum.chromSize,(ceil((rightBp - datum.offset)/blockSize) + 1) * blockSize)"
+    },
+    {
+      "type": "filter",
+      "expr": "datum.offset < rightBp && datum.offset + datum.chromSize > leftBp && datum.start >= datum.left && datum.start < datum.right"
+    },
+    {
+      "type": "formula",
+      "as": "bucket",
+      "expr": "floor(datum.start / level)"
+    },
+    {
+      "type": "formula",
+      "as": "part",
+      "expr": "[0,2,1,3][datum.bucket % 4] < splits && datum.start % level < level / 2 ? 1 : 0"
+    },
+    {
+      "type": "window",
+      "groupby": [
+        "chrom",
+        "bucket",
+        "part"
+      ],
+      "sort": {
+        "field": "score",
+        "order": "descending"
+      },
+      "ops": [
+        "row_number"
+      ],
+      "as": [
+        "rank"
+      ]
+    },
+    {
+      "type": "filter",
+      "expr": "datum.rank == 1"
+    },
+    {
+      "type": "formula",
+      "as": "key",
+      "expr": "datum.chrom + ':' + (datum.start+1) + ':' + datum.marker"
+    },
+    {
+      "type": "formula",
+      "as": "label",
+      "expr": "datum.marker + ' ' + datum.key"
+    },
+    {
+      "type": "formula",
+      "as": "dosage",
+      "expr": "split(datum.calls,'')"
+    },
+    {
+      "type": "window",
+      "groupby": [
+        "chrom"
+      ],
+      "ops": [
+        "row_number",
+        "lead"
+      ],
+      "fields": [
+        null,
+        "start"
+      ],
+      "as": [
+        "idx",
+        "nextStart"
+      ]
+    },
+    {
+      "type": "formula",
+      "as": "midBp",
+      "expr": "datum.offset + datum.start + 0.5"
+    },
+    {
+      "type": "formula",
+      "as": "nextBp",
+      "expr": "datum.offset + datum.nextStart + 0.5"
+    },
+    {
+      "type": "formula",
+      "as": "fromSlot",
+      "expr": "binSize < 524288 && datum.midBp <= leftBp && datum.nextBp > leftBp ? datum.idx - 0.5 + (leftBp-datum.midBp)/(datum.nextBp-datum.midBp) : -1"
+    },
+    {
+      "type": "formula",
+      "as": "toSlot",
+      "expr": "binSize < 524288 && datum.midBp <= rightBp && datum.nextBp > rightBp ? datum.idx - 0.5 + (rightBp-datum.midBp)/(datum.nextBp-datum.midBp) : -1"
+    },
+    {
+      "type": "aggregate",
+      "groupby": [
+        "chrom",
+        "offset",
+        "left",
+        "right",
+        "odd"
+      ],
+      "fields": [
+        "start",
+        "marker",
+        "score",
+        "genes",
+        "change",
+        "key",
+        "label",
+        "dosage",
+        "fromSlot",
+        "toSlot"
+      ],
+      "ops": [
+        "values",
+        "values",
+        "values",
+        "values",
+        "values",
+        "values",
+        "values",
+        "pearsonR2Matrix",
+        "max",
+        "max"
+      ],
+      "as": [
+        "starts",
+        "markers",
+        "scores",
+        "overlaps",
+        "changes",
+        "keys",
+        "labels",
+        "ld",
+        "fromSlot",
+        "toSlot"
+      ]
+    },
+    {
+      "type": "formula",
+      "as": "count",
+      "expr": "length(datum.starts)"
+    },
+    {
+      "type": "formula",
+      "as": "mapped",
+      "expr": "datum.fromSlot >= 0 && datum.toSlot > datum.fromSlot"
+    },
+    {
+      "type": "formula",
+      "as": "stride",
+      "expr": "floor((datum.right-datum.left)/datum.count)"
+    },
+    {
+      "type": "formula",
+      "as": "step",
+      "expr": "datum.mapped ? max(1,round((rightBp-leftBp)/(datum.toSlot-datum.fromSlot))) : max(1,datum.stride - (datum.stride % 2 == 0 ? 1 : 0))"
+    },
+    {
+      "type": "formula",
+      "as": "origin",
+      "expr": "datum.mapped ? max(0,round((leftBp+rightBp - (datum.fromSlot+datum.toSlot)*datum.step)/2)) : datum.offset + datum.left + floor((datum.right-datum.left - datum.count * datum.step)/2)"
+    },
+    {
+      "type": "formula",
+      "as": "panel",
+      "expr": "'LD'"
+    }
+  ],
+  "assembly": "autosomes",
+  "genomes": {
+    "autosomes": {
+      "contigs": [
+        {
+          "name": "chr1",
+          "size": 249250621
+        },
+        {
+          "name": "chr2",
+          "size": 243199373
+        },
+        {
+          "name": "chr3",
+          "size": 198022430
+        },
+        {
+          "name": "chr4",
+          "size": 191154276
+        },
+        {
+          "name": "chr5",
+          "size": 180915260
+        },
+        {
+          "name": "chr6",
+          "size": 171115067
+        },
+        {
+          "name": "chr7",
+          "size": 159138663
+        },
+        {
+          "name": "chr8",
+          "size": 146364022
+        },
+        {
+          "name": "chr9",
+          "size": 141213431
+        },
+        {
+          "name": "chr10",
+          "size": 135534747
+        },
+        {
+          "name": "chr11",
+          "size": 135006516
+        },
+        {
+          "name": "chr12",
+          "size": 133851895
+        },
+        {
+          "name": "chr13",
+          "size": 115169878
+        },
+        {
+          "name": "chr14",
+          "size": 107349540
+        },
+        {
+          "name": "chr15",
+          "size": 102531392
+        },
+        {
+          "name": "chr16",
+          "size": 90354753
+        },
+        {
+          "name": "chr17",
+          "size": 81195210
+        },
+        {
+          "name": "chr18",
+          "size": 78077248
+        },
+        {
+          "name": "chr19",
+          "size": 59128983
+        },
+        {
+          "name": "chr20",
+          "size": 63025520
+        },
+        {
+          "name": "chr21",
+          "size": 48129895
+        },
+        {
+          "name": "chr22",
+          "size": 51304566
+        }
+      ]
+    }
+  }
+}
