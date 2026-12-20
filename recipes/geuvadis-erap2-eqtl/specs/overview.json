@@ -45,6 +45,7 @@
     { "name": "baseSize", "expr": "clamp(9000000 / span(domain('x')), 3, 32)" }
   ],
 
+  "execution": "worker",
   "data": {
     "lazy": {
       "type": "tabix",
@@ -137,6 +138,7 @@
   "vconcat": [
     {
       "name": "manhattan",
+      "execution": "main",
       "height": 196,
       "config": { "point": { "clip": "x", "cullByVisibleRange": "y" }},
       "encoding": {
@@ -294,6 +296,7 @@
 
     {
       "name": "variantLinks",
+      "execution": "main",
       "height": 36,
       "transform": [
         { "type": "flatten", "fields": ["starts"], "as": ["start"], "index": "slot" },
@@ -311,6 +314,7 @@
 
     {
       "name": "ld",
+      "execution": "main",
       "height": { "expr": "max(280, ceil(width / 2) + 3)" },
       "viewportHeight": 280,
       "projection": { "type": "triangle", "direction": "down" },

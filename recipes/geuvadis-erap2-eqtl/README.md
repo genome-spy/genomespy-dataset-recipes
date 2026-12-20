@@ -27,8 +27,10 @@ to check existing outputs without fetching inputs or rebuilding.
 ## Explore
 
 Serve just `specs/` and `output/` as sibling directories over HTTP with
-byte range support. Load `specs/overview.json` in GenomeSpy Core with the
-Arrow reader and Tabix source enabled.
+byte range support. Load `specs/overview.json` in a GenomeSpy build with
+[worker execution](https://github.com/genome-spy/genome-spy/blob/master/docs/api/worker-execution.md),
+the Arrow reader and the Tabix source. The Core ES browser bundle includes
+the worker. Serve the entire `dist/bundle` directory so it can load.
 
 - Move the −log₁₀(p) cutoff to highlight associations in light blue.
   The cutoff leaves the variants used for LD unchanged.
@@ -49,8 +51,12 @@ The top-level transforms choose a genotype file based on the visible span.
 At wide spans they keep the strongest association in each bin. At 10 kb
 or less, the input includes all tested variants in the window.
 
-For each chromosome, `pearsonR2Matrix` computes squared correlations
-between dosage vectors in the browser. The result stores each pair once.
+The top-level `"execution": "worker"` runs variant selection and
+`pearsonR2Matrix` in one web worker. Tabix reads stay on the main thread.
+The Manhattan plot, variant links and LD matrix use `"execution": "main"`
+because they expand arrays with `flatten`, which the worker does not support.
+
+For each chromosome, the matrix stores each squared correlation once.
 Row `i` starts at `i * (i + 1) / 2` and contains `i + 1` values. The
 `ld` view draws each row as a raster tile and passes both marker IDs and
 the cell value to the standard tooltip.
