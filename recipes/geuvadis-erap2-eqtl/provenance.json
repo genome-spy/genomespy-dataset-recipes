@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 2,
+  "recipeId": "geuvadis-erap2-eqtl",
+  "releaseId": "v2",
+  "sources": [
+    {
+      "file": "expression.txt.gz",
+      "url": "https://zenodo.org/records/15596289/files/GD462.GeneQuantRPKM.50FN.samplename.resk10.txt.gz",
+      "sha256": "6516de0924d2e2a13a46cbd0b35510acf6e90c3c7d53d22c4243730ede59353a",
+      "fileSizeBytes": 90812592
+    },
+    {
+      "file": "panel.tgz",
+      "url": "https://zenodo.org/records/7768714/files/1000G_Phase3_plinkfiles.tgz",
+      "sha256": "18383e998035521270d158b0aa4e546d269fc938f6e8490ff6916b644330f5df",
+      "fileSizeBytes": 288277344
+    },
+    {
+      "file": "hg19.2bit",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.2bit",
+      "sha256": "797bdb4391cbe23bd30268d41d0d86676fd7b36b7f8e76797b1882d585766fa3",
+      "fileSizeBytes": 816241703
+    },
+    {
+      "file": "ncbiRefSeq.txt.gz",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/ncbiRefSeq.txt.gz",
+      "sha256": "25d7be987073d8ecadb042da87837bfc469e432ec044353a5f28c8e9fa893238",
+      "fileSizeBytes": 4607905
+    },
+    {
+      "file": "ncbiRefSeqLink.txt.gz",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/ncbiRefSeqLink.txt.gz",
+      "sha256": "d92371fb330b004278bfed5c2a6d9c6d904b574037f4adfb3849d925d08f7db2",
+      "fileSizeBytes": 9794309
+    }
+  ],
+  "parameters": {
+    "gene": "ENSG00000164308",
+    "binWidths": [
+      128,
+      512,
+      2048,
+      8192,
+      32768,
+      131072,
+      524288
+    ],
+    "assembly": "GRCh37",
+    "phenotype": "log1p(RPKM)",
+    "model": "Two-sided marginal t test of BIM A1 dosage, intercept only under null, 342 residual degrees of freedom",
+    "selection": "Complete polymorphic autosomal biallelic SNPs. Maximum score per nonempty bin, first in file breaks ties.",
+    "overview": "All scores >= 5, a seeded 3.5% sample (NumPy default_rng seeded by chromosome number) and bin peaks from 8192 bp up.",
+    "genes": "Merge intersecting or touching transcripts by chromosome, strand, symbol and Gene ID, with union exons. Longer loci have higher label priority.",
+    "alleles": "Orient the SNP alleles by matching the hg19 base. The tested allele remains BIM A1.",
+    "coordinates": "Zero-based, half-open autosomal hg19 intervals. Displayed positions are one-based."
+  },
+  "tools": {
+    "numpy": "2.4.6",
+    "scipy": "1.18.1",
+    "pysam": "0.24.0",
+    "pyarrow": "24.0.0",
+    "py2bit": "1.0.1"
+  },
+  "distribution": {
+    "baseUrl": "https://data.genomespy.app/datasets/geuvadis-erap2-eqtl/v2/",
+    "artifacts": {
+      "output/128.tsv.gz": {
+        "fileSizeBytes": 562662338,
+        "sha256": "5993cca63a4886e8015ddb039a734c12862340f29aa173ecf50b7e164a413080"
+      },
+      "output/128.tsv.gz.tbi": {
+        "fileSizeBytes": 1735527,
+        "sha256": "d277947b5d1f06fd72de9abab8934e8df99624649a5027065744e2faf523050b"
+      },
+      "output/131072.tsv.gz": {
+        "fileSizeBytes": 1594305,
+        "sha256": "98922ae7ccf2e014209e346bb6b572a31d34cef324b2ba6bde38dff954a7714e"
+      },
+      "output/131072.tsv.gz.tbi": {
+        "fileSizeBytes": 230678,
+        "sha256": "f7f0d035d4ec277bd5a8adbae4739e1e1be80d7e1a1048a4a9c4f831d55a1e7e"
+      },
+      "output/2048.tsv.gz": {
+        "fileSizeBytes": 101003120,
+        "sha256": "a1c2427fcaaa2044d5222a5c3548694deb67cff972106eff2d2b65b605aa34da"
+      },
+      "output/2048.tsv.gz.tbi": {
+        "fileSizeBytes": 1517530,
+        "sha256": "9c9cc624d78f7ae15be8d29213dd5076611c043208092b35be12c4a3111e6756"
+      },
+      "output/32768.tsv.gz": {
+        "fileSizeBytes": 6636158,
+        "sha256": "1b48f52bce6697005920dd31fc80450bf2c9bdbb1e15e675b05915bf2470293e"
+      },
+      "output/32768.tsv.gz.tbi": {
+        "fileSizeBytes": 788287,
+        "sha256": "461620d86639bec8ea473809de6cb5df2bcc0a8a0ddc2116f99cba2d33a2a561"
+      },
+      "output/512.tsv.gz": {
+        "fileSizeBytes": 319667333,
+        "sha256": "3f425d32908fd164175cb85b3b6c8b9d7b477a74717d87ea4a11cb59ef74574f"
+      },
+      "output/512.tsv.gz.tbi": {
+        "fileSizeBytes": 1621490,
+        "sha256": "a26cf1bbe3cbd99949591a7175c1dbf4b6cb65a5d0821b45d9516d0f3e992b96"
+      },
+      "output/524288.tsv.gz": {
+        "fileSizeBytes": 371473,
+        "sha256": "e7292b2314dfbf0d738a5572b54dc34ad9339114bbc36ec79110829af5f28857"
+      },
+      "output/524288.tsv.gz.tbi": {
+        "fileSizeBytes": 67113,
+        "sha256": "a486b30a23d365f2a60c2cfea7d177e6f49852baabcd3c4cbbebaeed2b86ad02"
+      },
+      "output/8192.tsv.gz": {
+        "fileSizeBytes": 26573411,
+        "sha256": "1f7ac70c18f8999d0a9775684229b62860283355d8e1bac71b02164d9da2fd08"
+      },
+      "output/8192.tsv.gz.tbi": {
+        "fileSizeBytes": 1483890,
+        "sha256": "9a643edf5534e2a940b7cd8ce8386bd6647cb7b82d0e5ad570ff8448809993d3"
+      },
+      "output/all.tsv.gz": {
+        "fileSizeBytes": 736801347,
+        "sha256": "7e09e9e239128ad2db86fa61961eff110dbc0e50a130367beaecc73a8ae9c02b"
+      },
+      "output/all.tsv.gz.tbi": {
+        "fileSizeBytes": 1817202,
+        "sha256": "d76f5b2bcc869a9d19cb3a31aed9ef10187ca8fee1a62882ce208b32b58ca7f0"
+      },
+      "output/detail.tsv.gz": {
+        "fileSizeBytes": 202110254,
+        "sha256": "380a92a2c2faa6303d220d776048114591081d614c20c965a26f6dfc3fe1ed65"
+      },
+      "output/detail.tsv.gz.tbi": {
+        "fileSizeBytes": 1525439,
+        "sha256": "5f91da0d1acea2b49dee19bd839857b1b318ea4d9bdd2fd6888e40356ef86dd1"
+      },
+      "output/genes.tsv.gz": {
+        "fileSizeBytes": 1310666,
+        "sha256": "a64ad62a7dee1bb5fdfd62835d0de303c61e892486f94bb45f487d3109568ffe"
+      },
+      "output/overview.arrow.gz": {
+        "fileSizeBytes": 8996434,
+        "sha256": "96c549466f0d27218ed703f294023c6c49d871901601c597d2eefaed625bbe54"
+      }
+    }
+  },
+  "outputs": {
+    "overview": {
+      "path": "output/overview.arrow.gz",
+      "recordCount": 664346,
+      "format": "Gzip-compressed Arrow IPC stream",
+      "fields": [
+        "chrom",
+        "start",
+        "marker",
+        "genes",
+        "change",
+        "score",
+        "odd"
+      ]
+    },
+    "genes": {
+      "path": "output/genes.tsv.gz",
+      "recordCount": 28379,
+      "format": "Gzipped TSV with a header. Exons alternate gap and exon lengths from the locus start.",
+      "fields": [
+        "chrom",
+        "start",
+        "end",
+        "symbol",
+        "strand",
+        "exons"
+      ]
+    },
+    "detail": {
+      "path": "output/detail.tsv.gz",
+      "recordCount": 9987213,
+      "format": "BGZF TSV with a Tabix BED index",
+      "fields": [
+        "chrom",
+        "start",
+        "end",
+        "marker",
+        "score",
+        "odd",
+        "genes",
+        "change"
+      ]
+    },
+    "ld": {
+      "path": "output/all.tsv.gz",
+      "recordCount": 9987213,
+      "format": "BGZF TSV with a Tabix BED index, plus one indexed subset for each bin width in bp",
+      "fields": [
+        "chrom",
+        "start",
+        "end",
+        "marker",
+        "score",
+        "odd",
+        "genes",
+        "change",
+        "offset",
+        "chromSize",
+        "calls"
+      ]
+    }
+  },
+  "validation": {
+    "matchedDonors": 344,
+    "autosomes": 22,
+    "leadMarker": "rs2927608",
+    "leadPositionHg19": "chr5:96252432",
+    "maxScore": 82.3304803,
+    "checks": [
+      "Input SHA-256, donor identity and order, BED layout, sorted SNP coordinates and reference sequence.",
+      "Full output sizes and SHA-256, chromosome coverage and indexed locus retrieval."
+    ],
+    "limitations": [
+      "Unadjusted marginal associations. No correction for ancestry or technical variation.",
+      "Sampled overview. LD uses a subset above 10 kb. Overlaps include introns and do not imply regulation."
+    ]
+  }
+}
