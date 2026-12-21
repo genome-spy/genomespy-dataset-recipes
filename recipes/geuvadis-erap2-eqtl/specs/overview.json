@@ -1,11 +1,10 @@
 {
   "description": [
-    "ERAP2 expression and linkage disequilibrium",
-    "Zoom into a peak and hover over the LD matrix to compare pairs of variants."
+    "GWAS and LD for ERAP2 expression",
+    "Compare a Manhattan plot with a linkage disequilibrium (LD) matrix computed as you zoom."
   ],
 
   "assembly": "hg19",
-  "width": "container",
   "spacing": 2,
   "padding": 10,
 
@@ -17,7 +16,6 @@
       "zoom": { "extent": [{ "chrom": "chr1" }, { "chrom": "chr22" }] }
     }
   },
-  "resolve": { "scale": { "x": "shared", "y": "independent", "color": "independent" }},
 
   "params": [
     {
@@ -56,7 +54,6 @@
       "parse": {
         "start": "number",
         "score": "number",
-        "odd": "number",
         "offset": "number",
         "chromSize": "number",
         "calls": "string"
@@ -115,10 +112,10 @@
     },
     {
       "type": "aggregate",
-      "groupby": ["chrom", "offset", "left", "right", "odd"],
-      "fields": ["start", "marker", "score", "dosage", "fromSlot", "toSlot"],
-      "ops": ["values", "values", "values", "pearsonR2Matrix", "max", "max"],
-      "as": ["starts", "markers", "scores", "ld", "fromSlot", "toSlot"]
+      "groupby": ["chrom", "offset", "left", "right"],
+      "fields": ["start", "marker", "dosage", "fromSlot", "toSlot"],
+      "ops": ["values", "values", "pearsonR2Matrix", "max", "max"],
+      "as": ["starts", "markers", "ld", "fromSlot", "toSlot"]
     },
     { "type": "formula", "as": "count", "expr": "length(datum.starts)" },
     { "type": "formula", "as": "mapped", "expr": "datum.fromSlot >= 0 && datum.toSlot > datum.fromSlot" },
@@ -175,13 +172,6 @@
           "visible": { "expr": "widthBp <= 2000000" },
           "transform": [{ "type": "linearizeGenomicCoordinate", "chrom": "chrom", "pos": "start", "as": "bp" }],
           "layer": [{ "import": { "template": "variants" }, "name": "detail" }]
-        },
-        {
-          "transform": [
-            { "type": "flatten", "fields": ["starts", "markers", "scores"], "as": ["start", "marker", "score"] },
-            { "type": "formula", "as": "bp", "expr": "datum.offset + datum.start" }
-          ],
-          "layer": [{ "import": { "template": "variants" }, "name": "ldVariants" }]
         },
         {
           "data": { "values": [{}] },
@@ -268,16 +258,16 @@
         {
           "opacity": { "unitsPerPixel": [100000, 40000], "values": [0, 1] },
           "transform": [{ "type": "flattenCompressedExons", "start": "left" }],
-          "mark": { "type": "rect", "minOpacity": 0.2, "minWidth": 0.5, "color": "#909090" },
+          "mark": { "type": "rect", "minOpacity": 0.2, "color": "#909090" },
           "encoding": { "x": { "field": "exonStart", "type": "locus", "axis": null }, "x2": { "field": "exonEnd" }}
         },
         {
           "opacity": { "unitsPerPixel": [100000, 40000], "values": [0, 1] },
-          "mark": { "type": "rule", "minLength": 0.5, "size": 1, "color": "#909090" },
+          "mark": { "type": "rule", "minLength": 0.5, "color": "#909090" },
           "encoding": { "x": { "field": "left", "type": "locus", "axis": null }, "x2": { "field": "right" }}
         },
         {
-          "mark": { "type": "text", "size": 11, "yOffset": 10 },
+          "mark": { "type": "text", "yOffset": 10 },
           "encoding": { "x": { "field": "center", "type": "locus", "axis": null }, "text": { "field": "symbol" }},
           "transform": [
             { "type": "measureText", "fontSize": 11, "field": "symbol", "as": "labelWidth" },
@@ -356,7 +346,7 @@
         "type": "raster",
         "tooltip": {
           "handler": "default",
-          "params": { "genomicCoordinates": { "x": { "mode": "disabled" }, "y": { "mode": "disabled" }}}
+          "params": { "genomicCoordinates": { "x": "disabled", "y": "disabled"}}
         }
       },
       "encoding": {

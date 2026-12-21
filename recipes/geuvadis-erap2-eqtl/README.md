@@ -1,4 +1,4 @@
-# ERAP2 expression and linkage disequilibrium
+# GWAS and LD for ERAP2 expression
 
 Why do so many variants near ERAP2 show similar associations with its
 expression? [Explore the peak on chromosome 5](specs/overview.json) and
@@ -43,9 +43,11 @@ the worker. Serve the entire `dist/bundle` directory so it can load.
 ## How to read the spec
 
 Start with the four views in `vconcat`. They share the genomic x axis.
-The Manhattan plot uses one `variants` template for the overview, regional
-detail and variants selected for LD. The overview loads at startup even
-when only the regional data are visible.
+The Manhattan plot uses one `variants` template for the overview and
+regional detail. The overview loads at startup even when only the regional
+data are visible. Both datasets already include the markers selected for
+LD at their respective zoom levels, so the plot draws each marker from
+just one dataset.
 
 The top-level transforms choose a genotype file based on the visible span.
 At wide spans they keep the strongest association in each bin. At 10 kb
@@ -53,7 +55,8 @@ or less, the input includes all tested variants in the window.
 
 The top-level `"execution": "worker"` runs variant selection and
 `pearsonR2Matrix` in one web worker. Tabix reads stay on the main thread.
-The Manhattan plot, variant links and LD matrix use `"execution": "main"`
+The Manhattan plot runs on the main thread so the cutoff can change
+independently of LD. The variant links and LD matrix also run there
 because they expand arrays with `flatten`, which the worker does not support.
 
 For each chromosome, the matrix stores each squared correlation once.
