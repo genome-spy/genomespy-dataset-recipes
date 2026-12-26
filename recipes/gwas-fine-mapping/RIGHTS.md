@@ -10,8 +10,8 @@ being eligible for public hosting.
 | Pan-UKB regional cache | Local only | Confirm reuse of the LD matrices and variant table. |
 | Arabidopsis rainfall | Eligible with conditions | Four field treatments and TAIR gene models. |
 | Arabidopsis full panel | Local only | The AraPheno and Ensembl inputs need separate review. |
-| GEUVADIS ERAP2 | Local only | Review public distribution of donor-level dosages. |
-| MAGE | Local only | Check Omni reuse and donor-level data. |
+| GEUVADIS ERAP2 | Eligible with conditions | Public Phase 3 dosages. See the donor safeguards below. |
+| MAGE | Eligible with conditions | Public Omni calls and adjustment axes. See the donor safeguards below. |
 | Temperate rice | Eligible with conditions | CC0 study and a RefSeq mapping extract. |
 | Bread wheat | Eligible with conditions | CC0 study and IWGSC high-confidence gene models. |
 | Rice diversity panels | Local only | Calls verified against GEO. Check mapping and reuse terms. |
@@ -108,25 +108,55 @@ Credit both, link their records and license, cite
 [GEUVADIS](https://doi.org/10.1038/nature12531) and
 [1000 Genomes](https://doi.org/10.1038/nature15393) and describe the donor
 matching, allele checks against [hg19](https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/README.txt),
-regression and repacking. Review the 344 donor columns in the LD overview,
-regional tables and full-resolution `effects.tsv.bgz` before public release.
+regression and repacking.
+
+Serve only the listed files under `geuvadis/`. The LD overview, six
+regional resolutions, full table and effects table retain individual
+genotypes in consistent order. The other files contain summary results,
+metadata and indexes. Omit the redundant 524288 table and unused indexes.
 
 ## MAGE
 
-Credit [Taylor and McCoy](https://zenodo.org/records/10535719) under CC BY 4.0,
-link the deposit and license, cite [MAGE](https://doi.org/10.1038/s41586-024-07708-2)
-and describe the sample exclusions, matching and adjustment. Confirm the
-[Omni panel](https://1000genomes.s3.amazonaws.com/release/20130502/supporting/hd_genotype_chip/README_Omni25_2275samples_merge.txt)
-terms for repacked calls. Review both `calls.bgz` and the adjustment axes in
-`study.json` for the 494 matched donors.
+Credit [Taylor and McCoy](https://zenodo.org/records/10535719) under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and cite the
+[MAGE study](https://doi.org/10.1038/s41586-024-07708-2). We excluded both
+columns in the sample swap notice, matched 494 public donors, selected
+complete common SNPs and refitted seven expression traits. We converted
+sex, five genotype PCs and 60 PEER factors into 66 adjustment axes.
+The axes in `study.json` preserve donor-level information including the
+sex contrast. They allow LD to use the same adjustment as the regressions.
 
-For both expression studies, [IGSR](https://www.internationalgenome.org/IGSR_disclaimer/)
-reports no embargo and asks users to check specific collection terms.
-[Consent principles](https://www.internationalgenome.org/sample_collection_principles/)
-support scientific sharing. Removing labels alone does not establish anonymity.
-Keep donor identifiers, joins and individual expression out of public files.
-Assess identifiability and the basis for unrestricted downloads with the host.
-The reference credits above apply to both studies.
+Credit Broad and Sanger for the [Omni genotypes](https://www.internationalgenome.org/faq/what-types-of-genotyping-data-do-you-have/)
+and cite [1000 Genomes](https://doi.org/10.1038/nature15393). We repacked
+ALT counts into `mage/calls.bgz`. IGSR identifies the chip directory as
+part of Phase 3. The [merge notes](https://1000genomes.s3.amazonaws.com/release/20130502/supporting/hd_genotype_chip/README_Omni25_2275samples_merge.txt)
+describe the source arrays. We found no additional restriction on these
+genotypes. The MAGE license applies to the expression deposit, not the array.
+Serve the listed manifest, study, positions, calls, genes and seven scans.
+
+### Conditions for each expression study
+
+The [collection principles](https://www.internationalgenome.org/sample_collection_principles/)
+describe public release of individual genetic data without personal identifiers
+or medical information. The [Human Pangenome Reference Consortium](https://doi.org/10.1038/s41586-022-04601-8)
+describes the 1000 Genomes consent for unrestricted data use.
+[IGSR](https://www.internationalgenome.org/IGSR_disclaimer/) reports no
+remaining project embargo. [EMBL-EBI](https://www.ebi.ac.uk/about/terms-of-use/)
+places no additional redistribution restrictions beyond the original terms.
+The builder checks every matched donor against the pinned
+[public Phase 3 panel](https://1000genomes.s3.amazonaws.com/release/20130502/integrated_call_samples_v3.20130502.ALL.panel).
+This decision covers only derived data for those public samples.
+
+- Retain the credits, links, license and change notices for each study.
+  The UCSC and NCBI/NLM conditions above apply to both studies.
+- Keep sample labels, matching tables, raw covariates, individual expression
+  measurements and source archives out of the release. Never attempt to
+  identify donors. The files are linkable to public sample records and
+  must not be described as anonymous.
+- Before deployment, have the host confirm for each study that it permits
+  this public individual-level material under its privacy rules. If the
+  host classifies it as personally identifying, keep that study local.
+  These conditions do not authorize any controlled-access material.
 
 ## Temperate rice
 
@@ -201,7 +231,8 @@ and coordinate conversion.
 
 Eligible for GenomeSpy-managed hosting under the conditions above.
 
-The release inventory covers the four direct Pan-UKB paths above and
+The release inventory covers the four direct Pan-UKB paths, the named files under
+`geuvadis/` and `mage/` subject to their separate conditions, and
 the named files under `arabidopsis-rainfall/`, `temperate-rice/` and `wheat/`.
 For each of those plant studies, serve
 `example.json`, `study.json`, `positions.bin`, `calls.bgz`, `genes.json.bgz`

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "recipeId": "gwas-fine-mapping",
-  "releaseId": "v6",
+  "releaseId": "v7",
   "sources": [
     {
       "panel": "rice",
@@ -676,15 +676,14 @@
     "mage": {
       "path": "output/mage",
       "files": 13,
-      "bytes": 189672950,
-      "treeSha256": "317595c620095f8689b9d8db285ca123d9b3a6b00da08ab5bf06d12b10167173",
-      "withoutLabelsSha256": "41b40fffe99b8a6a6081bd0cf7187319f85f2580c67f8817fa4bd984cfad8a34"
+      "bytes": 189673766,
+      "treeSha256": "44caadb507a8aa2d6b15afc6521bcd56a64e666fb5c1dcefabdda061b5e0fe1c"
     },
     "geuvadis": {
       "path": "output/geuvadis",
       "files": 33,
-      "bytes": 2712495567,
-      "treeSha256": "71249adf34235291b6f7e06d6652cefe4e4acfcac035ae74754ab215741967bc"
+      "bytes": 2712496302,
+      "treeSha256": "1b411cd6e8118b72cd5c70262bca2982e87386fd49853af2b65ea73c379ae13e"
     },
     "ukb-zarr": {
       "path": "output/ukb-susie",
@@ -865,7 +864,7 @@
     }
   },
   "distribution": {
-    "baseUrl": "https://data.genomespy.app/datasets/gwas-fine-mapping/v6/",
+    "baseUrl": "https://data.genomespy.app/datasets/gwas-fine-mapping/v7/",
     "artifacts": {
       "output/ukb-susie/example.json": {
         "fileSizeBytes": 456,
@@ -1010,6 +1009,146 @@
       "output/arabidopsis-rainfall/tli.linear.bin": {
         "fileSizeBytes": 59002464,
         "sha256": "8e7084f39aa7f24a9250a404c798ad41933412eacbd9f1ddeafafa1a36098754"
+      },
+      "output/mage/example.json": {
+        "fileSizeBytes": 1001,
+        "sha256": "eedbb7ec1f3b4ee40ce54768d140a2c456793c501bdb5b9f426b278ed5968043"
+      },
+      "output/mage/study.json": {
+        "fileSizeBytes": 5593616,
+        "sha256": "edb2fd72aa00adbc0ae5b8535bf4db5573c76003f2b96a0c7b8d23867d2188cf"
+      },
+      "output/mage/genes.json.bgz": {
+        "fileSizeBytes": 1543933,
+        "sha256": "ee718f2b0b3f60fbf21624a0de65476b3ad0b9e101772f96e49b1754f2091fd6"
+      },
+      "output/mage/positions.bin": {
+        "fileSizeBytes": 2452060,
+        "sha256": "57cbdc3ff563b384cdf65c270a1c120bffc063f37d4674f96adc9b79c729a61e"
+      },
+      "output/mage/calls.bgz": {
+        "fileSizeBytes": 42765591,
+        "sha256": "fb9413022a1cbfbaaaf7d264d5166e62e2c13fb8737aef719d00116293bffe26"
+      },
+      "output/mage/ERAP2.linear.bin": {
+        "fileSizeBytes": 19616480,
+        "sha256": "7874fd8c62e99d3b490d28a61d49de3abff4702350f76f6de333b3bc4f00b935"
+      },
+      "output/mage/GSTM1.linear.bin": {
+        "fileSizeBytes": 19616480,
+        "sha256": "d77c38261b33c1632b0fbe4d972d76609eb753c098923e5eb6d4998e77ec8f68"
+      },
+      "output/mage/HLA-DQB1.linear.bin": {
+        "fileSizeBytes": 19616480,
+        "sha256": "2646caa050217bd2ae83048ed390a0954198cf83bb289d0ca0175e411c074b69"
+      },
+      "output/mage/IRF5.linear.bin": {
+        "fileSizeBytes": 19616480,
+        "sha256": "b05b3b9b18c0d3047e2d68e8f79b8d95865d9e8b89342c99a1da27e46f81eda4"
+      },
+      "output/mage/BLK.linear.bin": {
+        "fileSizeBytes": 19616480,
+        "sha256": "75c903941b2a07504eef403662bb0ca45b3bb7a4ca4d75d370b8613930a3e9c7"
+      },
+      "output/mage/OAS1.linear.bin": {
+        "fileSizeBytes": 19616480,
+        "sha256": "4d386ee08561ecbbc7ca95198191ff10f34979c4949456431206d016b484c1b2"
+      },
+      "output/mage/ORMDL3.linear.bin": {
+        "fileSizeBytes": 19616480,
+        "sha256": "d2e905a317d6843e6726eb4cd7fd4f7d56ba40ab3b6f1a28430ef83d62c39e9c"
+      },
+      "output/geuvadis/example.json": {
+        "fileSizeBytes": 410,
+        "sha256": "4d7812c4b7a4bb1a5f532b4c0fe285a2df213495a6e1d9d4bc05442093f92f3e"
+      },
+      "output/geuvadis/study.json": {
+        "fileSizeBytes": 52,
+        "sha256": "cb14df96da953206a06eb0dce30c68f8f4237d033143c0a7094c73ccadb58f34"
+      },
+      "output/geuvadis/markers.arrow.bgz": {
+        "fileSizeBytes": 177262,
+        "sha256": "05c84bef778d7a2df0ce750699b4ec180880a8ac19ad89716540da13c259cece"
+      },
+      "output/geuvadis/overview.arrow.bgz": {
+        "fileSizeBytes": 9479623,
+        "sha256": "cbf389793f3fb1c4e6904fefbcec16e3e28fb5ca2d55ac99ce8fa28a03993218"
+      },
+      "output/geuvadis/effects.tsv.bgz": {
+        "fileSizeBytes": 725078720,
+        "sha256": "c4b9459ea00dd4ddd27f0ce1e3380110aa2e4087143de2e01838c4c21aa8bd41"
+      },
+      "output/geuvadis/effects.tsv.bgz.tbi": {
+        "fileSizeBytes": 1836435,
+        "sha256": "98b7b042a5851d2fb347f63e1fa0d7654425cad04d577d31e3da04416f2a7d3f"
+      },
+      "output/geuvadis/extra.tsv.bgz.tbi": {
+        "fileSizeBytes": 1518211,
+        "sha256": "d5d414f36318316bc23692836e48b94cf48c6d1b3346280d6aa1a05f646b78ce"
+      },
+      "output/geuvadis/extra.tsv.bgz": {
+        "fileSizeBytes": 185295113,
+        "sha256": "b38b3d8f598889782adae41fbdc5bea6e363b28211492241202382eb06e361d4"
+      },
+      "output/geuvadis/extra.tsv.bgz.csi": {
+        "fileSizeBytes": 206033,
+        "sha256": "db81da1e5a6186016658ef0d5fb8c1bb17ea410a0d0cf0b70b1395f38937e65e"
+      },
+      "output/geuvadis/all.tsv.bgz": {
+        "fileSizeBytes": 818105997,
+        "sha256": "d0858a811bd97a212088dc393430b18699d96659f5272dae0b0911cd6a8e2146"
+      },
+      "output/geuvadis/all.tsv.bgz.csi": {
+        "fileSizeBytes": 243877,
+        "sha256": "501e5bc9b45e6c14210b41bdf4f18bb17d0f95e8fbecf610f63face7b173610b"
+      },
+      "output/geuvadis/128.tsv.bgz": {
+        "fileSizeBytes": 530004073,
+        "sha256": "a2c28d6e0b046c341c5dc810e2b85285f5dd0ffcb4123ef8eaa99638fc8d88e7"
+      },
+      "output/geuvadis/128.tsv.bgz.csi": {
+        "fileSizeBytes": 238656,
+        "sha256": "17339ff060a7350e3febe7a0ca6f1261d163c8d10c9569de3827b20fbcafd039"
+      },
+      "output/geuvadis/512.tsv.bgz": {
+        "fileSizeBytes": 301630514,
+        "sha256": "cf929291f1392b4e1d7e792c8d1b7c97d2a0f8c48516d586e5cd0915c9a7bb56"
+      },
+      "output/geuvadis/512.tsv.bgz.csi": {
+        "fileSizeBytes": 232968,
+        "sha256": "39402c3d4b934166555d9a34c6da6e3107c956bd2a7ce50d5d2f92f648d7cb65"
+      },
+      "output/geuvadis/2048.tsv.bgz": {
+        "fileSizeBytes": 95401713,
+        "sha256": "dc69a9f94f04ebe5d83e89d297f9a9d8ad0b532d1417f3bb9b05798449eebc9f"
+      },
+      "output/geuvadis/2048.tsv.bgz.csi": {
+        "fileSizeBytes": 202582,
+        "sha256": "2946692fd6bf07692d9c40c315be83febc2624917541f86653d2beb91bfd9cca"
+      },
+      "output/geuvadis/8192.tsv.bgz": {
+        "fileSizeBytes": 25038458,
+        "sha256": "d54bbd9782593e535e885f499b0a5c932e9246adbdfb4302693e7155d641379f"
+      },
+      "output/geuvadis/8192.tsv.bgz.csi": {
+        "fileSizeBytes": 183313,
+        "sha256": "618611a7664b87b7c2bb6c2e28a249236772ff1ca9df6bb727cc6711d2bb8cb7"
+      },
+      "output/geuvadis/32768.tsv.bgz": {
+        "fileSizeBytes": 6196278,
+        "sha256": "6a4d8fada0f0b2fa29577b2543a37b36c305c4c082ef41a430e9b2889991e914"
+      },
+      "output/geuvadis/32768.tsv.bgz.csi": {
+        "fileSizeBytes": 180507,
+        "sha256": "772277c4403eb5753d7e21b54eda932698a19fb446f9a31202284045d5711bab"
+      },
+      "output/geuvadis/131072.tsv.bgz": {
+        "fileSizeBytes": 1467900,
+        "sha256": "17047563ebefa0e95e17263c14b7cbf53c6ec732d6d59a5bf985788fd68a052b"
+      },
+      "output/geuvadis/131072.tsv.bgz.csi": {
+        "fileSizeBytes": 180817,
+        "sha256": "8076bb3e219c7b4e7466bcb7f42e6b8f4290a5d1a5a3a21a092b1f0967ee8704"
       }
     }
   }

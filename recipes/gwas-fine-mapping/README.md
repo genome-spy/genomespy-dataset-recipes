@@ -78,23 +78,27 @@ downloads to reproduce the exact labels in [provenance.json](provenance.json).
 
 ### Prepare the reviewed files for hosting
 
-From the repository root, build and verify the four studies without
+From the repository root, build and verify the six studies without
 `--zarr` or `--current-labels`.
 
 ```sh
 recipe=recipes/gwas-fine-mapping
-for study in ukb-susie temperate-rice wheat arabidopsis-rainfall; do
+for study in ukb-susie temperate-rice wheat arabidopsis-rainfall mage geuvadis; do
   uv run --locked --script "$recipe/scripts/prepare.py" "$study"
   uv run --locked --script "$recipe/scripts/prepare.py" "$study" --verify
 done
 ```
 
 Check the [per-study decisions](RIGHTS.md) before using the
-[repository publisher](../../docs/publishing.md). Only use the 36 files
+[repository publisher](../../docs/publishing.md). Only use the 71 files
 listed in `distribution.artifacts`. The two LDL modes share an output path,
 but only the direct manifest matches the release checksum. The publisher
 adds the rights notice and provenance. Serve the Data and model page and
 its stylesheet with the viewer. Keep the credits accessible from the study.
+
+The expression studies include individual genotypes. Check the host’s
+privacy requirements separately for each study before release. Both builds
+reject duplicate or unmatched public Phase 3 samples.
 
 ## Study selection
 
