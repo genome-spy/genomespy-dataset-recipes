@@ -1,0 +1,19 @@
+{
+  "kind": "indexed",
+  "source": "direct",
+  "scope": "genome",
+  "title": "Pan-UKB · LDL cholesterol",
+  "description": "LDL cholesterol across 22 autosomes in the European cohort.",
+  "assembly": "hg19",
+  "inSample": false,
+  "panel": "Pan-UKB EUR · LD adjusted for covariates",
+  "samples": 400223,
+  "plot": {
+    "maxScore": 3600,
+    "ticks": [0, 5, 20, 100, 500, 3000],
+    "pointSize": [17000000, 3, 38]
+  },
+  "about": "ukb-susie",
+  "order": 4,
+  "effects": { "units": "inverse-rank normalized LDL", "priorSd": 0.15 }
+}
