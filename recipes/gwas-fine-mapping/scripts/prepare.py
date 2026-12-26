@@ -26,6 +26,7 @@ PANELS = (
     "rice",
     "fly",
     "arabidopsis",
+    "arabidopsis-rainfall",
     "mage",
     "ukb-susie",
     "geuvadis",
@@ -79,8 +80,8 @@ def build(name: str, out: Path, genes: list[dict[str, Any]], cache: bool) -> Non
             cereals.prepare(name, out)
         case "rice" | "fly":
             plink.prepare(name, out)
-        case "arabidopsis":
-            arabidopsis.prepare(out)
+        case "arabidopsis" | "arabidopsis-rainfall":
+            arabidopsis.prepare(name, out)
         case "mage":
             mage.prepare(out, genes)
         case "geuvadis":
@@ -146,6 +147,8 @@ def main() -> None:
     genes: list[dict[str, Any]] = []
     for name in panels:
         groups = {name}
+        if name in {"arabidopsis", "arabidopsis-rainfall"}:
+            groups.add("1001-genomes")
         if name in HUMAN and not genes:
             groups.add("human")
         if name == "ukb-susie" and args.zarr:

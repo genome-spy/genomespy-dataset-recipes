@@ -1,6 +1,6 @@
 # Genome-wide studies for GWAS Viewer
 
-Build all eight studies or choose one. Each study opens in the shared GenomeSpy
+Build all eight studies or choose one. Arabidopsis has a separate rainfall build. Each study opens in the shared GenomeSpy
 viewer with a Manhattan plot, gene annotations and an LD heatmap. Brush the
 same variants to compare SuSiE-RSS with Wakefield ABF. SuSiE-RSS uses signed
 LD. Wakefield ABF uses the effect estimate (β) and standard error (SE).
@@ -13,6 +13,7 @@ Pan-UKB pairs published statistics with an external LD panel.
 | --- | ---: | --- |
 | Rice, fly, Arabidopsis, MAGE | 11, 6, 11, 7 | Refit each measured trait with the listed covariates. Store every retained marker in `*.linear.bin`. |
 | Temperate rice, bread wheat | 7, 6 | Fit measured rice traits and pooled wheat trait estimates with five genetic principal components. |
+| Arabidopsis rainfall | 4 | Refit relative fitness using the original field measurements. |
 | GEUVADIS | 1 | Refit ERAP2 with an intercept. Store every retained SNP in `effects.tsv.bgz`. |
 | Pan-UKB | 1 | Use published `beta_EUR` and `se_EUR`. The viewer fetches the brushed region or reads the optional cache. |
 
@@ -37,6 +38,7 @@ study in `output/`. Keep the downloaded inputs in `download/`.
 | `temperate-rice` | Seed length and width in 107 accessions | IRGSP-1.0 | First observed base alphabetically |
 | `wheat` | Grains per spike and yield in 280 lines | IWGSC RefSeq v1.0 | First base in the allele pair |
 | `fly` | Female and male responses to cold, starvation and startle | BDGP6.46 | BIM A1 |
+| `arabidopsis-rainfall` | Relative fitness in Madrid and Tübingen at two rainfall levels | TAIR10 | Binary code 1 |
 | `arabidopsis` | Flowering, plant architecture and fitness in four rainfall treatments | TAIR10 | Binary code 1 |
 | `mage` | Seven expression traits in 494 donors | GRCh37 | ALT |
 | `geuvadis` | ERAP2 expression with dense local LD in 344 donors | GRCh37 | BIM A1 |
@@ -76,19 +78,19 @@ downloads to reproduce the exact labels in [provenance.json](provenance.json).
 
 ### Prepare the reviewed files for hosting
 
-From the repository root, build and verify the three studies without
+From the repository root, build and verify the four studies without
 `--zarr` or `--current-labels`.
 
 ```sh
 recipe=recipes/gwas-fine-mapping
-for study in ukb-susie temperate-rice wheat; do
+for study in ukb-susie temperate-rice wheat arabidopsis-rainfall; do
   uv run --locked --script "$recipe/scripts/prepare.py" "$study"
   uv run --locked --script "$recipe/scripts/prepare.py" "$study" --verify
 done
 ```
 
 Check the [per-study decisions](RIGHTS.md) before using the
-[repository publisher](../../docs/publishing.md). Only use the 27 files
+[repository publisher](../../docs/publishing.md). Only use the 36 files
 listed in `distribution.artifacts`. The two LDL modes share an output path,
 but only the direct manifest matches the release checksum. The publisher
 adds the rights notice and provenance. Serve the Data and model page and
@@ -122,7 +124,15 @@ its stylesheet with the viewer. Keep the credits accessible from the study.
   Wolbachia status. Treat chromosome arms separately and map code 23 to X.
   Both PLINK panels remove repeated positions and incomplete markers. Exclude
   fly indels. Require at least 5% minor allele frequency in every trait cohort.
-- **Arabidopsis** averages repeated AraPheno measurements per accession.
+- **Arabidopsis rainfall** uses the [field workbook](https://doi.org/10.6084/m9.figshare.6480599.v3).
+  Match accessions in the D1 final set to D4 single-plant pots and the
+  1001 Genomes calls. Divide lifetime fitness by its mean across the 507
+  matched plants in each treatment. Fit each scan with five axes from the
+  centered IBS matrix. Retain 1,843,827 common SNPs and pack only the matched
+  plants. Use the January 2023 TAIR gene models and descriptions. The
+  different sample and marker filters mean the results can differ from
+  those of the full panel.
+- **Arabidopsis full panel** averages repeated AraPheno measurements per accession.
   Match each cohort to the imputed 1001 Genomes calls. Use its five leading
   centered IBS axes and retain SNPs with at least 5% minor allele frequency
   in every cohort. The binary calls have no nucleotide labels.

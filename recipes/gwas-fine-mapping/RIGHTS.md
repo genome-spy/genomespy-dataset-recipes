@@ -8,7 +8,8 @@ being eligible for public hosting.
 | --- | --- | --- |
 | Pan-UKB LDL | Eligible with conditions | Direct mode only. Serve the four files below. |
 | Pan-UKB regional cache | Local only | Confirm reuse of the LD matrices and variant table. |
-| Arabidopsis | Local only | Check derived trait results and Araport11 annotations. |
+| Arabidopsis rainfall | Eligible with conditions | Four field treatments and TAIR gene models. |
+| Arabidopsis full panel | Local only | The AraPheno and Ensembl inputs need separate review. |
 | GEUVADIS ERAP2 | Local only | Review public distribution of donor-level dosages. |
 | MAGE | Local only | Check Omni reuse and donor-level data. |
 | Temperate rice | Eligible with conditions | CC0 study and a RefSeq mapping extract. |
@@ -54,14 +55,40 @@ arrays, marker files or cache inventory.
   restriction for these fields. No literature text or reference genome is
   included.
 
-## Arabidopsis
+## Arabidopsis rainfall
 
 The [1001 Genomes policy](https://1001genomes.org/policy) restricts repackaging
 during the waiting period. The [1,135-accession analysis](https://1001genomes.org/1135/datacenter)
-has been published. Acknowledge the Weigel laboratory at the Max Planck
-Institute for Developmental Biology, cite the
-[consortium](https://doi.org/10.1016/j.cell.2016.05.063) and follow its
-publication notification request.
+has been published, so the waiting period has ended for this release.
+The rainfall build repacks imputed binary calls for the 507 matched plants
+and derives relatedness axes from the accompanying IBS matrix. Retain the
+[consortium citation](https://doi.org/10.1016/j.cell.2016.05.063) and the
+following acknowledgement. These sequence data were produced by the Weigel
+laboratory at the Max Planck Institute for Developmental Biology.
+Notify the project upon publication of analyses as requested.
+
+Credit Moises Exposito-Alonso and Detlef Weigel for the
+[field measurements](https://doi.org/10.6084/m9.figshare.6480599.v3)
+and cite the [study](https://doi.org/10.1038/s41586-019-1520-9).
+The [versioned DataCite record](https://api.datacite.org/dois/10.6084/m9.figshare.6480599.v3)
+specifies CC BY 4.0. We selected the quality-filtered accessions and
+single-plant treatments, scaled fitness within each treatment and
+calculated four new scans.
+
+Credit Tanya Berardini, Phoenix Bioinformatics, for the January 2023
+[TAIR functional annotation data](https://doi.org/10.5281/zenodo.11054273).
+The CC BY 4.0 deposit includes the Araport11 GFF3 file. We retain nuclear
+genes with an mRNA, choose the longest exonic transcript and reformat
+gene symbols, descriptions and positions for the viewer.
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) allows these
+adaptations and redistribution with attribution. Keep these links and
+change notices with the files. No endorsement is implied.
+
+## Arabidopsis full panel
+
+Only the rainfall build above uses the licensed field and TAIR deposits.
+The local 11-trait panel uses the following separate sources.
 
 [AraPheno](https://arapheno.1001genomes.org/faq/content/) requests citations
 for the database, each phenotype and the original studies of
@@ -175,7 +202,8 @@ and coordinate conversion.
 Eligible for GenomeSpy-managed hosting under the conditions above.
 
 The release inventory covers the four direct Pan-UKB paths above and
-the named files under `temperate-rice/` and `wheat/`. For each cereal, serve
+the named files under `arabidopsis-rainfall/`, `temperate-rice/` and `wheat/`.
+For each of those plant studies, serve
 `example.json`, `study.json`, `positions.bin`, `calls.bgz`, `genes.json.bgz`
 and the listed trait scans. Keep these notices and the per-study credits
 accessible. Other study data and caches remain local.

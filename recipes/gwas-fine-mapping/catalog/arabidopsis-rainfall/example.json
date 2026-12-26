@@ -1,0 +1,36 @@
+{
+  "title": "Arabidopsis · Rainfall",
+  "description": "Lifetime fitness under high and low rainfall in Madrid and Tübingen · 4 traits.",
+  "assembly": "TAIR10",
+  "adjustment": "Five genetic relatedness axes",
+  "initial": "mhi",
+  "labels": {
+    "mhi": "Madrid · high rainfall",
+    "mli": "Madrid · low rainfall",
+    "thi": "Tübingen · high rainfall",
+    "tli": "Tübingen · low rainfall"
+  },
+  "panel": "1001 Genomes · 507 accessions",
+  "kind": "packed",
+  "inSample": true,
+  "about": "arabidopsis-rainfall",
+  "maxBin": 262144,
+  "plot": {
+    "maxScore": 8,
+    "ticks": [
+      0,
+      1,
+      2,
+      4,
+      6,
+      8
+    ],
+    "pointSize": [
+      3000000,
+      2,
+      32
+    ]
+  },
+  "scope": "genome",
+  "order": 1.01
+}

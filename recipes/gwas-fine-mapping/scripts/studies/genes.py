@@ -8,6 +8,10 @@ from urllib.parse import unquote
 
 from .files import DATA
 
+TAIR10 = dict(
+    zip("12345", [30427671, 19698289, 23459830, 18585056, 26975502], strict=True)
+)
+
 
 def annotations(panel: str) -> tuple:
     order, filename = {
@@ -21,8 +25,13 @@ def annotations(panel: str) -> tuple:
             ["2L", "2R", "3L", "3R", "4", "X"],
             "Drosophila_melanogaster.BDGP6.46.113.gff3.gz",
         ),
+        "arabidopsis-rainfall": (
+            list("12345"),
+            "Araport11_GFF3_genes_transposons.20230105.gff.gz",
+        ),
         "arabidopsis": (list("12345"), "TAIR10.62.gff3.gz"),
     }[panel]
+    tair = panel == "arabidopsis-rainfall"
     arabidopsis = panel == "arabidopsis"
     descriptions = {}
     if panel == "rice":
@@ -44,8 +53,18 @@ def annotations(panel: str) -> tuple:
     kinds = {"gene"}
     if arabidopsis:
         kinds |= {"ncRNA_gene", "pseudogene", "transposable_element_gene"}
-    with gzip.open(DATA / filename, "rt", encoding="utf-8") as stream:
+    if tair:
+        sizes = TAIR10.copy()
+    with gzip.open(
+        DATA / filename,
+        "rt",
+        encoding="utf-8",
+        errors="surrogateescape" if tair else "strict",
+    ) as stream:
         for line in stream:
+            if tair and not line.startswith("Chr"):
+                # The pinned TAIR file wraps four free-text Notes onto a second line.
+                continue
             if line.startswith("##sequence-region"):
                 _, c, _, n = line.split()
                 sizes[c] = int(n)
@@ -54,6 +73,8 @@ def annotations(panel: str) -> tuple:
             c, source, kind, left, right, _, strand, _, fields = line.rstrip().split(
                 "\t"
             )
+            if tair:
+                c = c.removeprefix("Chr")
             if refseq:
                 if kind == "region":
                     region = dict(
@@ -82,7 +103,9 @@ def annotations(panel: str) -> tuple:
                     continue
                 if panel == "wheat" and attr.get("logic_name") != "iwgsc_high_conf":
                     continue
-                locus = attr["gene"] if refseq else attr["gene_id"]
+                locus = (
+                    attr["ID"] if tair else attr["gene"] if refseq else attr["gene_id"]
+                )
                 label = unquote(attr.get("Name", ""))
                 description = descriptions.get(
                     locus, unquote(attr.get("description", ""))
@@ -98,7 +121,11 @@ def annotations(panel: str) -> tuple:
                         if refseq
                         else "IWGSC high-confidence gene"
                     )
-                named = label and (not arabidopsis or label != locus)
+                if tair:
+                    label = unquote(attr.get("symbol", "")) or locus
+                    description = unquote(attr.get("Note", ""))
+                    (label + description).encode("utf-8")
+                named = label and (not (arabidopsis or tair) or label != locus)
                 genes[attr["ID"]] = dict(
                     chrom="chr" + c,
                     start=start,
@@ -117,11 +144,13 @@ def annotations(panel: str) -> tuple:
                 for parent in attr["Parent"].split(","):
                     exons[parent].append((start, end))
     # Use one transcript per gene. Encode the gap then width of each exon.
+    if tair:
+        genes = {k: g for k, g in genes.items() if transcripts[k]}
     for key, gene in genes.items():
         ids = [canonical[key]] if arabidopsis else transcripts[key]
         isoforms = [sorted(exons[t]) for t in ids]
         best = max(isoforms, key=lambda xs: sum(b - a for a, b in xs), default=[])
-        if (arabidopsis or refseq or panel == "wheat") and not best:
+        if (arabidopsis or tair or refseq or panel == "wheat") and not best:
             raise ValueError(f"No exons for {key}")
         cursor = gene["start"]
         parts = []
