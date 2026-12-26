@@ -3,7 +3,7 @@
 # dependencies = [
 #   "numpy==2.4.6", "scipy==1.17.1", "rdata==1.1.0", "h5py==3.16.0",
 #   "pysam==0.24.0", "pyarrow==24.0.0", "py2bit==1.0.1",
-#   "lz4==4.4.5", "zarr==3.1.3"
+#   "lz4==4.4.5", "zarr==3.1.3", "openpyxl==3.1.5"
 # ]
 # ///
 """Build genome-wide association studies for GWAS Viewer."""
@@ -17,10 +17,19 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from studies import arabidopsis, geuvadis, human, mage, pan_ukb, plink
+from studies import arabidopsis, cereals, geuvadis, human, mage, pan_ukb, plink
 from studies.files import META, ROOT, digest, encode, fetch
 
-PANELS = ("rice", "fly", "arabidopsis", "mage", "ukb-susie", "geuvadis")
+PANELS = (
+    "temperate-rice",
+    "wheat",
+    "rice",
+    "fly",
+    "arabidopsis",
+    "mage",
+    "ukb-susie",
+    "geuvadis",
+)
 HUMAN = {"mage", "ukb-susie", "geuvadis"}
 OUTPUT = ROOT / "output"
 
@@ -66,6 +75,8 @@ def build(name: str, out: Path, genes: list[dict[str, Any]], cache: bool) -> Non
     catalog = ROOT / "catalog" / name
     example = json.loads((catalog / "example.json").read_bytes())
     match name:
+        case "temperate-rice" | "wheat":
+            cereals.prepare(name, out)
         case "rice" | "fly":
             plink.prepare(name, out)
         case "arabidopsis":
@@ -104,7 +115,7 @@ def main() -> None:
     panels = PANELS if args.study == "all" else (args.study,)
     if args.zarr and "ukb-susie" not in panels:
         parser.error("--zarr requires ukb-susie or all")
-    if args.current_labels and args.study in {"fly", "arabidopsis"}:
+    if args.current_labels and args.study not in {"rice", "all", *HUMAN}:
         parser.error("--current-labels applies only to rice and human builds")
     if args.verify:
         for name in panels:

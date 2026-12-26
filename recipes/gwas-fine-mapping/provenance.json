@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "recipeId": "gwas-fine-mapping",
-  "releaseId": "v4",
+  "releaseId": "v5",
   "sources": [
     {
       "panel": "rice",
@@ -450,6 +450,48 @@
       "sha256": "32d493061bea5efe8ddd58f65ae2132a516f598814786e7d57b0d8a95fae1dac",
       "fileSizeBytes": 295824141,
       "snapshotDate": "2026-12-26"
+    },
+    {
+      "panel": "temperate-rice",
+      "url": "https://zenodo.org/records/50803/files/GBSgenotypes.tar.gz?download=1",
+      "file": "GBSgenotypes.tar.gz",
+      "sha256": "ec5e8918fe63a355f6f3c2a487a37a9070db3f63f54d90531a28abb9ea99472f",
+      "fileSizeBytes": 29381995
+    },
+    {
+      "panel": "temperate-rice",
+      "url": "https://zenodo.org/records/50803/files/plantgrainPhenotypes.txt?download=1",
+      "file": "plantgrainPhenotypes.txt",
+      "sha256": "6d1507531a283207df35a3c77caf458862b922d9fc6b3051d74d9f78bdde4347",
+      "fileSizeBytes": 7364
+    },
+    {
+      "panel": "temperate-rice",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/433/935/GCF_001433935.1_IRGSP-1.0/GCF_001433935.1_IRGSP-1.0_genomic.gff.gz",
+      "file": "rice-refseq.gff.gz",
+      "sha256": "f8a4b8d4e3fc11614c3808ce5fa603f05921f582a4535e70db65549692a344f7",
+      "fileSizeBytes": 10328864
+    },
+    {
+      "panel": "wheat",
+      "url": "https://zenodo.org/records/6908338/files/Genotypic_Data.xlsx?download=1",
+      "file": "Genotypic_Data.xlsx",
+      "sha256": "0945e3ee1e14f84857f0ab448303b92cedf9510e678be73dd9e4c92b0272a4b9",
+      "fileSizeBytes": 16842214
+    },
+    {
+      "panel": "wheat",
+      "url": "https://zenodo.org/records/6908338/files/Phenotypic_Data.xlsx?download=1",
+      "file": "Phenotypic_Data.xlsx",
+      "sha256": "726e626bc96936aec79035e9ea5dbca354cc366763fb3e6e09134298bcc0c240",
+      "fileSizeBytes": 84682
+    },
+    {
+      "panel": "wheat",
+      "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-60/gff3/triticum_aestivum/Triticum_aestivum.IWGSC.60.gff3.gz",
+      "file": "wheat-iwgsc.gff.gz",
+      "sha256": "0d78e85e877c31c428af62aa63f8c0884a46be8de06fc8d4b8b3a2828a3d09e7",
+      "fileSizeBytes": 24463854
     }
   ],
   "parameters": {
@@ -533,7 +575,40 @@
         }
       ]
     },
-    "annotations": "Ensembl canonical exons for TAIR10, longest exonic transcript for rice and fly, merged hg19 RefSeq isoforms by strand and locus. Human scores count distinct PubMed links by Gene ID."
+    "annotations": "Ensembl canonical exons for TAIR10, longest exonic transcript for rice and fly, merged hg19 RefSeq isoforms by strand and locus. Human scores count distinct PubMed links by Gene ID.",
+    "temperate-rice": {
+      "assembly": "IRGSP-1.0",
+      "allele": "Alphabetically first observed nucleotide",
+      "minMAF": 0.05,
+      "minCallRate": 1,
+      "covariates": "Five genetic principal components",
+      "traits": [
+        "PH",
+        "PL",
+        "FLL",
+        "FLW",
+        "SL",
+        "SW",
+        "SR"
+      ],
+      "matches": "Exact accession IDs"
+    },
+    "wheat": {
+      "assembly": "IWGSC RefSeq v1.0",
+      "allele": "First nucleotide in the SNP allele pair",
+      "minMAF": 0.05,
+      "minCallRate": 0.9,
+      "covariates": "Five genetic principal components after mean imputation by marker",
+      "traits": [
+        "DH",
+        "GFD",
+        "GNPS",
+        "GWPS",
+        "PH",
+        "GY"
+      ],
+      "matches": "Match pooled BLUPs to exact genotype IDs in array order"
+    }
   },
   "tools": {
     "python": "3.12.13",
@@ -546,7 +621,8 @@
     "h5py": "3.16.0",
     "zarr": "3.1.3",
     "rdata": "1.1.0",
-    "lz4": "4.4.5"
+    "lz4": "4.4.5",
+    "openpyxl": "3.1.5"
   },
   "outputs": {
     "rice": {
@@ -603,6 +679,18 @@
       "bytes": 1289362,
       "sha256": "44ad95a4f47f326ad40a4eaf637942cd1b14ff376a5e493417f32127531ba4bd",
       "withoutLabelsSha256": "e4727a74cdeb6d333d9875b604512b8f0e9f8ba18c9ada4ca0d5d504f10ac56e"
+    },
+    "temperate-rice": {
+      "path": "output/temperate-rice",
+      "files": 13,
+      "bytes": 3433767,
+      "treeSha256": "02a99727f6f08312fa5b1e784d16523904da28ad67df476b607db28983195563"
+    },
+    "wheat": {
+      "path": "output/wheat",
+      "files": 12,
+      "bytes": 6946361,
+      "treeSha256": "77dd372ce1443dec1283e5bebd30a69d41e10c93818c6967cea53b16c526badd"
     }
   },
   "validation": {
@@ -712,10 +800,25 @@
         "SORT1": 1432
       },
       "zarrArrays": 12
+    },
+    "temperate-rice": {
+      "samples": 107,
+      "markers": 9896,
+      "genes": 28556
+    },
+    "wheat": {
+      "samples": 280,
+      "markers": 13105,
+      "genes": 105200,
+      "coordinateCheck": {
+        "url": "https://cerealsdb.grassroots.tools/CerealsDB/Excel/35K_array/35k_probe_set_IWGSCv1.xlsx",
+        "sha256": "6fe04504086289ac249b28e4d7804c7a166e04104d96df5db41bec0e9143aff7",
+        "result": "Independent check by SNP ID. All 14790 positions and chromosomes match IWGSC v1 exactly. No probe data distributed."
+      }
     }
   },
   "distribution": {
-    "baseUrl": "https://data.genomespy.app/datasets/gwas-fine-mapping/v4/",
+    "baseUrl": "https://data.genomespy.app/datasets/gwas-fine-mapping/v5/",
     "artifacts": {
       "output/ukb-susie/example.json": {
         "fileSizeBytes": 456,
@@ -732,6 +835,98 @@
       "output/refseq-hg19.tsv.bgz": {
         "fileSizeBytes": 1289362,
         "sha256": "44ad95a4f47f326ad40a4eaf637942cd1b14ff376a5e493417f32127531ba4bd"
+      },
+      "output/temperate-rice/FLL.linear.bin": {
+        "fileSizeBytes": 316672,
+        "sha256": "abae6f7b97810ee5c82800238f985279d32aa7ec3f055407fa99f2f5aa0b767b"
+      },
+      "output/temperate-rice/FLW.linear.bin": {
+        "fileSizeBytes": 316672,
+        "sha256": "cf4e4a2233d36947c4005efad21a348aa6e18ffa21d7f5b42fd619dc071c2171"
+      },
+      "output/temperate-rice/PH.linear.bin": {
+        "fileSizeBytes": 316672,
+        "sha256": "f241f4264f52f0afddc296a4bfc4cb8bcf818d58048947d725150c2c9b7c288f"
+      },
+      "output/temperate-rice/PL.linear.bin": {
+        "fileSizeBytes": 316672,
+        "sha256": "eac3998d162b4499e45e552a2dda443a5817a9f68e4a19dcf912f67a8f4a0475"
+      },
+      "output/temperate-rice/SL.linear.bin": {
+        "fileSizeBytes": 316672,
+        "sha256": "ec6944c0b69ccd32407c2bc6ff78b12302d825c14f3a9d4429d055f2ac72051b"
+      },
+      "output/temperate-rice/SR.linear.bin": {
+        "fileSizeBytes": 316672,
+        "sha256": "bd3eefed1b4f3cbe4baf9e6e71b3ae376f6cd99c6391e8a337777b4815f83dd2"
+      },
+      "output/temperate-rice/SW.linear.bin": {
+        "fileSizeBytes": 316672,
+        "sha256": "b8da40391e4a54f074c5bb3a194edd38bed26d85e15b82ef323eab07fd90907e"
+      },
+      "output/temperate-rice/calls.bgz": {
+        "fileSizeBytes": 36848,
+        "sha256": "9bce118bf64174f4c03628d3a94c25a0d884e65a5ba1f6bb71f256de80958bd4"
+      },
+      "output/temperate-rice/example.json": {
+        "fileSizeBytes": 608,
+        "sha256": "1cba90a37c4c09b4f2ea71f757f7bcb51f9175b88b94df4d3ed77f7e80640c8b"
+      },
+      "output/temperate-rice/genes.json.bgz": {
+        "fileSizeBytes": 1116196,
+        "sha256": "644becfe224aca81b95175720b4a005b7ed13935ba04f76791279cdc82b0bf80"
+      },
+      "output/temperate-rice/positions.bin": {
+        "fileSizeBytes": 39584,
+        "sha256": "4476a85a8658b2c2bde3fcd0416d30cf215577ce7562bab634abc638b5ec53c6"
+      },
+      "output/temperate-rice/study.json": {
+        "fileSizeBytes": 22320,
+        "sha256": "3bea52c9eff8458418e310f52d7c33de03f970226b6dfdde486a83a7e2f90360"
+      },
+      "output/wheat/DH.linear.bin": {
+        "fileSizeBytes": 419360,
+        "sha256": "68e54b97a1424fed55b7ceed0bebdbc9c486e5833463cdd932f52409f7df2fe2"
+      },
+      "output/wheat/GFD.linear.bin": {
+        "fileSizeBytes": 419360,
+        "sha256": "6eb645e1a83711f68464758b6a18cad5aaeeb745cf0f16c6bb8881e8cb3b0c89"
+      },
+      "output/wheat/GNPS.linear.bin": {
+        "fileSizeBytes": 419360,
+        "sha256": "5339bef00b44af7368aeee18a184611a7a39e1d461b3e54c6b1f79b96a1e83f5"
+      },
+      "output/wheat/GWPS.linear.bin": {
+        "fileSizeBytes": 419360,
+        "sha256": "2a900a95b0cad3e8847e8042ed19f90215ebc9a5007e0f78dcc98378437d2a0b"
+      },
+      "output/wheat/GY.linear.bin": {
+        "fileSizeBytes": 419360,
+        "sha256": "5be03223036702466679c0d3fcd02cbde6b70f95d3c2b20320a489a066ad0705"
+      },
+      "output/wheat/PH.linear.bin": {
+        "fileSizeBytes": 419360,
+        "sha256": "edaa6e0125d989d5cee0c50ebe8bd3eb44e8eac6fc7691d71713e74623a81937"
+      },
+      "output/wheat/calls.bgz": {
+        "fileSizeBytes": 508665,
+        "sha256": "ece880fc92ede1306c2ab136987028e1f29939f37de6eae44e9f7262ea511995"
+      },
+      "output/wheat/example.json": {
+        "fileSizeBytes": 624,
+        "sha256": "f44b9a5427a476d1867602f67f5eb8e89c98eb62e5d294418402a0b8e55bd69b"
+      },
+      "output/wheat/genes.json.bgz": {
+        "fileSizeBytes": 3769966,
+        "sha256": "2ab8afaf03bf61cdd3e9f7f93222c4775343cb259e95844606a5f915ff079707"
+      },
+      "output/wheat/positions.bin": {
+        "fileSizeBytes": 104840,
+        "sha256": "1450dbd0625f44029aa3065114aa4e458114614d02f64cc5c717e210b1b46c69"
+      },
+      "output/wheat/study.json": {
+        "fileSizeBytes": 44581,
+        "sha256": "aaa2160258ae3f051ef72714422baa4b76eacb32b162050b11b9596fffc1ab65"
       }
     }
   }

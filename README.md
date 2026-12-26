@@ -31,7 +31,7 @@ Reproducible wrangling scripts and provenance for datasets used in
 | [`mcca-cell-line-atlas-mm10`](recipes/mcca-cell-line-atlas-mm10/) | Mouse cancer cell-line multi-omics atlas | mm10 | Metadata, copy ratios, mutations, expression, genes, and bookmark tour |
 | [`depmap-cell-line-rna-seq`](recipes/depmap-cell-line-rna-seq/) | DepMap 24Q4 expression: 60 cell lines and 72 variable genes | Categorical display | Heatmap, both dendrograms, and cell-line annotations |
 | [`refseq-lambda-phage-cds`](recipes/refseq-lambda-phage-cds/) | GenBank CDS annotations normalized for a compact phage genome | NC_001416.1 | Strand-directed gene map with piled-up product labels |
-| [`gwas-fine-mapping`](recipes/gwas-fine-mapping/) | Six genome-wide association studies across four species | GRCh37, TAIR10, IRGSP-1.0, BDGP6.46 | GWAS Viewer study files for linked association, LD and fine-mapping tracks |
+| [`gwas-fine-mapping`](recipes/gwas-fine-mapping/) | Eight genome-wide association studies across five species | GRCh37, TAIR10, IRGSP-1.0, IWGSC RefSeq v1.0, BDGP6.46 | GWAS Viewer study files for linked association, LD and fine-mapping tracks |
 
 ## How recipes work
 

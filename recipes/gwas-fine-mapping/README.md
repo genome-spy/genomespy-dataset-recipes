@@ -1,6 +1,6 @@
 # Genome-wide studies for GWAS Viewer
 
-Build all six studies or choose one. Each study opens in the shared GenomeSpy
+Build all eight studies or choose one. Each study opens in the shared GenomeSpy
 viewer with a Manhattan plot, gene annotations and an LD heatmap. Brush the
 same variants to compare SuSiE-RSS with Wakefield ABF. SuSiE-RSS uses signed
 LD. Wakefield ABF uses the effect estimate (β) and standard error (SE).
@@ -12,6 +12,7 @@ Pan-UKB pairs published statistics with an external LD panel.
 | Study | Traits | Source of β and SE |
 | --- | ---: | --- |
 | Rice, fly, Arabidopsis, MAGE | 11, 6, 11, 7 | Refit each measured trait with the listed covariates. Store every retained marker in `*.linear.bin`. |
+| Temperate rice, bread wheat | 7, 6 | Fit measured rice traits and pooled wheat trait estimates with five genetic principal components. |
 | GEUVADIS | 1 | Refit ERAP2 with an intercept. Store every retained SNP in `effects.tsv.bgz`. |
 | Pan-UKB | 1 | Use published `beta_EUR` and `se_EUR`. The viewer fetches the brushed region or reads the optional cache. |
 
@@ -33,6 +34,8 @@ study in `output/`. Keep the downloaded inputs in `download/`.
 | ID | What to explore | Assembly | Counted allele |
 | --- | --- | --- | --- |
 | `rice` | Grain length near GS3 and ten other traits | IRGSP-1.0 | BIM A1 |
+| `temperate-rice` | Seed length and width in 107 accessions | IRGSP-1.0 | First observed base alphabetically |
+| `wheat` | Grains per spike and yield in 280 lines | IWGSC RefSeq v1.0 | First base in the allele pair |
 | `fly` | Female and male responses to cold, starvation and startle | BDGP6.46 | BIM A1 |
 | `arabidopsis` | Flowering, plant architecture and fitness in four rainfall treatments | TAIR10 | Binary code 1 |
 | `mage` | Seven expression traits in 494 donors | GRCh37 | ALT |
@@ -71,19 +74,21 @@ ignores only the human gene scores and rice descriptions. It still checks
 coordinates, genotypes, β, SE and every other study field. Keep the original
 downloads to reproduce the exact labels in [provenance.json](provenance.json).
 
-### Prepare the direct LDL data for hosting
+### Prepare the reviewed files for hosting
 
-From the repository root, build and verify the direct study without
+From the repository root, build and verify the three studies without
 `--zarr` or `--current-labels`.
 
 ```sh
 recipe=recipes/gwas-fine-mapping
-uv run --locked --script "$recipe/scripts/prepare.py" ukb-susie
-uv run --locked --script "$recipe/scripts/prepare.py" ukb-susie --verify
+for study in ukb-susie temperate-rice wheat; do
+  uv run --locked --script "$recipe/scripts/prepare.py" "$study"
+  uv run --locked --script "$recipe/scripts/prepare.py" "$study" --verify
+done
 ```
 
 Check the [per-study decisions](RIGHTS.md) before using the
-[repository publisher](../../docs/publishing.md). Only use the four files
+[repository publisher](../../docs/publishing.md). Only use the 27 files
 listed in `distribution.artifacts`. The two LDL modes share an output path,
 but only the direct manifest matches the release checksum. The publisher
 adds the rights notice and provenance. Serve the Data and model page and
@@ -91,7 +96,23 @@ its stylesheet with the viewer. Keep the credits accessible from the study.
 
 ## Study selection
 
-- **Rice** uses the High Density Rice Array. Match RDP1 and RDP2 grain length
+- **Temperate rice** uses the [field traits](https://zenodo.org/records/50803).
+  Match 107 accessions by exact ID and retain 9,896 complete common SNPs.
+  Compare seed length on chromosome 7 with width on chromosome 5.
+  Map RefSeq accession numbers to the 12 chromosomes using the GFF3 region rows.
+- **Bread wheat** uses six [pooled estimates](https://zenodo.org/records/6908338)
+  from Indian field trials. Match all 280 lines by ID. Keep 13,105 SNPs with
+  at least 90% called genotypes across 21 chromosomes. Replace missing calls
+  with the marker mean before PCA, regression and LD. Each SNP counts the
+  two alleles called at that subgenome locus. All 14,790 input SNP IDs matched
+  the chromosome and base in the [CerealsDB 35K v1 map](https://cerealsdb.grassroots.tools/CerealsDB/axiom_download.php).
+  The paper used v2.1 to look up candidate genes. Use v1.0 coordinates for
+  the supplied marker table.
+- Both studies retain SNPs with minor allele frequency of at least 5%.
+  Compute five PCs from all retained standardized markers. These marginal
+  scans illustrate the viewer and differ from the original study models.
+  Use the transcript with the largest total exon length for each gene.
+- **Rice diversity panels** use the High Density Rice Array. Match RDP1 and RDP2 grain length
   by unique accession after removing the IRGC prefix. Join ten RDP1 traits by
   NSFTV ID. Omit missing measurements per trait and exclude samples with more
   than 7% missing calls. Compute five PCs on every tenth retained marker,
@@ -123,7 +144,10 @@ its stylesheet with the viewer. Keep the credits accessible from the study.
 ## Files and checks
 
 Coordinates are zero-based, with exclusive ends. Packed studies store
-concatenated genome starts in little-endian uint32 `positions.bin`.
+zero-based genome offsets in little-endian `positions.bin`. Use uint32 up
+to 2³² bases and float64 for larger assemblies such as wheat.
+The new panels provide `countedAlleles`, one effect base per SNP in marker
+order. Only a cohort with `missing: "mean"` permits missing calls (code 3).
 `calls.bgz` is gzip-compressed, marker-major, low bits first, with one bit
 per Arabidopsis call and two elsewhere. `study.json` records sample indices,
 orthonormal axes, units, prior SD and trait filenames. Each trait file has

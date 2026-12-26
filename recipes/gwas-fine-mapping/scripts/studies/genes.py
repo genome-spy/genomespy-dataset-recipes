@@ -1,4 +1,4 @@
-"""Read Ensembl gene models and encode exon gaps and widths for GenomeSpy."""
+"""Read GFF3 gene models and encode exon gaps and widths for GenomeSpy."""
 
 import csv
 import gzip
@@ -12,6 +12,11 @@ from .files import DATA
 def annotations(panel: str) -> tuple:
     order, filename = {
         "rice": ([str(i) for i in range(1, 13)], "Oryza_sativa.IRGSP-1.0.60.gff3.gz"),
+        "temperate-rice": ([str(i) for i in range(1, 13)], "rice-refseq.gff.gz"),
+        "wheat": (
+            [str(i) + arm for i in range(1, 8) for arm in "ABD"],
+            "wheat-iwgsc.gff.gz",
+        ),
         "fly": (
             ["2L", "2R", "3L", "3R", "4", "X"],
             "Drosophila_melanogaster.BDGP6.46.113.gff3.gz",
@@ -28,6 +33,9 @@ def annotations(panel: str) -> tuple:
                 if r[0] == "39947" and r[3].startswith("OSNPB_"):
                     num = r[3].removeprefix("OSNPB_")
                     descriptions[f"Os{num[:2]}g{num[2:]}"] = r[8]
+    # RefSeq names chromosomes by accession. Read the mapping from region rows.
+    refseq = panel == "temperate-rice"
+    chromosomes = {}
     sizes = {}
     genes: dict[str, dict[str, Any]] = {}
     transcripts = defaultdict(list)
@@ -43,7 +51,22 @@ def annotations(panel: str) -> tuple:
                 sizes[c] = int(n)
             if line.startswith("#"):
                 continue
-            c, _, kind, left, right, _, strand, _, fields = line.rstrip().split("\t")
+            c, source, kind, left, right, _, strand, _, fields = line.rstrip().split(
+                "\t"
+            )
+            if refseq:
+                if kind == "region":
+                    region = dict(
+                        p.split("=", 1) for p in fields.split(";") if "=" in p
+                    )
+                    name = region.get("chromosome")
+                    if name in order:
+                        chromosomes[c] = name
+                        sizes[name] = sizes[c]
+                    continue
+                c = chromosomes.get(c, "")
+            if panel == "wheat" and source != "IWGSC":
+                continue
             if c not in order or (
                 kind not in kinds
                 and kind not in {"mRNA", "exon"}
@@ -55,7 +78,11 @@ def annotations(panel: str) -> tuple:
             if not 0 <= start < end <= sizes[c]:
                 raise ValueError(line)
             if kind in kinds:
-                locus = attr["gene_id"]
+                if refseq and attr.get("gene_biotype") != "protein_coding":
+                    continue
+                if panel == "wheat" and attr.get("logic_name") != "iwgsc_high_conf":
+                    continue
+                locus = attr["gene"] if refseq else attr["gene_id"]
                 label = unquote(attr.get("Name", ""))
                 description = descriptions.get(
                     locus, unquote(attr.get("description", ""))
@@ -63,6 +90,14 @@ def annotations(panel: str) -> tuple:
                 if arabidopsis:
                     label = label or locus
                     description = description.split(" [Source:")[0] or attr["biotype"]
+                if refseq or panel == "wheat":
+                    # Retain mapping facts and IDs only. Omit third-party prose.
+                    label = locus
+                    description = (
+                        "RefSeq protein-coding gene"
+                        if refseq
+                        else "IWGSC high-confidence gene"
+                    )
                 named = label and (not arabidopsis or label != locus)
                 genes[attr["ID"]] = dict(
                     chrom="chr" + c,
@@ -86,8 +121,8 @@ def annotations(panel: str) -> tuple:
         ids = [canonical[key]] if arabidopsis else transcripts[key]
         isoforms = [sorted(exons[t]) for t in ids]
         best = max(isoforms, key=lambda xs: sum(b - a for a, b in xs), default=[])
-        if arabidopsis and not best:
-            raise ValueError(f"No canonical exons for {key}")
+        if (arabidopsis or refseq or panel == "wheat") and not best:
+            raise ValueError(f"No exons for {key}")
         cursor = gene["start"]
         parts = []
         for a, b in best:

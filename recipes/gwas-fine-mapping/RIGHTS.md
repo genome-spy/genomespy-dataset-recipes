@@ -11,7 +11,9 @@ being eligible for public hosting.
 | Arabidopsis | Local only | Check derived trait results and Araport11 annotations. |
 | GEUVADIS ERAP2 | Local only | Review public distribution of donor-level dosages. |
 | MAGE | Local only | Check Omni reuse and donor-level data. |
-| Rice | Local only | Calls verified against GEO. Check mapping and reuse terms. |
+| Temperate rice | Eligible with conditions | CC0 study and a RefSeq mapping extract. |
+| Bread wheat | Eligible with conditions | CC0 study and IWGSC high-confidence gene models. |
+| Rice diversity panels | Local only | Calls verified against GEO. Check mapping and reuse terms. |
 | Fruit fly | Local only | DGRP redistribution remains unresolved. |
 
 ## Pan-UKB LDL
@@ -99,7 +101,43 @@ Keep donor identifiers, joins and individual expression out of public files.
 Assess identifiability and the basis for unrestricted downloads with the host.
 The reference credits above apply to both studies.
 
-## Rice
+## Temperate rice
+
+[Biscarini et al.](https://doi.org/10.1371/journal.pone.0155425) released the
+[genotypes and measurements](https://zenodo.org/records/50803) under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The release
+includes recoded calls for 107 exact matches, their genetic principal
+components and seven new scans.
+
+For `temperate-rice/genes.json.bgz`, credit NCBI and the US National Library
+of Medicine. The [NCBI policy](https://www.ncbi.nlm.nih.gov/About/disclaimer.html)
+permits distribution of molecular mapping data subject to third-party rights.
+We found no conflicting restriction for the gene identifiers, strand and
+gene and exon coordinates from [RefSeq on IRGSP-1.0](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001433935.1/).
+We selected one transcript per protein-coding gene and generated a type label.
+Omit reference sequence, literature and third-party description text.
+Keep the source and credit with the study. No endorsement is implied.
+
+## Bread wheat
+
+[Khan et al.](https://doi.org/10.3389/fgene.2022.982589) released the
+[genotypes and pooled trait estimates](https://zenodo.org/records/6908338)
+under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+The release includes recoded calls for 280 lines, their genetic principal
+components and six new scans.
+
+For `wheat/genes.json.bgz`, the [IWGSC release notice](https://www.wheatgenome.org/resources/sequences/all-iwgsc-data-related-to-iwgsc-refseq-v1.0-publicly-available-at-urgi)
+allows unrestricted use of the v1.0 data including the v1.1 gene annotation
+and requests acknowledgement. Credit the International Wheat Genome
+Sequencing Consortium and [its reference publication](https://doi.org/10.1126/science.aar7191).
+Credit Ensembl Plants release 60 as the provider. The
+[Ensembl terms](https://www.ensembl.org/info/about/legal/disclaimer.html)
+preserve third-party rights. We selected IWGSC high-confidence models only,
+using one transcript per gene, identifiers, strand and coordinates.
+No probe sequences, CerealsDB records, third-party descriptions or reference
+sequence are included.
+
+## Rice diversity panels
 
 The build uses the [Rice Diversity Project](https://ricediversity.org/data/)
 [HDRA panel](https://ricediversity.org/data/sets_hydra/), grain measurements,
@@ -136,7 +174,10 @@ and coordinate conversion.
 
 Eligible for GenomeSpy-managed hosting under the conditions above.
 
-Only the four Pan-UKB direct paths listed above and their release notices
-are eligible. All other study outputs and caches remain local.
+The release inventory covers the four direct Pan-UKB paths above and
+the named files under `temperate-rice/` and `wheat/`. For each cereal, serve
+`example.json`, `study.json`, `positions.bin`, `calls.bgz`, `genes.json.bgz`
+and the listed trait scans. Keep these notices and the per-study credits
+accessible. Other study data and caches remain local.
 
 Reviewed: 2026-12-26
