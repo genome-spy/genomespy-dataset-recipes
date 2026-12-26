@@ -14,6 +14,18 @@ import pysam  # type: ignore[import-not-found]
 from .files import DATA
 
 
+def check_phase3(samples: list[str]) -> None:
+    """Only accept matched donors from the public 2,504-sample release."""
+    with (DATA / "phase3.tsv").open(encoding="utf-8") as source:
+        panel = {r["sample"] for r in csv.DictReader(source, delimiter="\t")}
+    if (
+        len(panel) != 2504
+        or len(set(samples)) != len(samples)
+        or not panel.issuperset(samples)
+    ):
+        raise ValueError("Expected distinct public Phase 3 samples")
+
+
 def refseq(path: Path) -> list[dict[str, Any]]:
     # Distinct human publications per Gene ID. Read one group at a time.
     scores = {}

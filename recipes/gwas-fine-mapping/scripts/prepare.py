@@ -149,6 +149,8 @@ def main() -> None:
         groups = {name}
         if name in {"arabidopsis", "arabidopsis-rainfall"}:
             groups.add("1001-genomes")
+        if name in {"geuvadis", "mage"}:
+            groups.add("phase3")
         if name in HUMAN and not genes:
             groups.add("human")
         if name == "ukb-susie" and args.zarr:

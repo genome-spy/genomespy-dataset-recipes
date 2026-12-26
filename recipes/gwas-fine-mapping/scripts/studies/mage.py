@@ -11,6 +11,7 @@ from typing import Any
 import numpy as np  # type: ignore[import-not-found]
 
 from .files import DATA, encode
+from .human import check_phase3
 from .regression import pack, regress, write_scan
 
 TRAITS = {
@@ -95,6 +96,7 @@ def prepare(out: Path, genes: list[dict[str, Any]]) -> None:
                 break
         ids = line.decode().split()[9:]
         take, axes, traits = phenotypes(ids)
+        check_phase3([ids[i] for i in take])
         n = len(take)
         calls = np.empty((613015, n), dtype="u1")
         for line in vcf:

@@ -12,7 +12,7 @@ import pyarrow as pa  # type: ignore[import-not-found]
 import pysam  # type: ignore[import-not-found]
 
 from .files import DATA, encode
-from .human import index_tracks, overlaps, overview
+from .human import check_phase3, index_tracks, overlaps, overview
 from .regression import effects, regress
 
 LEVELS = (128, 512, 2048, 8192, 32768, 131072, 524288)
@@ -186,6 +186,7 @@ def prepare(out: Path, genes: list[dict[str, Any]]) -> dict[str, Any]:
     panel = out.parent / "1000G_EUR_Phase3_plink"
     samples = participants(panel / "1000G.EUR.QC.1")
     ix, y = phenotype(samples)
+    check_phase3([samples[i] for i in ix])
     fields = {
         "all": "calls\tt\talleles\tgenes\tchange",
         "extra": "score\todd\tgenes\tchange",
