@@ -1,0 +1,35 @@
+{
+  "title": "Fruit fly · DGRP",
+  "description": "Starvation resistance, cold recovery and startle response in female and male flies.",
+  "assembly": "BDGP6.46",
+  "panel": "Drosophila Genetic Reference Panel",
+  "adjustment": "Five genetic principal components, five inversions and Wolbachia status",
+  "initial": "chillcoma.male",
+  "labels": {
+    "starvation.female": "Starvation resistance · Female",
+    "starvation.male": "Starvation resistance · Male",
+    "chillcoma.female": "Chill coma recovery · Female",
+    "chillcoma.male": "Chill coma recovery · Male",
+    "startle.female": "Startle response · Female",
+    "startle.male": "Startle response · Male"
+  },
+  "notes": {
+    "starvation.female": "Mean survival time without food.",
+    "starvation.male": "Mean survival time without food.",
+    "chillcoma.female": "Time to stand up after cold exposure.",
+    "chillcoma.male": "Time to stand up after cold exposure.",
+    "startle.female": "Time spent moving after a disturbance.",
+    "startle.male": "Time spent moving after a disturbance."
+  },
+  "scope": "genome",
+  "kind": "packed",
+  "inSample": true,
+  "about": "fly",
+  "order": 1.2,
+  "maxBin": 262144,
+  "plot": {
+    "maxScore": 8,
+    "ticks": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    "pointSize": [3000000, 2, 32]
+  }
+}

@@ -1,0 +1,99 @@
+"""Read Ensembl gene models and encode exon gaps and widths for GenomeSpy."""
+
+import csv
+import gzip
+from collections import defaultdict
+from typing import Any
+from urllib.parse import unquote
+
+from .files import DATA
+
+
+def annotations(panel: str) -> tuple:
+    order, filename = {
+        "rice": ([str(i) for i in range(1, 13)], "Oryza_sativa.IRGSP-1.0.60.gff3.gz"),
+        "fly": (
+            ["2L", "2R", "3L", "3R", "4", "X"],
+            "Drosophila_melanogaster.BDGP6.46.113.gff3.gz",
+        ),
+        "arabidopsis": (list("12345"), "TAIR10.62.gff3.gz"),
+    }[panel]
+    arabidopsis = panel == "arabidopsis"
+    descriptions = {}
+    if panel == "rice":
+        with gzip.open(
+            DATA / "Oryza_sativa.gene_info.gz", "rt", encoding="utf-8"
+        ) as stream:
+            for r in csv.reader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
+                if r[0] == "39947" and r[3].startswith("OSNPB_"):
+                    num = r[3].removeprefix("OSNPB_")
+                    descriptions[f"Os{num[:2]}g{num[2:]}"] = r[8]
+    sizes = {}
+    genes: dict[str, dict[str, Any]] = {}
+    transcripts = defaultdict(list)
+    exons = defaultdict(list)
+    canonical = {}
+    kinds = {"gene"}
+    if arabidopsis:
+        kinds |= {"ncRNA_gene", "pseudogene", "transposable_element_gene"}
+    with gzip.open(DATA / filename, "rt", encoding="utf-8") as stream:
+        for line in stream:
+            if line.startswith("##sequence-region"):
+                _, c, _, n = line.split()
+                sizes[c] = int(n)
+            if line.startswith("#"):
+                continue
+            c, _, kind, left, right, _, strand, _, fields = line.rstrip().split("\t")
+            if c not in order or (
+                kind not in kinds
+                and kind not in {"mRNA", "exon"}
+                and not (arabidopsis and "tag=Ensembl_canonical" in fields)
+            ):
+                continue
+            attr = dict(p.split("=", 1) for p in fields.split(";") if "=" in p)
+            start, end = int(left) - 1, int(right)
+            if not 0 <= start < end <= sizes[c]:
+                raise ValueError(line)
+            if kind in kinds:
+                locus = attr["gene_id"]
+                label = unquote(attr.get("Name", ""))
+                description = descriptions.get(
+                    locus, unquote(attr.get("description", ""))
+                )
+                if arabidopsis:
+                    label = label or locus
+                    description = description.split(" [Source:")[0] or attr["biotype"]
+                named = label and (not arabidopsis or label != locus)
+                genes[attr["ID"]] = dict(
+                    chrom="chr" + c,
+                    start=start,
+                    length=end - start,
+                    symbol=label,
+                    locus=locus,
+                    strand=strand,
+                    score=end - start + (100000 if named else 0),
+                    description=description,
+                )
+            elif arabidopsis and "tag=Ensembl_canonical" in fields:
+                canonical[attr["Parent"]] = attr["ID"]
+            elif kind == "mRNA":
+                transcripts[attr["Parent"]].append(attr["ID"])
+            else:
+                for parent in attr["Parent"].split(","):
+                    exons[parent].append((start, end))
+    # Use one transcript per gene. Encode the gap then width of each exon.
+    for key, gene in genes.items():
+        ids = [canonical[key]] if arabidopsis else transcripts[key]
+        isoforms = [sorted(exons[t]) for t in ids]
+        best = max(isoforms, key=lambda xs: sum(b - a for a, b in xs), default=[])
+        if arabidopsis and not best:
+            raise ValueError(f"No canonical exons for {key}")
+        cursor = gene["start"]
+        parts = []
+        for a, b in best:
+            if a < cursor or b > gene["start"] + gene["length"]:
+                raise ValueError(key)
+            parts.extend([a - cursor, b - a])
+            cursor = b
+        gene["exons"] = ",".join(map(str, parts))
+    return {k: sizes[k] for k in order}, list(genes.values())

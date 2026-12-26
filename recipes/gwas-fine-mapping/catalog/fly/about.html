@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Data and model · Fruit fly · DGRP</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../about.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">GWAS <em>Viewer</em></a>
+      <h1>Fruit fly · DGRP</h1>
+    </header>
+    <main class="study-notes">
+      <h2>Data and model</h2>
+      <p>
+        The
+        <a href="https://quantgenet.msu.edu/dgrp/downloads.html"
+          >Drosophila Genetic Reference Panel</a
+        >
+        measures how long flies survive without food, how quickly they stand
+        after cold exposure and how long they move after a disturbance. Choose a
+        female or male line mean for each trait. Sample counts refer to lines,
+        not individual flies.
+      </p>
+      <p>
+        We tested 139,316 common SNPs across 2L, 2R, 3L, 3R, 4 and X in 152–173
+        lines per scan. Each test adjusts for five genetic principal components,
+        five common inversions and Wolbachia infection. Gene models and
+        descriptions come from Ensembl on BDGP6.46.
+      </p>
+      <p>
+        This reanalysis of
+        <a href="https://doi.org/10.1038/nature10811">Mackay et al. traits</a>
+        uses a subset of lines and markers. Small sample sizes limit precision.
+        The viewer treats chromosome arms as separate regions.
+      </p>
+      <p>
+        We retained SNPs with complete genotypes and a minor allele frequency of
+        at least 5% in every scan. The signed statistic counts the first allele
+        in the PLINK BIM file. The heatmap shows squared correlations after
+        adjustment.
+      </p>
+      <p>
+        Shift and drag within a chromosome to compare methods. SuSiE-RSS uses
+        signed LD. Wakefield ABF uses the effect and standard error under a
+        single-signal model. The triangle shows r².
+      </p>
+    </main>
+  </body>
+</html>

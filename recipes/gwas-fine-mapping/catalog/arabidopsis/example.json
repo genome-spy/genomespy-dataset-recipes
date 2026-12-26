@@ -1,0 +1,45 @@
+{
+  "title": "Arabidopsis · 1001 Genomes",
+  "description": "Flowering, plant shape and fitness · 11 traits across 1,667,097 variants.",
+  "assembly": "TAIR10",
+  "adjustment": "Five genetic relatedness axes",
+  "initial": "FT10",
+  "labels": {
+    "FT10": "Flowering at 10 °C",
+    "FT16": "Flowering at 16 °C",
+    "RL": "Rosette leaf count",
+    "CL": "Stem leaf count",
+    "RBN": "Rosette branch count",
+    "Diameter": "Rosette diameter",
+    "Length": "Flowering stem length",
+    "rFitness mhi": "Madrid · high rainfall",
+    "rFitness mli": "Madrid · low rainfall",
+    "rFitness thi": "Tübingen · high rainfall",
+    "rFitness tli": "Tübingen · low rainfall"
+  },
+  "notes": {
+    "FT10": "Days to first open flower at 10 °C.",
+    "FT16": "Days to first open flower at 16 °C.",
+    "RL": "Number of leaves in the rosette at the base of the plant.",
+    "CL": "Number of cauline leaves growing along the flowering stem.",
+    "RBN": "Number of branches emerging from the rosette.",
+    "Diameter": "Diameter of the rosette measured after flowering.",
+    "Length": "Length of the main flowering stem.",
+    "rFitness mhi": "Relative lifetime offspring production at low planting density. Plants that died count as zero.",
+    "rFitness mli": "Relative lifetime offspring production at low planting density. Plants that died count as zero.",
+    "rFitness thi": "Relative lifetime offspring production at low planting density. Plants that died count as zero.",
+    "rFitness tli": "Relative lifetime offspring production at low planting density. Plants that died count as zero."
+  },
+  "panel": "1001 Genomes",
+  "kind": "packed",
+  "inSample": true,
+  "about": "arabidopsis",
+  "maxBin": 262144,
+  "plot": {
+    "maxScore": 40,
+    "ticks": [0, 1, 2, 4, 6, 10, 15, 25, 40],
+    "pointSize": [3000000, 2, 32]
+  },
+  "scope": "genome",
+  "order": 1
+}
