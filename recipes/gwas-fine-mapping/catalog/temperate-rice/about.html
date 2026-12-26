@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Data and model · Temperate rice · Plant and grain traits</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../about.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">GWAS <em>Viewer</em></a>
+      <h1>Temperate rice · Plant and grain traits</h1>
+    </header>
+    <main class="study-notes">
+      <h2>Data and model</h2>
+      <p>
+        Compare seed length on chromosome 7 with seed width on chromosome 5.
+        The <a href="https://doi.org/10.1371/journal.pone.0155425">rice study</a>
+        measured seven traits in the field. We kept the 107 accessions with
+        matching IDs and 9,896 common SNPs with complete calls.
+      </p>
+      <p>
+        <a href="https://zenodo.org/records/50803">Genotypes and traits</a>
+        are available under CC0. We count the alphabetically first observed base.
+        Gene positions and exons come from
+        <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_001433935.1/">NCBI RefSeq</a>
+        on IRGSP-1.0. Credit NCBI and the US National Library of Medicine.
+      </p>
+      <p>
+        We refit each trait by linear regression with five genetic principal
+        components. LD uses the same samples and adjustment. These exploratory
+        results can differ from the published analysis.
+      </p>
+    </main>
+  </body>
+</html>

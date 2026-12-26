@@ -1,0 +1,1248 @@
+{
+  "schemaVersion": 2,
+  "recipeId": "gwas-fine-mapping",
+  "releaseId": "v8",
+  "sources": [
+    {
+      "panel": "rice",
+      "url": "https://ricediversity.org/data/sets_hydra/HDRA-G6-4-RDP1-RDP2-NIAS-sativa-only.bed",
+      "sha256": "af64e1fd7c8a4c4655b26a96b1f54f240887132d139d6a93858c9a0ef8eea1b8",
+      "fileSizeBytes": 274400003
+    },
+    {
+      "panel": "rice",
+      "url": "https://ricediversity.org/data/sets_hydra/HDRA-G6-4-RDP1-RDP2-NIAS-sativa-only.bim",
+      "sha256": "344f8f3ac08782a902580fff88783d6dc5b3e212fbb61a73bb0a951efb49d314",
+      "fileSizeBytes": 22910262
+    },
+    {
+      "panel": "rice",
+      "url": "https://ricediversity.org/data/sets_hydra/HDRA-G6-4-RDP1-RDP2-NIAS-sativa-only.fam",
+      "sha256": "6ef9c8ecee78636e61ba6d74d74f8ee3e543c2eabd6ceee61a8df18ef4e178d9",
+      "fileSizeBytes": 48608
+    },
+    {
+      "panel": "rice",
+      "url": "https://ricediversity.org/data/sets_hydra/HDRA-G6-4-RDP1-RDP2-NIAS-sativa-only.sample_map.rev1.tsv",
+      "sha256": "5e83fe6c832d33d007aaa6bd80aeacd6d113393f89babf8bee4fdc69db5e0853",
+      "fileSizeBytes": 140765
+    },
+    {
+      "panel": "rice",
+      "url": "https://ricediversity.org/data/sets_hydra/phenoAvLen_G6_4_RDP12_ALL.txt.gz",
+      "sha256": "81410c796dbf4b09f2ca93114cdaaefc8a0dce4921460dda4a10d655e55fa321",
+      "fileSizeBytes": 7634
+    },
+    {
+      "panel": "rice",
+      "url": "https://ricediversity.org/data/sets/44kgwas/RiceDiversity_44K_Phenotypes_34traits_PLINK.txt",
+      "sha256": "88120f7eb1741c3043832c160e5b112842aced68ae4383b26496d7846ce9eea8",
+      "fileSizeBytes": 116928
+    },
+    {
+      "panel": "rice",
+      "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-60/gff3/oryza_sativa/Oryza_sativa.IRGSP-1.0.60.gff3.gz",
+      "sha256": "ed88fcc4fd7b34293fe676d508666d3febfb02e62cf93ee979d96103d1d19f05",
+      "fileSizeBytes": 7299962
+    },
+    {
+      "panel": "rice",
+      "url": "https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Plants/Oryza_sativa.gene_info.gz",
+      "sha256": "507e5c2c7dd90d7974c8b4b1a708d54276445d27c2db7a2af4071bad9cc5a15f",
+      "fileSizeBytes": 1277190,
+      "snapshotDate": "2026-12-26"
+    },
+    {
+      "panel": "fly",
+      "url": "https://quantgenet.msu.edu/dgrp/data/dgrp2.biallelic.common.bed",
+      "sha256": "c7214b1a872c14badd12c56c2ee5a78ce349aaf241b49facea8ff833d0ad2cf6",
+      "fileSizeBytes": 116846447
+    },
+    {
+      "panel": "fly",
+      "url": "https://quantgenet.msu.edu/dgrp/data/dgrp2.biallelic.common.bim",
+      "sha256": "06fd67f3d06161b07ca9e7ec316f479611dfef9145620da82c01e67d347048be",
+      "fileSizeBytes": 67985258
+    },
+    {
+      "panel": "fly",
+      "url": "https://quantgenet.msu.edu/dgrp/data/dgrp2.biallelic.common.fam",
+      "sha256": "9b21390af9c66830e03561ccafbdd4f3d6729f94230fd5ad79d60a6d812aae39",
+      "fileSizeBytes": 5491
+    },
+    {
+      "panel": "fly",
+      "url": "https://quantgenet.msu.edu/dgrp/data/dgrp2.r6.adjustData.RData",
+      "sha256": "18a0541c2413782251f76b4dc2db7bd0e139cdd903ab0efa602c4ebed2d20c9c",
+      "fileSizeBytes": 30630
+    },
+    {
+      "panel": "fly",
+      "url": "https://quantgenet.msu.edu/dgrp/data/chillcoma.female.csv",
+      "sha256": "044863d0d4b66dc68bfe1514274c9cc4374aef23a2e7abf88f5ac46bdfebb307",
+      "fileSizeBytes": 4231
+    },
+    {
+      "panel": "fly",
+      "url": "https://quantgenet.msu.edu/dgrp/data/chillcoma.male.csv",
+      "sha256": "396ac9a84751ce487aad69a38f34cce740a762dea340b5adc372c37bd45b101e",
+      "fileSizeBytes": 4263
+    },
+    {
+      "panel": "fly",
+      "url": "https://quantgenet.msu.edu/dgrp/data/startle.female.csv",
+      "sha256": "b37b9c776ab265f1b0088d3fbb09cb88ac4cf1acb361d8cd92caf617d8d3fc2c",
+      "fileSizeBytes": 3199
+    },
+    {
+      "panel": "fly",
+      "url": "https://quantgenet.msu.edu/dgrp/data/startle.male.csv",
+      "sha256": "0ffa6062d24d7ffd8c3b88c81ffb4969110dd5ecc0d8eb4ed27af0b3dd1d8bb8",
+      "fileSizeBytes": 3287
+    },
+    {
+      "panel": "fly",
+      "url": "https://quantgenet.msu.edu/dgrp/data/starvation.female.csv",
+      "sha256": "2bf48a96c5cdc8f77aa56133c26a62ea15405a5300be0c0a6223a9eb642823d7",
+      "fileSizeBytes": 3956
+    },
+    {
+      "panel": "fly",
+      "url": "https://quantgenet.msu.edu/dgrp/data/starvation.male.csv",
+      "sha256": "305b593198ecc9b93a5712324ebf3f460edfc850ddcc909b6597544593519c3c",
+      "fileSizeBytes": 3975
+    },
+    {
+      "panel": "fly",
+      "url": "https://ftp.ensembl.org/pub/release-113/gff3/drosophila_melanogaster/Drosophila_melanogaster.BDGP6.46.113.gff3.gz",
+      "sha256": "f1b3b6a92b749cdb097ce89b83478692a8db27a50ac50a3ba236363c7ebb3c4e",
+      "fileSizeBytes": 5814950
+    },
+    {
+      "panel": "1001-genomes",
+      "file": "1001_SNP_MATRIX.tar.gz",
+      "url": "https://1001genomes.org/data/GMI-MPI/releases/v3.1/SNP_matrix_imputed_hdf5/1001_SNP_MATRIX.tar.gz",
+      "sha256": "015fec67d8de2048f8a46d7f3abac848ecb1e002340cbdc98eccaae5fc69ca0a",
+      "fileSizeBytes": 332060175
+    },
+    {
+      "panel": "arabidopsis",
+      "file": "261.csv",
+      "url": "https://arapheno.1001genomes.org/rest/phenotype/261/values.csv",
+      "sha256": "e2b4203dd57973e5bb05a42acbe88ed2ece6fa778a8cba7770640ed43527eddf",
+      "fileSizeBytes": 65533
+    },
+    {
+      "panel": "arabidopsis",
+      "file": "262.csv",
+      "url": "https://arapheno.1001genomes.org/rest/phenotype/262/values.csv",
+      "sha256": "472d330c9466094306e327a6227bb29823731fbdf3e1674353088dec69343eba",
+      "fileSizeBytes": 64015
+    },
+    {
+      "panel": "arabidopsis",
+      "file": "704.csv",
+      "url": "https://arapheno.1001genomes.org/rest/phenotype/704/values.csv",
+      "sha256": "e77244b5fbc5fbf09c099785bf5f7e91e34d2925234f167713d77d509b365910",
+      "fileSizeBytes": 48067
+    },
+    {
+      "panel": "arabidopsis",
+      "file": "705.csv",
+      "url": "https://arapheno.1001genomes.org/rest/phenotype/705/values.csv",
+      "sha256": "55dc352539a761581443914332f648fd0522eb077940cf85b2f1eca4820555b7",
+      "fileSizeBytes": 50894
+    },
+    {
+      "panel": "arabidopsis",
+      "file": "706.csv",
+      "url": "https://arapheno.1001genomes.org/rest/phenotype/706/values.csv",
+      "sha256": "b5935257ea0d823c300b652437a8430e4a1b77b51fcf00e275a141d0a6090d1a",
+      "fileSizeBytes": 38578
+    },
+    {
+      "panel": "arabidopsis",
+      "file": "707.csv",
+      "url": "https://arapheno.1001genomes.org/rest/phenotype/707/values.csv",
+      "sha256": "b08eb94b4501428fbbdf0057024b317a42d1a69b98ac719d696dbcebd9859778",
+      "fileSizeBytes": 40959
+    },
+    {
+      "panel": "arabidopsis",
+      "file": "700.csv",
+      "url": "https://arapheno.1001genomes.org/rest/phenotype/700/values.csv",
+      "sha256": "73c9592a6fede3c8e141249f1473655c70068749f200012e468a37aee6dc06de",
+      "fileSizeBytes": 41544
+    },
+    {
+      "panel": "arabidopsis",
+      "file": "518.csv",
+      "url": "https://arapheno.1001genomes.org/rest/phenotype/518/values.csv",
+      "sha256": "d15c544845395c964ae1e17fc7759ddd69e041d7cd1ede3c1dbdd2a15fb48765",
+      "fileSizeBytes": 36564
+    },
+    {
+      "panel": "arabidopsis",
+      "file": "520.csv",
+      "url": "https://arapheno.1001genomes.org/rest/phenotype/520/values.csv",
+      "sha256": "56091882f37789da2a3165b15af555d62f59a5e258e08af4edd4dd532d57bbf3",
+      "fileSizeBytes": 35886
+    },
+    {
+      "panel": "arabidopsis",
+      "file": "522.csv",
+      "url": "https://arapheno.1001genomes.org/rest/phenotype/522/values.csv",
+      "sha256": "519210b0e9b7b1b390bd97f5a20b5444412a40dbc5da3a93d72b31ae8f60ff11",
+      "fileSizeBytes": 36591
+    },
+    {
+      "panel": "arabidopsis",
+      "file": "524.csv",
+      "url": "https://arapheno.1001genomes.org/rest/phenotype/524/values.csv",
+      "sha256": "97a61072b53a4945327fcd933e8ffe9baf3f0be028d251ce98ba5d8c7139fbee",
+      "fileSizeBytes": 36479
+    },
+    {
+      "panel": "arabidopsis",
+      "file": "TAIR10.62.gff3.gz",
+      "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-62/gff3/arabidopsis_thaliana/Arabidopsis_thaliana.TAIR10.62.gff3.gz",
+      "sha256": "9f2701d7151b4467941b5dae4171b8955ea4260c4d78f41be4fb3ff44782d2fd",
+      "fileSizeBytes": 9562974
+    },
+    {
+      "panel": "phase3",
+      "file": "phase3.tsv",
+      "url": "https://1000genomes.s3.amazonaws.com/release/20130502/integrated_call_samples_v3.20130502.ALL.panel",
+      "sha256": "b4023dc6ee2d62ee89c8d4d347db4d348e65518d66d346574cdae7a4bbd76858",
+      "fileSizeBytes": 55156
+    },
+    {
+      "panel": "mage",
+      "file": "expression.range",
+      "url": "https://zenodo.org/records/10535719/files/MAGE.v1.0.data.zip",
+      "sha256": "f12d54ac3dd9da14263942faf87f07f1c4e1ca0326bdb9e7f7d036193756786c",
+      "range": [
+        5577063925,
+        5625878055
+      ],
+      "fileSizeBytes": 48814131
+    },
+    {
+      "panel": "mage",
+      "file": "omni.vcf.gz",
+      "url": "https://1000genomes.s3.amazonaws.com/release/20130502/supporting/hd_genotype_chip/ALL.chip.omni_broad_sanger_combined.20140818.snps.genotypes.vcf.gz",
+      "sha256": "24060fab7520163138abac339e183aacdb3a530d9d16aecd2f017533c1026e5b",
+      "fileSizeBytes": 1331157654
+    },
+    {
+      "panel": "geuvadis",
+      "file": "expression.txt.gz",
+      "url": "https://zenodo.org/records/15596289/files/GD462.GeneQuantRPKM.50FN.samplename.resk10.txt.gz",
+      "sha256": "6516de0924d2e2a13a46cbd0b35510acf6e90c3c7d53d22c4243730ede59353a",
+      "fileSizeBytes": 90812592
+    },
+    {
+      "panel": "geuvadis",
+      "file": "hg19.2bit",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.2bit",
+      "sha256": "797bdb4391cbe23bd30268d41d0d86676fd7b36b7f8e76797b1882d585766fa3",
+      "fileSizeBytes": 816241703
+    },
+    {
+      "panel": "geuvadis",
+      "file": "panel.tgz",
+      "url": "https://zenodo.org/records/7768714/files/1000G_Phase3_plinkfiles.tgz",
+      "sha256": "18383e998035521270d158b0aa4e546d269fc938f6e8490ff6916b644330f5df",
+      "fileSizeBytes": 288277344
+    },
+    {
+      "panel": "ukb-susie",
+      "file": "biomarkers-30780-both_sexes-irnt.tsv.bgz",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/sumstats_flat_files/biomarkers-30780-both_sexes-irnt.tsv.bgz",
+      "sha256": "4ef3a62b6622e160b6a7cd55c2d0c80369557eabce9b7f9bbe23b20140997002",
+      "fileSizeBytes": 2287194146
+    },
+    {
+      "panel": "human",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/ncbiRefSeq.txt.gz",
+      "sha256": "25d7be987073d8ecadb042da87837bfc469e432ec044353a5f28c8e9fa893238",
+      "fileSizeBytes": 4607905
+    },
+    {
+      "panel": "zarr",
+      "file": "rows.json.gz",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/metadata.json.gz",
+      "sha256": "c1161a5108c17e16f290ced08ee66965ca3fb12b3a56eb60ee29c8e8b00991ef",
+      "fileSizeBytes": 802772
+    },
+    {
+      "panel": "zarr",
+      "file": "table.json.gz",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/metadata.json.gz",
+      "sha256": "88c621ff02f44fa1c2142d8c98d0870be7db0450246f57ffcc16304dde504181",
+      "fileSizeBytes": 34294
+    },
+    {
+      "panel": "zarr",
+      "file": "matrix.json",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.bm/metadata.json",
+      "sha256": "80090e3ffe90add91d5f917d3cbd25b80ff125e6f76c973b8cce004b4e718d2d",
+      "fileSizeBytes": 8793923
+    },
+    {
+      "panel": "zarr",
+      "file": "row357",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/parts/part-00357-38-357-0-554d58f8-d8f3-45da-6e6f-cef3c97ab16f",
+      "sha256": "fc4d0f04f875dc8f678e514280db676cb8ab05b5d50dd43d387ade06009942ee",
+      "fileSizeBytes": 35030
+    },
+    {
+      "panel": "zarr",
+      "file": "row358",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/parts/part-00358-38-358-0-40ecf4b8-6de0-dc18-901e-c4872e0fc825",
+      "sha256": "639078dd9b1bfda4c2984e9510c0beaacf50364817c6831bfea5d0b18d4a2389",
+      "fileSizeBytes": 34272
+    },
+    {
+      "panel": "zarr",
+      "file": "row359",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/parts/part-00359-38-359-0-b3987474-69a4-e98d-2670-17e538da0fb0",
+      "sha256": "9c44f04a64a290133974a18c959bcb5e5ff2f0deb8dd2f409681f0c814d2fdae",
+      "fileSizeBytes": 38257
+    },
+    {
+      "panel": "zarr",
+      "file": "row360",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/parts/part-00360-38-360-0-3931f6a0-0a23-929d-0fd9-72379ae31318",
+      "sha256": "3991b3c2177f07429246d6ae63f06efe8ec29c2aacb13e04cd672e032527159f",
+      "fileSizeBytes": 34916
+    },
+    {
+      "panel": "zarr",
+      "file": "row361",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/parts/part-00361-38-361-0-ebe96786-0caf-55e4-9990-e64eb1ef1816",
+      "sha256": "94c3b161cd839e3c230196dcb1bd60c4e2f5b28ab00b9ff8ac94d14f285ed674",
+      "fileSizeBytes": 32137
+    },
+    {
+      "panel": "zarr",
+      "file": "row362",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/parts/part-00362-38-362-0-d408f062-feb9-91c2-52a6-b2a14157f1c0",
+      "sha256": "8cfd792d51b32f0dedf338b337415f1d2481297a6e9cbe54c1fa7ffbf063ca41",
+      "fileSizeBytes": 34546
+    },
+    {
+      "panel": "zarr",
+      "file": "row363",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/parts/part-00363-38-363-0-816c6bfe-88b9-15ca-f7f2-c31799ab4aa5",
+      "sha256": "ebd6735307d8d52dd09cde1286193bb27d016b360fc6c23472216b56eb4ad59b",
+      "fileSizeBytes": 34830
+    },
+    {
+      "panel": "zarr",
+      "file": "row364",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/parts/part-00364-38-364-0-86fa345d-6db8-55df-4e23-75737bf29792",
+      "sha256": "8db2ada605a8d9518330b800abe92454088ac449ea769f1a2c31c05b337cdaec",
+      "fileSizeBytes": 34690
+    },
+    {
+      "panel": "zarr",
+      "file": "row706",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/parts/part-00706-38-706-0-69d564d0-76c4-93d4-b6f4-404be6bac450",
+      "sha256": "4132951fe351f5b6d8a241dac6be58b16c30ec4d72d105f7f070c6248fa5ddba",
+      "fileSizeBytes": 33457
+    },
+    {
+      "panel": "zarr",
+      "file": "row707",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/parts/part-00707-38-707-0-4355e7a4-9e88-b630-ae2a-d0aed1289651",
+      "sha256": "5f0675951a6202bb21da8c1fbe5833f064627cc4f149abc4708a0b8d685850c6",
+      "fileSizeBytes": 28557
+    },
+    {
+      "panel": "zarr",
+      "file": "row708",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/parts/part-00708-38-708-0-bc02fcea-4bf3-db07-5cfa-ed86d3848517",
+      "sha256": "9b137dec9cd18d7e406e7d52e15d894ad5f63455539d195e2f132d78ef3c9ec2",
+      "fileSizeBytes": 28922
+    },
+    {
+      "panel": "zarr",
+      "file": "row17143",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/parts/part-17143-38-17143-0-d9c2fe8b-3e47-922d-d410-34038480b2b1",
+      "sha256": "d7bc8720dbacf1018b5c9b926dfe71af23cae58797ec9be59547c85cbc15a1c2",
+      "fileSizeBytes": 24357
+    },
+    {
+      "panel": "zarr",
+      "file": "row17144",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/parts/part-17144-38-17144-0-a0f412a6-78b5-6d59-c983-889bda4caba9",
+      "sha256": "c3ef9be928bf20f90c4cff1628ad65494b0b7dad69b67030135fc4cede31ce0f",
+      "fileSizeBytes": 22443
+    },
+    {
+      "panel": "zarr",
+      "file": "row17145",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.variant.ht/rows/parts/part-17145-38-17145-0-925c3639-cedb-a698-0a72-00f2ed745aed",
+      "sha256": "ffa4f384fe0c390608b09327ff469123c6b8521acfda70d219dcb2ca91f2ef50",
+      "fileSizeBytes": 23264
+    },
+    {
+      "panel": "zarr",
+      "file": "block103-103",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.bm/parts/part-001924-44-1924-1-92ceaeec-5625-ec5b-9c7e-a00307b812e0",
+      "sha256": "253b10c72cd69b9a0a8e8ba2549e30d273674c0568f434eb78e4bb8b5772bfe6",
+      "fileSizeBytes": 67682394
+    },
+    {
+      "panel": "zarr",
+      "file": "block103-104",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.bm/parts/part-001942-44-1942-0-a18829e6-52b1-0866-f1c9-b6c92d508b88",
+      "sha256": "abcb32c5826bdc5bc123104c5c43aed2b41af7e64460effc8e321ed7b96a119c",
+      "fileSizeBytes": 134507746
+    },
+    {
+      "panel": "zarr",
+      "file": "block103-105",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.bm/parts/part-001961-44-1961-0-1a27cb93-d17a-2fbf-eef5-a18bd347cc30",
+      "sha256": "0626c99affe8d84b40f00d2be59b07072409e895f785e67e425d6d9dc73a902b",
+      "fileSizeBytes": 134631877
+    },
+    {
+      "panel": "zarr",
+      "file": "block104-104",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.bm/parts/part-001943-44-1943-0-37590a8d-a810-9f67-6534-46dd5657fe3a",
+      "sha256": "c6ec0fff7bebb54d7f08fdde02adf15d1ac6327c22795b8d59613cc20435e534",
+      "fileSizeBytes": 67695080
+    },
+    {
+      "panel": "zarr",
+      "file": "block104-105",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.bm/parts/part-001962-44-1962-0-0b4faa21-0201-a0f6-b7c4-1bf2eab703cb",
+      "sha256": "1ffdc5b025c3d6cb9065779787ecbaada5d15b386ae6a5368651fb73d5545b5f",
+      "fileSizeBytes": 134632315
+    },
+    {
+      "panel": "zarr",
+      "file": "block105-105",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.bm/parts/part-001963-44-1963-0-c1d85c81-04e4-59aa-0fa9-27764aab776f",
+      "sha256": "95aeced49ad37a55b7b405be4979e115f35acbe38c6fe8e438da97e704c016f9",
+      "fileSizeBytes": 67690145
+    },
+    {
+      "panel": "zarr",
+      "file": "block213-213",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.bm/parts/part-004260-44-4260-0-0b0ec4d9-5dd7-8d52-e4c9-f43434490b10",
+      "sha256": "521edb8a3189cb7337286e26ad3cf124ebf84035742e2afafad5de1cdb82ee81",
+      "fileSizeBytes": 67259305
+    },
+    {
+      "panel": "zarr",
+      "file": "block5356-5356",
+      "url": "https://pan-ukb-us-east-1.s3.amazonaws.com/ld_release/UKBB.EUR.ldadj.bm/parts/part-115499-44-115499-0-03a4ca2a-12e2-b4e1-a05c-3f31f96b5e9b",
+      "sha256": "f4ffee60eaa4e141f245e11f84a9a72d6c0ede0cb7a798e1500ad4ac794d2594",
+      "fileSizeBytes": 67694059
+    },
+    {
+      "panel": "human",
+      "file": "ncbiRefSeqLink.txt.gz",
+      "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg19/database/ncbiRefSeqLink.txt.gz",
+      "sha256": "d92371fb330b004278bfed5c2a6d9c6d904b574037f4adfb3849d925d08f7db2",
+      "fileSizeBytes": 9794309
+    },
+    {
+      "panel": "human",
+      "file": "gene2pubmed.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/gene/DATA/gene2pubmed.gz",
+      "sha256": "32d493061bea5efe8ddd58f65ae2132a516f598814786e7d57b0d8a95fae1dac",
+      "fileSizeBytes": 295824141,
+      "snapshotDate": "2026-12-26"
+    },
+    {
+      "panel": "temperate-rice",
+      "url": "https://zenodo.org/records/50803/files/GBSgenotypes.tar.gz?download=1",
+      "file": "GBSgenotypes.tar.gz",
+      "sha256": "ec5e8918fe63a355f6f3c2a487a37a9070db3f63f54d90531a28abb9ea99472f",
+      "fileSizeBytes": 29381995
+    },
+    {
+      "panel": "temperate-rice",
+      "url": "https://zenodo.org/records/50803/files/plantgrainPhenotypes.txt?download=1",
+      "file": "plantgrainPhenotypes.txt",
+      "sha256": "6d1507531a283207df35a3c77caf458862b922d9fc6b3051d74d9f78bdde4347",
+      "fileSizeBytes": 7364
+    },
+    {
+      "panel": "rice-refseq",
+      "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/433/935/GCF_001433935.1_IRGSP-1.0/GCF_001433935.1_IRGSP-1.0_genomic.gff.gz",
+      "file": "rice-refseq.gff.gz",
+      "sha256": "f8a4b8d4e3fc11614c3808ce5fa603f05921f582a4535e70db65549692a344f7",
+      "fileSizeBytes": 10328864
+    },
+    {
+      "panel": "wheat",
+      "url": "https://zenodo.org/records/6908338/files/Genotypic_Data.xlsx?download=1",
+      "file": "Genotypic_Data.xlsx",
+      "sha256": "0945e3ee1e14f84857f0ab448303b92cedf9510e678be73dd9e4c92b0272a4b9",
+      "fileSizeBytes": 16842214
+    },
+    {
+      "panel": "wheat",
+      "url": "https://zenodo.org/records/6908338/files/Phenotypic_Data.xlsx?download=1",
+      "file": "Phenotypic_Data.xlsx",
+      "sha256": "726e626bc96936aec79035e9ea5dbca354cc366763fb3e6e09134298bcc0c240",
+      "fileSizeBytes": 84682
+    },
+    {
+      "panel": "wheat",
+      "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-60/gff3/triticum_aestivum/Triticum_aestivum.IWGSC.60.gff3.gz",
+      "file": "wheat-iwgsc.gff.gz",
+      "sha256": "0d78e85e877c31c428af62aa63f8c0884a46be8de06fc8d4b8b3a2828a3d09e7",
+      "fileSizeBytes": 24463854
+    },
+    {
+      "panel": "arabidopsis-rainfall",
+      "file": "S_DATASETS.xlsx",
+      "url": "https://ndownloader.figshare.com/files/17131214",
+      "sha256": "032045433e3ace035977c11ff5d0ae8731335e8210c6cee14d64575ae0bebd05",
+      "fileSizeBytes": 3725000
+    },
+    {
+      "panel": "arabidopsis-rainfall",
+      "file": "Araport11_GFF3_genes_transposons.20230105.gff.gz",
+      "url": "https://zenodo.org/records/11054273/files/Araport11_GFF3_genes_transposons.20230105.gff.gz?download=1",
+      "sha256": "94295a00ebf7a7e2e9a29de7329da89be22d4bba93e57ea55c17990d686eb3eb",
+      "fileSizeBytes": 16991631
+    },
+    {
+      "panel": "rice-salt",
+      "file": "GSE71553_Matrix.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE71nnn/GSE71553/suppl/GSE71553_Matrix.csv.gz",
+      "sha256": "040a84f91b60161b9ac05a23bab0514980317644490fc0495c50a11a49dc9051",
+      "fileSizeBytes": 1276313433
+    },
+    {
+      "panel": "rice-salt",
+      "file": "ncomms10532-s7.zip",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4742900.1/ncomms10532-s7.zip",
+      "sha256": "b78816cdd45db1ff2b1c98dd110b70e0b601e8ceabb16288baa5d7e9fb0f20ab",
+      "fileSizeBytes": 7332083
+    },
+    {
+      "panel": "rice-salt",
+      "file": "pgen.1006823.s025.xlsx",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5476289.1/pgen.1006823.s025.xlsx",
+      "sha256": "3bc12ff2a971f9cb796c26fde176068963bd78a25b0b3afc5d2f58eecfe17817",
+      "fileSizeBytes": 126717
+    }
+  ],
+  "parameters": {
+    "coordinates": "Zero-based, half-open. Packed panels concatenate contigs in manifest order.",
+    "regression": "Intercept plus cohort-specific covariates. Original-scale marginal slopes and SE, two-sided Student t with N - k - 2 df. Ordered arrays t, -log10(p), beta, SE.",
+    "priorSd": "0.15 × sample SD of each matched outcome, three significant digits. LDL 0.15.",
+    "packed": "Complete calls. MAF >= 0.05 in every matched cohort. Marker-major low bits first.",
+    "rice": {
+      "assembly": "IRGSP-1.0",
+      "allele": "BIM A1",
+      "maxMissing": 0.07,
+      "covariates": "Five PCs from every tenth standardized common genotype in the matched union. Recenter per trait.",
+      "matches": "Unique RDP1/2 grain length accessions and ten RDP1 traits by NSFTV. Exclude duplicate positions."
+    },
+    "fly": {
+      "assembly": "BDGP6.46",
+      "allele": "BIM A1",
+      "maxMissing": 0.1,
+      "covariates": "Five published PCs, five inversion dosages and Wolbachia. Recenter per trait.",
+      "matches": "Line ID, separate sexes. Exclude indels and duplicate positions. BIM 23 maps to X."
+    },
+    "arabidopsis": {
+      "assembly": "TAIR10",
+      "allele": "Imputed binary code 1",
+      "covariates": "Top five centered IBS eigenvectors per trait",
+      "matches": "Mean per measured accession. AraPheno 261, 262, 704–707, 700, 518, 520, 522 and 524."
+    },
+    "mage": {
+      "assembly": "GRCh37 autosomes",
+      "allele": "Omni ALT",
+      "covariates": "Sex, five genotype PCs and 60 PEER factors",
+      "matches": "MAGE v1 inverse-normal TMM in expression order, excluding swapped donor columns 27 and 479 (zero-based). First eligible PASS SNP per position. ZIP range endpoints inclusive."
+    },
+    "geuvadis": {
+      "assembly": "GRCh37 autosomes",
+      "allele": "BIM A1, REF checked against hg19",
+      "outcome": "ln(1 + ERAP2 RPKM), complete polymorphic biallelic SNPs, intercept only",
+      "binWidths": [
+        128,
+        512,
+        2048,
+        8192,
+        32768,
+        131072,
+        524288
+      ],
+      "overview": "Score >= 5, 3.5% sample seeded by chromosome number and bin maxima at widths >= 8192 bp",
+      "ldOverview": "First maximum per 524288 bp bin. Arrow fixed-size lists of 344 unsigned byte BIM A1 dosages in regression sample order.",
+      "regionalDisplay": "Use the same score precision as the Manhattan plot, chromosome number modulo two, cumulative autosome offset and hg19 chromosome length. Add CSI with min_shift 17 to extra, all and the six finer LD tables. Retain TBI for all tables."
+    },
+    "ukb-susie": {
+      "assembly": "GRCh37 autosomes",
+      "allele": "EUR ALT",
+      "outcome": "30780, both sexes, inverse-rank normalized LDL. High-confidence SNPs with finite statistics and SE > 0. Nominal N 400223.",
+      "overview": "Score >= 5 or 8192 bp bin maxima, separate peaks within the three cache windows",
+      "cache": "Exact chromosome, start, REF and ALT. Absolute ALT frequency difference < 0.001. Normalize projected LD by diagonal. Signed float32 lower triangle, 256 × 256 chunks.",
+      "widths": [
+        0,
+        128,
+        512,
+        2048
+      ],
+      "windows": [
+        {
+          "name": "PCSK9",
+          "chrom": "chr1",
+          "start": 55000000,
+          "end": 56000000
+        },
+        {
+          "name": "SORT1",
+          "chrom": "chr1",
+          "start": 109770000,
+          "end": 109970000
+        },
+        {
+          "name": "APOE",
+          "chrom": "chr19",
+          "start": 45310000,
+          "end": 45510000
+        }
+      ]
+    },
+    "annotations": "Ensembl canonical exons for TAIR10, longest exonic transcript for rice and fly, merged hg19 RefSeq isoforms by strand and locus. Human scores count distinct PubMed links by Gene ID.",
+    "temperate-rice": {
+      "assembly": "IRGSP-1.0",
+      "allele": "Alphabetically first observed nucleotide",
+      "minMAF": 0.05,
+      "minCallRate": 1,
+      "covariates": "Five genetic principal components",
+      "traits": [
+        "PH",
+        "PL",
+        "FLL",
+        "FLW",
+        "SL",
+        "SW",
+        "SR"
+      ],
+      "matches": "Exact accession IDs"
+    },
+    "wheat": {
+      "assembly": "IWGSC RefSeq v1.0",
+      "allele": "First nucleotide in the SNP allele pair",
+      "minMAF": 0.05,
+      "minCallRate": 0.9,
+      "covariates": "Five genetic principal components after mean imputation by marker",
+      "traits": [
+        "DH",
+        "GFD",
+        "GNPS",
+        "GWPS",
+        "PH",
+        "GY"
+      ],
+      "matches": "Match pooled BLUPs to exact genotype IDs in array order"
+    },
+    "arabidopsis-rainfall": {
+      "assembly": "TAIR10",
+      "allele": "Imputed binary code 1",
+      "phenotype": "Figshare 6480599 v3, D1 finalset = 1, D4 indpop = i, exact accession IDs. Divide Fitness by the matched mean within site and water level.",
+      "covariates": "Five eigenvectors of centered IBS in matched order",
+      "minMAF": 0.05,
+      "genes": "TAIR January 2023 Araport11 GFF3, nuclear genes with mRNA. Use the transcript with the most exonic bases and the gene symbol and Note."
+    },
+    "rice-salt": {
+      "assembly": "IRGSP-1.0",
+      "allele": "HDRA B dosage, AA=0 AB=1 BB=2",
+      "minMAF": 0.05,
+      "minCallRate": 1,
+      "covariates": "Five genetic principal components",
+      "traits": [
+        "shoot",
+        "shootSalt",
+        "shootRatio",
+        "root",
+        "rootSalt",
+        "rootRatio"
+      ],
+      "matches": "Complete biomass records from S1 File by NSFTV number. Match GEO markers in order to the HDRA SNP map and omit all repeated positions."
+    }
+  },
+  "tools": {
+    "python": "3.12.13",
+    "platform": "Darwin arm64",
+    "pysam": "0.24.0",
+    "pyarrow": "24.0.0",
+    "py2bit": "1.0.1",
+    "scipy": "1.17.1",
+    "numpy": "2.4.6",
+    "h5py": "3.16.0",
+    "zarr": "3.1.3",
+    "rdata": "1.1.0",
+    "lz4": "4.4.5",
+    "openpyxl": "3.1.5"
+  },
+  "outputs": {
+    "rice": {
+      "path": "output/rice",
+      "files": 17,
+      "bytes": 14379472,
+      "treeSha256": "244d7774478a2719b74f88f24f84792c21af4be7a9c3e69690a7846aa963221d",
+      "withoutLabelsSha256": "aed3c7019483628baa66f21e6f609e1d7043a6a3d4599837c860ee3be7d273d2"
+    },
+    "fly": {
+      "path": "output/fly",
+      "files": 12,
+      "bytes": 29855644,
+      "treeSha256": "3ec26ba7dce1ffebf557d2869e712d3c923c066b78248187a75cc2f82143563d"
+    },
+    "arabidopsis": {
+      "path": "output/arabidopsis",
+      "files": 17,
+      "bytes": 656020501,
+      "treeSha256": "f98db64dbc42d3415a8e6db14454efbba6664ac121ef5934eeee4290ea15d2f0"
+    },
+    "mage": {
+      "path": "output/mage",
+      "files": 13,
+      "bytes": 189673766,
+      "treeSha256": "44caadb507a8aa2d6b15afc6521bcd56a64e666fb5c1dcefabdda061b5e0fe1c"
+    },
+    "geuvadis": {
+      "path": "output/geuvadis",
+      "files": 33,
+      "bytes": 2712496302,
+      "treeSha256": "1b411cd6e8118b72cd5c70262bca2982e87386fd49853af2b65ea73c379ae13e"
+    },
+    "ukb-zarr": {
+      "path": "output/ukb-susie",
+      "files": 1026,
+      "bytes": 270035304,
+      "treeSha256": "a257945cde2a4463535de53b4c188b5fbbf8af9634e52051cf87cd3d305399ac"
+    },
+    "ukb-susie": {
+      "path": "output/ukb-susie",
+      "files": 4,
+      "bytes": 3047932,
+      "treeSha256": "4d183dcd57e53fc2c4515bab55e50cefbcb1d9d3f153e784bf392b2455f0074a"
+    },
+    "about.css": {
+      "path": "output/about.css",
+      "bytes": 192,
+      "sha256": "9635e9a2e0a6f8c0d0ee6c97d1e4750d1448c80385804ae07357bb5f0f239f0d"
+    },
+    "refseq-hg19.tsv.bgz": {
+      "path": "output/refseq-hg19.tsv.bgz",
+      "bytes": 1289362,
+      "sha256": "44ad95a4f47f326ad40a4eaf637942cd1b14ff376a5e493417f32127531ba4bd",
+      "withoutLabelsSha256": "e4727a74cdeb6d333d9875b604512b8f0e9f8ba18c9ada4ca0d5d504f10ac56e"
+    },
+    "temperate-rice": {
+      "path": "output/temperate-rice",
+      "files": 13,
+      "bytes": 3433767,
+      "treeSha256": "02a99727f6f08312fa5b1e784d16523904da28ad67df476b607db28983195563"
+    },
+    "wheat": {
+      "path": "output/wheat",
+      "files": 12,
+      "bytes": 6946361,
+      "treeSha256": "77dd372ce1443dec1283e5bebd30a69d41e10c93818c6967cea53b16c526badd"
+    },
+    "arabidopsis-rainfall": {
+      "path": "output/arabidopsis-rainfall",
+      "files": 10,
+      "bytes": 276444932,
+      "treeSha256": "f1e2fc12a213eeee10392ae2b2b9d89eb8773a979fc1c8c3c011cec7b27f9f26"
+    },
+    "rice-salt": {
+      "path": "output/rice-salt",
+      "files": 12,
+      "bytes": 5750644,
+      "treeSha256": "76df36b3637b8ab5489feafa4a6ccc006f9aeb24520db1cafcca83b52b9a9a39"
+    }
+  },
+  "validation": {
+    "rice": {
+      "samples": 558,
+      "markers": 33121,
+      "genes": 35695,
+      "traitSamples": {
+        "grain": 503,
+        "amylose": 294,
+        "protein": 289,
+        "width": 283,
+        "height": 285,
+        "leaf": 282,
+        "panicle": 281,
+        "fertility": 283,
+        "arkansas": 280,
+        "faridpur": 232,
+        "aberdeen": 271
+      },
+      "geoCrossCheck": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE71nnn/GSE71553/suppl/GSE71553_Matrix.csv.gz",
+        "fileSizeBytes": 1276313433,
+        "sha256": "040a84f91b60161b9ac05a23bab0514980317644490fc0495c50a11a49dc9051",
+        "method": "Independent comparison only. Match retained positions to BIM marker IDs, map FAM IDs through sample map column 3 to GEO accessions, ignore signal columns and count BIM A1 copies in each genotype. Compare with unpacked calls.bgz in marker and sample order.",
+        "matchingCalls": 18481518,
+        "missingCalls": 0,
+        "discordantCalls": 0
+      }
+    },
+    "fly": {
+      "samples": 174,
+      "markers": 139316,
+      "genes": 13945,
+      "traitSamples": {
+        "starvation.female": 172,
+        "starvation.male": 172,
+        "chillcoma.female": 152,
+        "chillcoma.male": 152,
+        "startle.female": 173,
+        "startle.male": 173
+      }
+    },
+    "checks": [
+      "SHA-256 of every source including range and LD partitions. Output tree SHA-256 over sorted relative paths, each line formatted as lowercase file SHA-256, two spaces, POSIX path and LF.",
+      "Orthonormal axes, finite statistics and positive SE. Compare beta/SE to partial-correlation t at absolute tolerance 1e-8 per variant. Refit each block peak with the full design.",
+      "Reopened 33816612 beta and SE pairs across 35 adjusted scans and GEUVADIS. The largest absolute difference between beta/SE and the stored signed t was below 5e-14.",
+      "Checked 20544030 eligible LDL summary rows. Recomputed Z from beta and SE for all 11873 cached markers. Verified the 12 Zarr arrays against the accepted file hashes.",
+      "Ran SuSiE-RSS and Wakefield ABF in Chrome on one region per trait for all 37 traits. Matched exported keys, positions, IDs, beta and SE across methods and checked the effects against the study files. Direct and offline cached LDL agreed on all 120 variants in the APOE region.",
+      "withoutLabelsSha256 uses the same tree digest with decoded genes.json.bgz serialized as compact JSON after dropping rice description or MAGE score. For the shared RefSeq file, hash the uncompressed header and rows with the score column removed from data rows only."
+    ],
+    "limitations": [
+      "Fixed covariates may leave population structure. Common complete markers reduce coverage, particularly on fly arm 3R.",
+      "GEUVADIS uses no adjustment. MAGE uses array genotypes and a subset of the original study.",
+      "LDL uses rounded effects and broader EUR reference LD. Direct regional data require Pan-UKB network access.",
+      "NCBI updates citation counts and rice descriptions in place. The v3 refresh changed 71 human scores. Gene spans, exon coordinates and all rice descriptions matched v2."
+    ],
+    "arabidopsis": {
+      "samples": 1135,
+      "markers": 1667097,
+      "genes": 32548,
+      "traitSamples": {
+        "FT10": 1003,
+        "FT16": 970,
+        "RL": 850,
+        "CL": 904,
+        "RBN": 674,
+        "Diameter": 656,
+        "Length": 680,
+        "rFitness mhi": 512,
+        "rFitness mli": 512,
+        "rFitness thi": 512,
+        "rFitness tli": 512
+      }
+    },
+    "mage": {
+      "samples": 494,
+      "markers": 613015,
+      "genes": 28379,
+      "traitSamples": {
+        "ERAP2": 494,
+        "GSTM1": 494,
+        "HLA-DQB1": 494,
+        "IRF5": 494,
+        "BLK": 494,
+        "OAS1": 494,
+        "ORMDL3": 494
+      }
+    },
+    "geuvadis": {
+      "samples": 344,
+      "markers": 9987213,
+      "overview": 664346,
+      "indexedTables": 10,
+      "displayCsiIndexes": 8,
+      "ldOverviewMarkers": 5180,
+      "displayChecks": "Queried every TBI on all 22 autosomes. Compared the first occupied interval spanning a CSI bin boundary against TBI on each autosome for every display index.",
+      "autosomes": 22
+    },
+    "ukb-susie": {
+      "eligibleSummaryRows": 20544030,
+      "overview": 380803,
+      "additionalPeaks": 1642,
+      "cacheMarkers": {
+        "APOE": 1416,
+        "PCSK9": 9025,
+        "SORT1": 1432
+      },
+      "zarrArrays": 12
+    },
+    "temperate-rice": {
+      "samples": 107,
+      "markers": 9896,
+      "genes": 28556
+    },
+    "wheat": {
+      "samples": 280,
+      "markers": 13105,
+      "genes": 105200,
+      "coordinateCheck": {
+        "url": "https://cerealsdb.grassroots.tools/CerealsDB/Excel/35K_array/35k_probe_set_IWGSCv1.xlsx",
+        "sha256": "6fe04504086289ac249b28e4d7804c7a166e04104d96df5db41bec0e9143aff7",
+        "result": "Independent check by SNP ID. All 14790 positions and chromosomes match IWGSC v1 exactly. No probe data distributed."
+      }
+    },
+    "arabidopsis-rainfall": {
+      "samples": 507,
+      "markers": 1843827,
+      "genes": 27445,
+      "traits": [
+        "mhi",
+        "mli",
+        "thi",
+        "tli"
+      ],
+      "checks": "Verified all 934820289 calls against the source HDF5. Checked 30092 browser LD entries and 424 exported beta and SE pairs by least squares. Absolute differences below 1e-12."
+    },
+    "rice-salt": {
+      "samples": 365,
+      "markers": 21135,
+      "genes": 28556,
+      "checks": "Matched all 7714275 packed calls and positions to GEO and the map. Compared 47434 LD values and 1218 exported beta and SE pairs to independent least squares with absolute differences below 1e-12."
+    }
+  },
+  "distribution": {
+    "baseUrl": "https://data.genomespy.app/datasets/gwas-fine-mapping/v8/",
+    "artifacts": {
+      "output/ukb-susie/example.json": {
+        "fileSizeBytes": 456,
+        "sha256": "9a6706db235fe1d920eecaa409ecb1612dfdde50c961576cb7c06c5df14140a5"
+      },
+      "output/ukb-susie/overview.arrow.bgz": {
+        "fileSizeBytes": 2897915,
+        "sha256": "f2f20364c06c7d7a94c3ae7ae658cd2948d2a93a6e3ca0549978417c23664bd0"
+      },
+      "output/ukb-susie/peaks.json": {
+        "fileSizeBytes": 147424,
+        "sha256": "ae2e37045f72f819d49128c1c2552d172eb97afb7d4885369042f7d1c62451d3"
+      },
+      "output/refseq-hg19.tsv.bgz": {
+        "fileSizeBytes": 1289362,
+        "sha256": "44ad95a4f47f326ad40a4eaf637942cd1b14ff376a5e493417f32127531ba4bd"
+      },
+      "output/temperate-rice/FLL.linear.bin": {
+        "fileSizeBytes": 316672,
+        "sha256": "abae6f7b97810ee5c82800238f985279d32aa7ec3f055407fa99f2f5aa0b767b"
+      },
+      "output/temperate-rice/FLW.linear.bin": {
+        "fileSizeBytes": 316672,
+        "sha256": "cf4e4a2233d36947c4005efad21a348aa6e18ffa21d7f5b42fd619dc071c2171"
+      },
+      "output/temperate-rice/PH.linear.bin": {
+        "fileSizeBytes": 316672,
+        "sha256": "f241f4264f52f0afddc296a4bfc4cb8bcf818d58048947d725150c2c9b7c288f"
+      },
+      "output/temperate-rice/PL.linear.bin": {
+        "fileSizeBytes": 316672,
+        "sha256": "eac3998d162b4499e45e552a2dda443a5817a9f68e4a19dcf912f67a8f4a0475"
+      },
+      "output/temperate-rice/SL.linear.bin": {
+        "fileSizeBytes": 316672,
+        "sha256": "ec6944c0b69ccd32407c2bc6ff78b12302d825c14f3a9d4429d055f2ac72051b"
+      },
+      "output/temperate-rice/SR.linear.bin": {
+        "fileSizeBytes": 316672,
+        "sha256": "bd3eefed1b4f3cbe4baf9e6e71b3ae376f6cd99c6391e8a337777b4815f83dd2"
+      },
+      "output/temperate-rice/SW.linear.bin": {
+        "fileSizeBytes": 316672,
+        "sha256": "b8da40391e4a54f074c5bb3a194edd38bed26d85e15b82ef323eab07fd90907e"
+      },
+      "output/temperate-rice/calls.bgz": {
+        "fileSizeBytes": 36848,
+        "sha256": "9bce118bf64174f4c03628d3a94c25a0d884e65a5ba1f6bb71f256de80958bd4"
+      },
+      "output/temperate-rice/example.json": {
+        "fileSizeBytes": 608,
+        "sha256": "1cba90a37c4c09b4f2ea71f757f7bcb51f9175b88b94df4d3ed77f7e80640c8b"
+      },
+      "output/temperate-rice/genes.json.bgz": {
+        "fileSizeBytes": 1116196,
+        "sha256": "644becfe224aca81b95175720b4a005b7ed13935ba04f76791279cdc82b0bf80"
+      },
+      "output/temperate-rice/positions.bin": {
+        "fileSizeBytes": 39584,
+        "sha256": "4476a85a8658b2c2bde3fcd0416d30cf215577ce7562bab634abc638b5ec53c6"
+      },
+      "output/temperate-rice/study.json": {
+        "fileSizeBytes": 22320,
+        "sha256": "3bea52c9eff8458418e310f52d7c33de03f970226b6dfdde486a83a7e2f90360"
+      },
+      "output/wheat/DH.linear.bin": {
+        "fileSizeBytes": 419360,
+        "sha256": "68e54b97a1424fed55b7ceed0bebdbc9c486e5833463cdd932f52409f7df2fe2"
+      },
+      "output/wheat/GFD.linear.bin": {
+        "fileSizeBytes": 419360,
+        "sha256": "6eb645e1a83711f68464758b6a18cad5aaeeb745cf0f16c6bb8881e8cb3b0c89"
+      },
+      "output/wheat/GNPS.linear.bin": {
+        "fileSizeBytes": 419360,
+        "sha256": "5339bef00b44af7368aeee18a184611a7a39e1d461b3e54c6b1f79b96a1e83f5"
+      },
+      "output/wheat/GWPS.linear.bin": {
+        "fileSizeBytes": 419360,
+        "sha256": "2a900a95b0cad3e8847e8042ed19f90215ebc9a5007e0f78dcc98378437d2a0b"
+      },
+      "output/wheat/GY.linear.bin": {
+        "fileSizeBytes": 419360,
+        "sha256": "5be03223036702466679c0d3fcd02cbde6b70f95d3c2b20320a489a066ad0705"
+      },
+      "output/wheat/PH.linear.bin": {
+        "fileSizeBytes": 419360,
+        "sha256": "edaa6e0125d989d5cee0c50ebe8bd3eb44e8eac6fc7691d71713e74623a81937"
+      },
+      "output/wheat/calls.bgz": {
+        "fileSizeBytes": 508665,
+        "sha256": "ece880fc92ede1306c2ab136987028e1f29939f37de6eae44e9f7262ea511995"
+      },
+      "output/wheat/example.json": {
+        "fileSizeBytes": 624,
+        "sha256": "f44b9a5427a476d1867602f67f5eb8e89c98eb62e5d294418402a0b8e55bd69b"
+      },
+      "output/wheat/genes.json.bgz": {
+        "fileSizeBytes": 3769966,
+        "sha256": "2ab8afaf03bf61cdd3e9f7f93222c4775343cb259e95844606a5f915ff079707"
+      },
+      "output/wheat/positions.bin": {
+        "fileSizeBytes": 104840,
+        "sha256": "1450dbd0625f44029aa3065114aa4e458114614d02f64cc5c717e210b1b46c69"
+      },
+      "output/wheat/study.json": {
+        "fileSizeBytes": 44581,
+        "sha256": "aaa2160258ae3f051ef72714422baa4b76eacb32b162050b11b9596fffc1ab65"
+      },
+      "output/arabidopsis-rainfall/example.json": {
+        "fileSizeBytes": 618,
+        "sha256": "49e7615082b7835646872eb1306ea1a2de37823580e044e4d919a37e6925e077"
+      },
+      "output/arabidopsis-rainfall/study.json": {
+        "fileSizeBytes": 222639,
+        "sha256": "19c46c850757a2cbd8ac9bc3fa247b1c66ea0a7d4ffb53e341b5e7f0f84e386e"
+      },
+      "output/arabidopsis-rainfall/genes.json.bgz": {
+        "fileSizeBytes": 1231809,
+        "sha256": "c14f20b037de9d6bfff88ebf56278c84b05967e557b8ccb8a4b624c644923cbf"
+      },
+      "output/arabidopsis-rainfall/positions.bin": {
+        "fileSizeBytes": 7375308,
+        "sha256": "543263a85c298661e24095d1ff4d47aa6e7c9608f8c1012d9e20dd6dac63a710"
+      },
+      "output/arabidopsis-rainfall/calls.bgz": {
+        "fileSizeBytes": 31602788,
+        "sha256": "d10093910f9b946ec9539046f76487bd876ef3aac8f975b8199907d8db23b51d"
+      },
+      "output/arabidopsis-rainfall/mhi.linear.bin": {
+        "fileSizeBytes": 59002464,
+        "sha256": "847279bdf69d2763e33146f71dca6819f730e43328e3c2a891932b9b9a87142c"
+      },
+      "output/arabidopsis-rainfall/mli.linear.bin": {
+        "fileSizeBytes": 59002464,
+        "sha256": "97f9b2c04812a40e1d57ca42518b0c6b1b628f816b70ff580197dc3d9c888102"
+      },
+      "output/arabidopsis-rainfall/thi.linear.bin": {
+        "fileSizeBytes": 59002464,
+        "sha256": "94333985bf6fd31a28f1cab68ea780fd779fcb7e637be52d5cf1be5030d3775a"
+      },
+      "output/arabidopsis-rainfall/tli.linear.bin": {
+        "fileSizeBytes": 59002464,
+        "sha256": "8e7084f39aa7f24a9250a404c798ad41933412eacbd9f1ddeafafa1a36098754"
+      },
+      "output/mage/example.json": {
+        "fileSizeBytes": 1001,
+        "sha256": "eedbb7ec1f3b4ee40ce54768d140a2c456793c501bdb5b9f426b278ed5968043"
+      },
+      "output/mage/study.json": {
+        "fileSizeBytes": 5593616,
+        "sha256": "edb2fd72aa00adbc0ae5b8535bf4db5573c76003f2b96a0c7b8d23867d2188cf"
+      },
+      "output/mage/genes.json.bgz": {
+        "fileSizeBytes": 1543933,
+        "sha256": "ee718f2b0b3f60fbf21624a0de65476b3ad0b9e101772f96e49b1754f2091fd6"
+      },
+      "output/mage/positions.bin": {
+        "fileSizeBytes": 2452060,
+        "sha256": "57cbdc3ff563b384cdf65c270a1c120bffc063f37d4674f96adc9b79c729a61e"
+      },
+      "output/mage/calls.bgz": {
+        "fileSizeBytes": 42765591,
+        "sha256": "fb9413022a1cbfbaaaf7d264d5166e62e2c13fb8737aef719d00116293bffe26"
+      },
+      "output/mage/ERAP2.linear.bin": {
+        "fileSizeBytes": 19616480,
+        "sha256": "7874fd8c62e99d3b490d28a61d49de3abff4702350f76f6de333b3bc4f00b935"
+      },
+      "output/mage/GSTM1.linear.bin": {
+        "fileSizeBytes": 19616480,
+        "sha256": "d77c38261b33c1632b0fbe4d972d76609eb753c098923e5eb6d4998e77ec8f68"
+      },
+      "output/mage/HLA-DQB1.linear.bin": {
+        "fileSizeBytes": 19616480,
+        "sha256": "2646caa050217bd2ae83048ed390a0954198cf83bb289d0ca0175e411c074b69"
+      },
+      "output/mage/IRF5.linear.bin": {
+        "fileSizeBytes": 19616480,
+        "sha256": "b05b3b9b18c0d3047e2d68e8f79b8d95865d9e8b89342c99a1da27e46f81eda4"
+      },
+      "output/mage/BLK.linear.bin": {
+        "fileSizeBytes": 19616480,
+        "sha256": "75c903941b2a07504eef403662bb0ca45b3bb7a4ca4d75d370b8613930a3e9c7"
+      },
+      "output/mage/OAS1.linear.bin": {
+        "fileSizeBytes": 19616480,
+        "sha256": "4d386ee08561ecbbc7ca95198191ff10f34979c4949456431206d016b484c1b2"
+      },
+      "output/mage/ORMDL3.linear.bin": {
+        "fileSizeBytes": 19616480,
+        "sha256": "d2e905a317d6843e6726eb4cd7fd4f7d56ba40ab3b6f1a28430ef83d62c39e9c"
+      },
+      "output/geuvadis/example.json": {
+        "fileSizeBytes": 410,
+        "sha256": "4d7812c4b7a4bb1a5f532b4c0fe285a2df213495a6e1d9d4bc05442093f92f3e"
+      },
+      "output/geuvadis/study.json": {
+        "fileSizeBytes": 52,
+        "sha256": "cb14df96da953206a06eb0dce30c68f8f4237d033143c0a7094c73ccadb58f34"
+      },
+      "output/geuvadis/markers.arrow.bgz": {
+        "fileSizeBytes": 177262,
+        "sha256": "05c84bef778d7a2df0ce750699b4ec180880a8ac19ad89716540da13c259cece"
+      },
+      "output/geuvadis/overview.arrow.bgz": {
+        "fileSizeBytes": 9479623,
+        "sha256": "cbf389793f3fb1c4e6904fefbcec16e3e28fb5ca2d55ac99ce8fa28a03993218"
+      },
+      "output/geuvadis/effects.tsv.bgz": {
+        "fileSizeBytes": 725078720,
+        "sha256": "c4b9459ea00dd4ddd27f0ce1e3380110aa2e4087143de2e01838c4c21aa8bd41"
+      },
+      "output/geuvadis/effects.tsv.bgz.tbi": {
+        "fileSizeBytes": 1836435,
+        "sha256": "98b7b042a5851d2fb347f63e1fa0d7654425cad04d577d31e3da04416f2a7d3f"
+      },
+      "output/geuvadis/extra.tsv.bgz.tbi": {
+        "fileSizeBytes": 1518211,
+        "sha256": "d5d414f36318316bc23692836e48b94cf48c6d1b3346280d6aa1a05f646b78ce"
+      },
+      "output/geuvadis/extra.tsv.bgz": {
+        "fileSizeBytes": 185295113,
+        "sha256": "b38b3d8f598889782adae41fbdc5bea6e363b28211492241202382eb06e361d4"
+      },
+      "output/geuvadis/extra.tsv.bgz.csi": {
+        "fileSizeBytes": 206033,
+        "sha256": "db81da1e5a6186016658ef0d5fb8c1bb17ea410a0d0cf0b70b1395f38937e65e"
+      },
+      "output/geuvadis/all.tsv.bgz": {
+        "fileSizeBytes": 818105997,
+        "sha256": "d0858a811bd97a212088dc393430b18699d96659f5272dae0b0911cd6a8e2146"
+      },
+      "output/geuvadis/all.tsv.bgz.csi": {
+        "fileSizeBytes": 243877,
+        "sha256": "501e5bc9b45e6c14210b41bdf4f18bb17d0f95e8fbecf610f63face7b173610b"
+      },
+      "output/geuvadis/128.tsv.bgz": {
+        "fileSizeBytes": 530004073,
+        "sha256": "a2c28d6e0b046c341c5dc810e2b85285f5dd0ffcb4123ef8eaa99638fc8d88e7"
+      },
+      "output/geuvadis/128.tsv.bgz.csi": {
+        "fileSizeBytes": 238656,
+        "sha256": "17339ff060a7350e3febe7a0ca6f1261d163c8d10c9569de3827b20fbcafd039"
+      },
+      "output/geuvadis/512.tsv.bgz": {
+        "fileSizeBytes": 301630514,
+        "sha256": "cf929291f1392b4e1d7e792c8d1b7c97d2a0f8c48516d586e5cd0915c9a7bb56"
+      },
+      "output/geuvadis/512.tsv.bgz.csi": {
+        "fileSizeBytes": 232968,
+        "sha256": "39402c3d4b934166555d9a34c6da6e3107c956bd2a7ce50d5d2f92f648d7cb65"
+      },
+      "output/geuvadis/2048.tsv.bgz": {
+        "fileSizeBytes": 95401713,
+        "sha256": "dc69a9f94f04ebe5d83e89d297f9a9d8ad0b532d1417f3bb9b05798449eebc9f"
+      },
+      "output/geuvadis/2048.tsv.bgz.csi": {
+        "fileSizeBytes": 202582,
+        "sha256": "2946692fd6bf07692d9c40c315be83febc2624917541f86653d2beb91bfd9cca"
+      },
+      "output/geuvadis/8192.tsv.bgz": {
+        "fileSizeBytes": 25038458,
+        "sha256": "d54bbd9782593e535e885f499b0a5c932e9246adbdfb4302693e7155d641379f"
+      },
+      "output/geuvadis/8192.tsv.bgz.csi": {
+        "fileSizeBytes": 183313,
+        "sha256": "618611a7664b87b7c2bb6c2e28a249236772ff1ca9df6bb727cc6711d2bb8cb7"
+      },
+      "output/geuvadis/32768.tsv.bgz": {
+        "fileSizeBytes": 6196278,
+        "sha256": "6a4d8fada0f0b2fa29577b2543a37b36c305c4c082ef41a430e9b2889991e914"
+      },
+      "output/geuvadis/32768.tsv.bgz.csi": {
+        "fileSizeBytes": 180507,
+        "sha256": "772277c4403eb5753d7e21b54eda932698a19fb446f9a31202284045d5711bab"
+      },
+      "output/geuvadis/131072.tsv.bgz": {
+        "fileSizeBytes": 1467900,
+        "sha256": "17047563ebefa0e95e17263c14b7cbf53c6ec732d6d59a5bf985788fd68a052b"
+      },
+      "output/geuvadis/131072.tsv.bgz.csi": {
+        "fileSizeBytes": 180817,
+        "sha256": "8076bb3e219c7b4e7466bcb7f42e6b8f4290a5d1a5a3a21a092b1f0967ee8704"
+      },
+      "output/rice-salt/example.json": {
+        "fileSizeBytes": 707,
+        "sha256": "2447870fa2ae0fa4d9d08c7d1ebada4213ac7a9009f08f7a63d9b24fa7e95e1a"
+      },
+      "output/rice-salt/study.json": {
+        "fileSizeBytes": 40723,
+        "sha256": "8a9a72d733ac2e062ef25903025108958defdad89d1767c7aa9da6a8b00bbacc"
+      },
+      "output/rice-salt/genes.json.bgz": {
+        "fileSizeBytes": 1116196,
+        "sha256": "644becfe224aca81b95175720b4a005b7ed13935ba04f76791279cdc82b0bf80"
+      },
+      "output/rice-salt/positions.bin": {
+        "fileSizeBytes": 84540,
+        "sha256": "80b7bf3088797f382f6da709a6d0500865cd3e30ec0d3f0741cb14c02a027d6e"
+      },
+      "output/rice-salt/calls.bgz": {
+        "fileSizeBytes": 448978,
+        "sha256": "740a954f96c7f0524290eab754ef3184fd4b6e52cc74dacdc16cf49e08698ed8"
+      },
+      "output/rice-salt/shoot.linear.bin": {
+        "fileSizeBytes": 676320,
+        "sha256": "bc0c82e2dc0bec24ac404d7b04a00556612bae7179322d34d15e68cc2631dbe0"
+      },
+      "output/rice-salt/shootSalt.linear.bin": {
+        "fileSizeBytes": 676320,
+        "sha256": "9a3675ccdc06066a3e80eaa10ade61d3605cd8d7e0fc3a6791c7707fc0b5197a"
+      },
+      "output/rice-salt/shootRatio.linear.bin": {
+        "fileSizeBytes": 676320,
+        "sha256": "34fe9b8acd930c4f22e4f00436b6b5bdd4a41cb0c9f78669ead9e839d34f27fe"
+      },
+      "output/rice-salt/root.linear.bin": {
+        "fileSizeBytes": 676320,
+        "sha256": "90599621bf6a1a1ebd9ba33153c2ec5d038c05a2aaba8273cb8cbea79d54ff76"
+      },
+      "output/rice-salt/rootSalt.linear.bin": {
+        "fileSizeBytes": 676320,
+        "sha256": "cedf66493df89e280e1d6791a054a608667a9c2f06686ecabed185bf7da17fe9"
+      },
+      "output/rice-salt/rootRatio.linear.bin": {
+        "fileSizeBytes": 676320,
+        "sha256": "43661060c037ac258e503cdc69e7d107be0cd199ab1f529e522971aad93723bd"
+      }
+    }
+  }
+}

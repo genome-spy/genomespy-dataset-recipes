@@ -1,0 +1,39 @@
+{
+  "title": "Temperate rice · Plant and grain traits",
+  "description": "Seed shape, leaf size and plant height · 7 traits.",
+  "assembly": "IRGSP-1.0",
+  "panel": "Japonica rice · 107 accessions",
+  "adjustment": "Five genetic principal components",
+  "initial": "SL",
+  "labels": {
+    "PH": "Plant height",
+    "PL": "Panicle length",
+    "FLL": "Flag leaf length",
+    "FLW": "Flag leaf width",
+    "SL": "Seed length",
+    "SW": "Seed width",
+    "SR": "Seed length to width ratio"
+  },
+  "scope": "genome",
+  "kind": "packed",
+  "inSample": true,
+  "about": "temperate-rice",
+  "order": 1.11,
+  "maxBin": 524288,
+  "plot": {
+    "maxScore": 9,
+    "ticks": [
+      0,
+      1,
+      2,
+      4,
+      6,
+      8
+    ],
+    "pointSize": [
+      6000000,
+      3,
+      32
+    ]
+  }
+}
