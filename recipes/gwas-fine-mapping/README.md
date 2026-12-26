@@ -99,9 +99,10 @@ but only the direct manifest matches the release checksum. The publisher
 adds the rights notice and provenance. Serve the Data and model page and
 its stylesheet with the viewer. Keep the credits accessible from the study.
 
-The expression studies include individual genotypes. Check the host’s
-privacy requirements separately for each study before release. Both builds
-reject duplicate or unmatched public Phase 3 samples.
+MAGE and GEUVADIS include individual genotypes from the public Phase 3
+panel. Both builds reject duplicate or unmatched samples. Even without
+donor labels, genotypes can be linked to public sample records. Keep the
+attribution and privacy notices with each study. Do not try to identify donors.
 
 ## Study selection
 

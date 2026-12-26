@@ -154,10 +154,7 @@ This decision covers only derived data for those public samples.
   measurements and source archives out of the release. Never attempt to
   identify donors. The files are linkable to public sample records and
   must not be described as anonymous.
-- Before deployment, have the host confirm for each study that it permits
-  this public individual-level material under its privacy rules. If the
-  host classifies it as personally identifying, keep that study local.
-  These conditions do not authorize any controlled-access material.
+- Exclude all controlled-access material.
 
 ## Temperate rice
 
