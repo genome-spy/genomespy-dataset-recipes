@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "recipeId": "gwas-fine-mapping",
-  "releaseId": "v7",
+  "releaseId": "v8",
   "sources": [
     {
       "panel": "rice",
@@ -473,7 +473,7 @@
       "fileSizeBytes": 7364
     },
     {
-      "panel": "temperate-rice",
+      "panel": "rice-refseq",
       "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/001/433/935/GCF_001433935.1_IRGSP-1.0/GCF_001433935.1_IRGSP-1.0_genomic.gff.gz",
       "file": "rice-refseq.gff.gz",
       "sha256": "f8a4b8d4e3fc11614c3808ce5fa603f05921f582a4535e70db65549692a344f7",
@@ -513,6 +513,27 @@
       "url": "https://zenodo.org/records/11054273/files/Araport11_GFF3_genes_transposons.20230105.gff.gz?download=1",
       "sha256": "94295a00ebf7a7e2e9a29de7329da89be22d4bba93e57ea55c17990d686eb3eb",
       "fileSizeBytes": 16991631
+    },
+    {
+      "panel": "rice-salt",
+      "file": "GSE71553_Matrix.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE71nnn/GSE71553/suppl/GSE71553_Matrix.csv.gz",
+      "sha256": "040a84f91b60161b9ac05a23bab0514980317644490fc0495c50a11a49dc9051",
+      "fileSizeBytes": 1276313433
+    },
+    {
+      "panel": "rice-salt",
+      "file": "ncomms10532-s7.zip",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4742900.1/ncomms10532-s7.zip",
+      "sha256": "b78816cdd45db1ff2b1c98dd110b70e0b601e8ceabb16288baa5d7e9fb0f20ab",
+      "fileSizeBytes": 7332083
+    },
+    {
+      "panel": "rice-salt",
+      "file": "pgen.1006823.s025.xlsx",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5476289.1/pgen.1006823.s025.xlsx",
+      "sha256": "3bc12ff2a971f9cb796c26fde176068963bd78a25b0b3afc5d2f58eecfe17817",
+      "fileSizeBytes": 126717
     }
   ],
   "parameters": {
@@ -637,6 +658,22 @@
       "covariates": "Five eigenvectors of centered IBS in matched order",
       "minMAF": 0.05,
       "genes": "TAIR January 2023 Araport11 GFF3, nuclear genes with mRNA. Use the transcript with the most exonic bases and the gene symbol and Note."
+    },
+    "rice-salt": {
+      "assembly": "IRGSP-1.0",
+      "allele": "HDRA B dosage, AA=0 AB=1 BB=2",
+      "minMAF": 0.05,
+      "minCallRate": 1,
+      "covariates": "Five genetic principal components",
+      "traits": [
+        "shoot",
+        "shootSalt",
+        "shootRatio",
+        "root",
+        "rootSalt",
+        "rootRatio"
+      ],
+      "matches": "Complete biomass records from S1 File by NSFTV number. Match GEO markers in order to the HDRA SNP map and omit all repeated positions."
     }
   },
   "tools": {
@@ -725,6 +762,12 @@
       "files": 10,
       "bytes": 276444932,
       "treeSha256": "f1e2fc12a213eeee10392ae2b2b9d89eb8773a979fc1c8c3c011cec7b27f9f26"
+    },
+    "rice-salt": {
+      "path": "output/rice-salt",
+      "files": 12,
+      "bytes": 5750644,
+      "treeSha256": "76df36b3637b8ab5489feafa4a6ccc006f9aeb24520db1cafcca83b52b9a9a39"
     }
   },
   "validation": {
@@ -861,10 +904,16 @@
         "tli"
       ],
       "checks": "Verified all 934820289 calls against the source HDF5. Checked 30092 browser LD entries and 424 exported beta and SE pairs by least squares. Absolute differences below 1e-12."
+    },
+    "rice-salt": {
+      "samples": 365,
+      "markers": 21135,
+      "genes": 28556,
+      "checks": "Matched all 7714275 packed calls and positions to GEO and the map. Compared 47434 LD values and 1218 exported beta and SE pairs to independent least squares with absolute differences below 1e-12."
     }
   },
   "distribution": {
-    "baseUrl": "https://data.genomespy.app/datasets/gwas-fine-mapping/v7/",
+    "baseUrl": "https://data.genomespy.app/datasets/gwas-fine-mapping/v8/",
     "artifacts": {
       "output/ukb-susie/example.json": {
         "fileSizeBytes": 456,
@@ -1149,6 +1198,50 @@
       "output/geuvadis/131072.tsv.bgz.csi": {
         "fileSizeBytes": 180817,
         "sha256": "8076bb3e219c7b4e7466bcb7f42e6b8f4290a5d1a5a3a21a092b1f0967ee8704"
+      },
+      "output/rice-salt/example.json": {
+        "fileSizeBytes": 707,
+        "sha256": "2447870fa2ae0fa4d9d08c7d1ebada4213ac7a9009f08f7a63d9b24fa7e95e1a"
+      },
+      "output/rice-salt/study.json": {
+        "fileSizeBytes": 40723,
+        "sha256": "8a9a72d733ac2e062ef25903025108958defdad89d1767c7aa9da6a8b00bbacc"
+      },
+      "output/rice-salt/genes.json.bgz": {
+        "fileSizeBytes": 1116196,
+        "sha256": "644becfe224aca81b95175720b4a005b7ed13935ba04f76791279cdc82b0bf80"
+      },
+      "output/rice-salt/positions.bin": {
+        "fileSizeBytes": 84540,
+        "sha256": "80b7bf3088797f382f6da709a6d0500865cd3e30ec0d3f0741cb14c02a027d6e"
+      },
+      "output/rice-salt/calls.bgz": {
+        "fileSizeBytes": 448978,
+        "sha256": "740a954f96c7f0524290eab754ef3184fd4b6e52cc74dacdc16cf49e08698ed8"
+      },
+      "output/rice-salt/shoot.linear.bin": {
+        "fileSizeBytes": 676320,
+        "sha256": "bc0c82e2dc0bec24ac404d7b04a00556612bae7179322d34d15e68cc2631dbe0"
+      },
+      "output/rice-salt/shootSalt.linear.bin": {
+        "fileSizeBytes": 676320,
+        "sha256": "9a3675ccdc06066a3e80eaa10ade61d3605cd8d7e0fc3a6791c7707fc0b5197a"
+      },
+      "output/rice-salt/shootRatio.linear.bin": {
+        "fileSizeBytes": 676320,
+        "sha256": "34fe9b8acd930c4f22e4f00436b6b5bdd4a41cb0c9f78669ead9e839d34f27fe"
+      },
+      "output/rice-salt/root.linear.bin": {
+        "fileSizeBytes": 676320,
+        "sha256": "90599621bf6a1a1ebd9ba33153c2ec5d038c05a2aaba8273cb8cbea79d54ff76"
+      },
+      "output/rice-salt/rootSalt.linear.bin": {
+        "fileSizeBytes": 676320,
+        "sha256": "cedf66493df89e280e1d6791a054a608667a9c2f06686ecabed185bf7da17fe9"
+      },
+      "output/rice-salt/rootRatio.linear.bin": {
+        "fileSizeBytes": 676320,
+        "sha256": "43661060c037ac258e503cdc69e7d107be0cd199ab1f529e522971aad93723bd"
       }
     }
   }

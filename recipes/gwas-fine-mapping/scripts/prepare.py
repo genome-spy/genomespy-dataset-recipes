@@ -21,6 +21,7 @@ from studies import arabidopsis, cereals, geuvadis, human, mage, pan_ukb, plink
 from studies.files import META, ROOT, digest, encode, fetch
 
 PANELS = (
+    "rice-salt",
     "temperate-rice",
     "wheat",
     "rice",
@@ -76,7 +77,7 @@ def build(name: str, out: Path, genes: list[dict[str, Any]], cache: bool) -> Non
     catalog = ROOT / "catalog" / name
     example = json.loads((catalog / "example.json").read_bytes())
     match name:
-        case "temperate-rice" | "wheat":
+        case "temperate-rice" | "wheat" | "rice-salt":
             cereals.prepare(name, out)
         case "rice" | "fly":
             plink.prepare(name, out)
@@ -149,6 +150,8 @@ def main() -> None:
         groups = {name}
         if name in {"arabidopsis", "arabidopsis-rainfall"}:
             groups.add("1001-genomes")
+        if name in {"rice-salt", "temperate-rice"}:
+            groups.add("rice-refseq")
         if name in {"geuvadis", "mage"}:
             groups.add("phase3")
         if name in HUMAN and not genes:

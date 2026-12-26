@@ -14,7 +14,8 @@ being eligible for public hosting.
 | MAGE | Eligible with conditions | Public Omni calls and adjustment axes. See the donor safeguards below. |
 | Temperate rice | Eligible with conditions | CC0 study and a RefSeq mapping extract. |
 | Bread wheat | Eligible with conditions | CC0 study and IWGSC high-confidence gene models. |
-| Rice diversity panels | Local only | Calls verified against GEO. Check mapping and reuse terms. |
+| Rice diversity · salt response | Eligible with conditions | HDRA calls from GEO, CC BY biomass data and RefSeq coordinates. |
+| Rice diversity · original 11 traits | Local only | Calls verified against GEO. Check mapping and reuse terms. |
 | Fruit fly | Local only | DGRP redistribution remains unresolved. |
 
 ## Pan-UKB LDL
@@ -194,7 +195,30 @@ using one transcript per gene, identifiers, strand and coordinates.
 No probe sequences, CerealsDB records, third-party descriptions or reference
 sequence are included.
 
-## Rice diversity panels
+## Rice diversity · salt response
+
+Credit [Campbell et al.](https://doi.org/10.1371/journal.pgen.1006823)
+and [S1 File](https://doi.org/10.1371/journal.pgen.1006823.s025) for the
+adjusted biomass means and salt-to-control ratios. Credit
+[McCouch et al.](https://doi.org/10.1038/ncomms10532) for the HDRA
+markers. We extracted only chromosome and position by assay ID from
+Supplementary Software 1. Both publications license the material used
+here under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Preserve these links, credits and transformation notes.
+
+The authors deposited the calls in [GEO GSE71553](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE71553).
+[GEO](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html) imposes no
+distribution restrictions and preserves submitter rights. We found no
+conflicting restriction for the deposited genotype calls. We use only
+the RDP1 assay codes, excluding intensities and probe sequences. We joined
+the public NSFTV numbers directly, selected 365 complete matches, recoded
+21,135 common SNPs and calculated five genetic axes and six new scans.
+
+The [RefSeq conditions](#temperate-rice) above apply to the identical
+`rice-salt/genes.json.bgz`. The salt release uses none of the original
+panel's Rice Diversity Project files or RAP-DB annotations.
+
+## Rice diversity · original 11 traits
 
 The build uses the [Rice Diversity Project](https://ricediversity.org/data/)
 [HDRA panel](https://ricediversity.org/data/sets_hydra/), grain measurements,
@@ -233,7 +257,8 @@ Eligible for GenomeSpy-managed hosting under the conditions above.
 
 The release inventory covers the four direct Pan-UKB paths, the named files under
 `geuvadis/` and `mage/` subject to their separate conditions, and
-the named files under `arabidopsis-rainfall/`, `temperate-rice/` and `wheat/`.
+the files listed under `arabidopsis-rainfall/`, `rice-salt/`, `temperate-rice/`
+and `wheat/`.
 For each of those plant studies, serve
 `example.json`, `study.json`, `positions.bin`, `calls.bgz`, `genes.json.bgz`
 and the listed trait scans. Keep these notices and the per-study credits

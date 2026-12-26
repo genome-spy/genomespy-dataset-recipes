@@ -11,6 +11,7 @@ from openpyxl import load_workbook  # type: ignore[import-untyped]
 from .files import DATA, META, encode
 from .genes import annotations
 from .regression import pack, regress, write_scan
+from .salt import rice_salt
 
 
 def rice() -> tuple:
@@ -84,15 +85,14 @@ def wheat() -> tuple:
 
 
 def prepare(panel: str, out: Path) -> None:
-    sites, bases, calls, traits, samples, values = (
-        rice() if panel == "temperate-rice" else wheat()
-    )
+    read = {"temperate-rice": rice, "wheat": wheat, "rice-salt": rice_salt}[panel]
+    sites, bases, calls, traits, samples, values = read()
     n = len(samples)
     if len(set(samples)) != n or not set(samples).issubset(values):
         raise ValueError("Expected distinct matched sample IDs")
-    if not np.isin(bases, [b"A", b"C", b"G", b"T"]).all():
+    if bases is not None and not np.isin(bases, [b"A", b"C", b"G", b"T"]).all():
         raise ValueError("Invalid counted allele")
-    sizes, genes = annotations(panel)
+    sizes, genes = annotations("temperate-rice" if panel == "rice-salt" else panel)
     offsets = dict(zip(sizes, np.cumsum([0, *sizes.values()])[:-1], strict=True))
     if any(not 1 <= bp <= sizes[c] for c, bp in sites):
         raise ValueError("Marker outside assembly")
@@ -138,7 +138,8 @@ def prepare(panel: str, out: Path) -> None:
         stride=(n + 3) // 4,
         cohort=cohort,
         traits=scans,
-        countedAlleles=bases[order].tobytes().decode(),
-        overviewBin=1,
     )
+    if bases is not None:
+        manifest["countedAlleles"] = bases[order].tobytes().decode()
+    manifest["overviewBin"] = 1
     (out / "study.json").write_bytes(encode(manifest))

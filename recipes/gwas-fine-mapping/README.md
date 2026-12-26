@@ -1,6 +1,7 @@
 # Genome-wide studies for GWAS Viewer
 
-Build all eight studies or choose one. Arabidopsis has a separate rainfall build. Each study opens in the shared GenomeSpy
+Build all eight studies or choose one. Rice diversity and Arabidopsis have
+separate salt and rainfall builds. Each study opens in the shared GenomeSpy
 viewer with a Manhattan plot, gene annotations and an LD heatmap. Brush the
 same variants to compare SuSiE-RSS with Wakefield ABF. SuSiE-RSS uses signed
 LD. Wakefield ABF uses the effect estimate (β) and standard error (SE).
@@ -13,14 +14,15 @@ Pan-UKB pairs published statistics with an external LD panel.
 | --- | ---: | --- |
 | Rice, fly, Arabidopsis, MAGE | 11, 6, 11, 7 | Refit each measured trait with the listed covariates. Store every retained marker in `*.linear.bin`. |
 | Temperate rice, bread wheat | 7, 6 | Fit measured rice traits and pooled wheat trait estimates with five genetic principal components. |
+| Rice salt response | 6 | Fit root and shoot dry mass and salt-to-control ratios from published adjusted means. |
 | Arabidopsis rainfall | 4 | Refit relative fitness using the original field measurements. |
 | GEUVADIS | 1 | Refit ERAP2 with an intercept. Store every retained SNP in `effects.tsv.bgz`. |
 | Pan-UKB | 1 | Use published `beta_EUR` and `se_EUR`. The viewer fetches the brushed region or reads the optional cache. |
 
 ## Rebuild
 
-Install uv and curl. Allow about 20 GB of free disk space for the full build
-including roughly 6 GB of downloads. The scripts use Python 3.12.
+Install uv and curl. Allow about 23 GB of free disk space for the full build
+including roughly 8 GB of downloads. The scripts use Python 3.12.
 Run from the recipes repository root.
 
 ```sh
@@ -34,6 +36,7 @@ study in `output/`. Keep the downloaded inputs in `download/`.
 
 | ID | What to explore | Assembly | Counted allele |
 | --- | --- | --- | --- |
+| `rice-salt` | Root and shoot growth with and without salt in 365 varieties | IRGSP-1.0 | Array B (code 1) |
 | `rice` | Grain length near GS3 and ten other traits | IRGSP-1.0 | BIM A1 |
 | `temperate-rice` | Seed length and width in 107 accessions | IRGSP-1.0 | First observed base alphabetically |
 | `wheat` | Grains per spike and yield in 280 lines | IWGSC RefSeq v1.0 | First base in the allele pair |
@@ -78,19 +81,19 @@ downloads to reproduce the exact labels in [provenance.json](provenance.json).
 
 ### Prepare the reviewed files for hosting
 
-From the repository root, build and verify the six studies without
+From the repository root, build and verify the seven studies without
 `--zarr` or `--current-labels`.
 
 ```sh
 recipe=recipes/gwas-fine-mapping
-for study in ukb-susie temperate-rice wheat arabidopsis-rainfall mage geuvadis; do
+for study in ukb-susie temperate-rice wheat rice-salt arabidopsis-rainfall mage geuvadis; do
   uv run --locked --script "$recipe/scripts/prepare.py" "$study"
   uv run --locked --script "$recipe/scripts/prepare.py" "$study" --verify
 done
 ```
 
 Check the [per-study decisions](RIGHTS.md) before using the
-[repository publisher](../../docs/publishing.md). Only use the 71 files
+[repository publisher](../../docs/publishing.md). Only use the 82 files
 listed in `distribution.artifacts`. The two LDL modes share an output path,
 but only the direct manifest matches the release checksum. The publisher
 adds the rights notice and provenance. Serve the Data and model page and
@@ -102,6 +105,15 @@ reject duplicate or unmatched public Phase 3 samples.
 
 ## Study selection
 
+- **Rice salt response** matches the [biomass workbook](https://doi.org/10.1371/journal.pgen.1006823.s025)
+  to [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE71553)
+  by NSFTV number. Use the 365 lines with all six measures. Match GEO rows
+  by marker ID to the [published HDRA map](https://doi.org/10.1038/ncomms10532).
+  Exclude repeated positions, incomplete calls and minor allele frequencies
+  below 5%. Count array B copies (AA = 0, AB = 1, BB = 2). The assay labels
+  do not specify nucleotide identity. Fit each trait to five genetic PCs
+  and genotype. The reported SE comes from this regression. These scans
+  use the original biomass scale and ratios without further transformations.
 - **Temperate rice** uses the [field traits](https://zenodo.org/records/50803).
   Match 107 accessions by exact ID and retain 9,896 complete common SNPs.
   Compare seed length on chromosome 7 with width on chromosome 5.
@@ -160,7 +172,7 @@ reject duplicate or unmatched public Phase 3 samples.
 Coordinates are zero-based, with exclusive ends. Packed studies store
 zero-based genome offsets in little-endian `positions.bin`. Use uint32 up
 to 2³² bases and float64 for larger assemblies such as wheat.
-The new panels provide `countedAlleles`, one effect base per SNP in marker
+Temperate rice and wheat provide `countedAlleles`, one effect base per SNP in marker
 order. Only a cohort with `missing: "mean"` permits missing calls (code 3).
 `calls.bgz` is gzip-compressed, marker-major, low bits first, with one bit
 per Arabidopsis call and two elsewhere. `study.json` records sample indices,
