@@ -71,6 +71,24 @@ ignores only the human gene scores and rice descriptions. It still checks
 coordinates, genotypes, β, SE and every other study field. Keep the original
 downloads to reproduce the exact labels in [provenance.json](provenance.json).
 
+### Prepare the direct LDL data for hosting
+
+From the repository root, build and verify the direct study without
+`--zarr` or `--current-labels`.
+
+```sh
+recipe=recipes/gwas-fine-mapping
+uv run --locked --script "$recipe/scripts/prepare.py" ukb-susie
+uv run --locked --script "$recipe/scripts/prepare.py" ukb-susie --verify
+```
+
+Check the [per-study decisions](RIGHTS.md) before using the
+[repository publisher](../../docs/publishing.md). Only use the four files
+listed in `distribution.artifacts`. The two LDL modes share an output path,
+but only the direct manifest matches the release checksum. The publisher
+adds the rights notice and provenance. Serve the Data and model page and
+its stylesheet with the viewer. Keep the credits accessible from the study.
+
 ## Study selection
 
 - **Rice** uses the High Density Rice Array. Match RDP1 and RDP2 grain length

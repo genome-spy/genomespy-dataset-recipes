@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "recipeId": "gwas-fine-mapping",
-  "releaseId": "v3",
+  "releaseId": "v4",
   "sources": [
     {
       "panel": "rice",
@@ -584,14 +584,14 @@
     "ukb-zarr": {
       "path": "output/ukb-susie",
       "files": 1026,
-      "bytes": 270034580,
-      "treeSha256": "cded3468281e2fbca8f752d4a2c7f5dfc609f1351e6d6bae5d5a65859a654c61"
+      "bytes": 270035304,
+      "treeSha256": "a257945cde2a4463535de53b4c188b5fbbf8af9634e52051cf87cd3d305399ac"
     },
     "ukb-susie": {
       "path": "output/ukb-susie",
       "files": 4,
-      "bytes": 3047208,
-      "treeSha256": "884fbb2c13997b5ec6d05cf92760169a03d2e23f64a85eff4071dd58c1fc0694"
+      "bytes": 3047932,
+      "treeSha256": "4d183dcd57e53fc2c4515bab55e50cefbcb1d9d3f153e784bf392b2455f0074a"
     },
     "about.css": {
       "path": "output/about.css",
@@ -622,6 +622,15 @@
         "arkansas": 280,
         "faridpur": 232,
         "aberdeen": 271
+      },
+      "geoCrossCheck": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE71nnn/GSE71553/suppl/GSE71553_Matrix.csv.gz",
+        "fileSizeBytes": 1276313433,
+        "sha256": "040a84f91b60161b9ac05a23bab0514980317644490fc0495c50a11a49dc9051",
+        "method": "Independent comparison only. Match retained positions to BIM marker IDs, map FAM IDs through sample map column 3 to GEO accessions, ignore signal columns and count BIM A1 copies in each genotype. Compare with unpacked calls.bgz in marker and sample order.",
+        "matchingCalls": 18481518,
+        "missingCalls": 0,
+        "discordantCalls": 0
       }
     },
     "fly": {
@@ -703,6 +712,27 @@
         "SORT1": 1432
       },
       "zarrArrays": 12
+    }
+  },
+  "distribution": {
+    "baseUrl": "https://data.genomespy.app/datasets/gwas-fine-mapping/v4/",
+    "artifacts": {
+      "output/ukb-susie/example.json": {
+        "fileSizeBytes": 456,
+        "sha256": "9a6706db235fe1d920eecaa409ecb1612dfdde50c961576cb7c06c5df14140a5"
+      },
+      "output/ukb-susie/overview.arrow.bgz": {
+        "fileSizeBytes": 2897915,
+        "sha256": "f2f20364c06c7d7a94c3ae7ae658cd2948d2a93a6e3ca0549978417c23664bd0"
+      },
+      "output/ukb-susie/peaks.json": {
+        "fileSizeBytes": 147424,
+        "sha256": "ae2e37045f72f819d49128c1c2552d172eb97afb7d4885369042f7d1c62451d3"
+      },
+      "output/refseq-hg19.tsv.bgz": {
+        "fileSizeBytes": 1289362,
+        "sha256": "44ad95a4f47f326ad40a4eaf637942cd1b14ff376a5e493417f32127531ba4bd"
+      }
     }
   }
 }
