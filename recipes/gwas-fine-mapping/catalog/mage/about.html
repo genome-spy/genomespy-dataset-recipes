@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Data and model · Human · MAGE expression</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../about.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">GWAS <em>Viewer</em></a>
+      <h1>Human · MAGE expression</h1>
+    </header>
+    <main class="study-notes">
+      <h2>Data and model</h2>
+      <p>
+        We matched
+        <a href="https://zenodo.org/records/10535719">MAGE expression</a> to the
+        1000 Genomes Omni array. We excluded both donors in the sample swap
+        notice. The remaining 494 donors share 613,015 complete common autosomal
+        SNPs.
+      </p>
+      <p>
+        Effects count ALT copies on the inverse-normalized expression scale. The
+        analysis adjusts for sex, five genotype PCs and 60 PEER factors. This
+        exploratory scan uses a smaller panel than the
+        <a href="https://doi.org/10.1038/s41586-024-07708-2"
+          >published analysis</a
+        >.
+      </p>
+      <p>
+        Shift and drag within a chromosome to compare methods. SuSiE-RSS uses
+        signed LD. Wakefield ABF uses the effect and standard error under a
+        single-signal model. The triangle shows r².
+      </p>
+    </main>
+  </body>
+</html>
