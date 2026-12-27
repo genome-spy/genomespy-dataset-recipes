@@ -81,28 +81,29 @@ downloads to reproduce the exact labels in [provenance.json](provenance.json).
 
 ### Prepare the reviewed files for hosting
 
-From the repository root, build and verify the seven studies without
+From the repository root, build and verify the five studies without
 `--zarr` or `--current-labels`.
 
 ```sh
 recipe=recipes/gwas-fine-mapping
-for study in ukb-susie temperate-rice wheat rice-salt arabidopsis-rainfall mage geuvadis; do
+for study in ukb-susie temperate-rice wheat rice-salt arabidopsis-rainfall; do
   uv run --locked --script "$recipe/scripts/prepare.py" "$study"
   uv run --locked --script "$recipe/scripts/prepare.py" "$study" --verify
 done
 ```
 
 Check the [per-study decisions](RIGHTS.md) before using the
-[repository publisher](../../docs/publishing.md). Only use the 82 files
-listed in `distribution.artifacts`. The two LDL modes share an output path,
+[repository publisher](../../docs/publishing.md). Publish only the 47 files
+listed in `distribution.artifacts`. Never upload the entire `output/` directory.
+The two LDL modes share an output path,
 but only the direct manifest matches the release checksum. The publisher
 adds the rights notice and provenance. Serve the Data and model page and
 its stylesheet with the viewer. Keep the credits accessible from the study.
 
-MAGE and GEUVADIS include individual genotypes from the public Phase 3
-panel. Both builds reject duplicate or unmatched samples. Even without
-donor labels, genotypes can be linked to public sample records. Keep the
-attribution and privacy notices with each study. Do not try to identify donors.
+Keep GEUVADIS and MAGE local pending privacy review. The full build and
+`--verify` still cover both studies. Their individual genotypes can be linked
+to public sample records even without donor labels. Keep the attribution and
+privacy notices with each study. Do not try to identify donors.
 
 ## Study selection
 

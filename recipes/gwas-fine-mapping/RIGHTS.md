@@ -10,8 +10,8 @@ being eligible for public hosting.
 | Pan-UKB regional cache | Local only | Confirm reuse of the LD matrices and variant table. |
 | Arabidopsis rainfall | Eligible with conditions | Four field treatments and TAIR gene models. |
 | Arabidopsis full panel | Local only | The AraPheno and Ensembl inputs need separate review. |
-| GEUVADIS ERAP2 | Eligible with conditions | Public Phase 3 dosages. See the donor safeguards below. |
-| MAGE | Eligible with conditions | Public Omni calls and adjustment axes. See the donor safeguards below. |
+| GEUVADIS ERAP2 | Local only | Privacy review pending for individual Phase 3 dosages. |
+| MAGE | Local only | Privacy review pending for individual Omni calls and adjustment axes. |
 | Temperate rice | Eligible with conditions | CC0 study and a RefSeq mapping extract. |
 | Bread wheat | Eligible with conditions | CC0 study and IWGSC high-confidence gene models. |
 | Rice diversity · salt response | Eligible with conditions | HDRA calls from GEO, CC BY biomass data and RefSeq coordinates. |
@@ -111,10 +111,8 @@ Credit both, link their records and license, cite
 matching, allele checks against [hg19](https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/README.txt),
 regression and repacking.
 
-Serve only the listed files under `geuvadis/`. The LD overview, six
-regional resolutions, full table and effects table retain individual
-genotypes in consistent order. The other files contain summary results,
-metadata and indexes. Omit the redundant 524288 table and unused indexes.
+Keep all of `geuvadis/` local. The LD overview, six regional resolutions,
+full table and effects table retain individual genotypes in consistent order.
 
 ## MAGE
 
@@ -133,9 +131,13 @@ ALT counts into `mage/calls.bgz`. IGSR identifies the chip directory as
 part of Phase 3. The [merge notes](https://1000genomes.s3.amazonaws.com/release/20130502/supporting/hd_genotype_chip/README_Omni25_2275samples_merge.txt)
 describe the source arrays. We found no additional restriction on these
 genotypes. The MAGE license applies to the expression deposit, not the array.
-Serve the listed manifest, study, positions, calls, genes and seven scans.
+Keep all of `mage/` local, including the seven scans.
 
-### Conditions for each expression study
+### Privacy review for both expression studies
+
+Exclude both studies from public hosting pending review of identifiability
+and the legal basis for public disclosure. The source permissions below
+describe the original releases.
 
 The [collection principles](https://www.internationalgenome.org/sample_collection_principles/)
 describe public release of individual genetic data without personal identifiers
@@ -146,7 +148,7 @@ remaining project embargo. [EMBL-EBI](https://www.ebi.ac.uk/about/terms-of-use/)
 places no additional redistribution restrictions beyond the original terms.
 The builder checks every matched donor against the pinned
 [public Phase 3 panel](https://1000genomes.s3.amazonaws.com/release/20130502/integrated_call_samples_v3.20130502.ALL.panel).
-This decision covers only derived data for those public samples.
+Both builds reject duplicate or unmatched samples.
 
 - Retain the credits, links, license and change notices for each study.
   The UCSC and NCBI/NLM conditions above apply to both studies.
@@ -252,13 +254,12 @@ and coordinate conversion.
 
 Eligible for GenomeSpy-managed hosting under the conditions above.
 
-The release inventory covers the four direct Pan-UKB paths, the named files under
-`geuvadis/` and `mage/` subject to their separate conditions, and
-the files listed under `arabidopsis-rainfall/`, `rice-salt/`, `temperate-rice/`
+The release inventory covers only the four direct Pan-UKB paths and the
+files listed under `arabidopsis-rainfall/`, `rice-salt/`, `temperate-rice/`
 and `wheat/`.
 For each of those plant studies, serve
 `example.json`, `study.json`, `positions.bin`, `calls.bgz`, `genes.json.bgz`
 and the listed trait scans. Keep these notices and the per-study credits
 accessible. Other study data and caches remain local.
 
-Reviewed: 2026-12-26
+Reviewed: 2026-12-27
