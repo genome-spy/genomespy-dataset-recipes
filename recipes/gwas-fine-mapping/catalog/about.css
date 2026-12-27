@@ -1,0 +1,16 @@
+body {
+  margin: 2rem auto;
+  max-width: 46rem;
+  padding: 0 1.5rem;
+  font:
+    1rem/1.6 system-ui,
+    sans-serif;
+  color: #10303e;
+}
+a {
+  color: #14675d;
+}
+h1,
+h2 {
+  line-height: 1.2;
+}

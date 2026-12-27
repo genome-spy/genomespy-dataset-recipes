@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Data and model · Human · ERAP2 expression</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../about.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">GWAS <em>Viewer</em></a>
+      <h1>Human · ERAP2 expression</h1>
+    </header>
+    <main class="study-notes">
+      <h2>Data and model</h2>
+      <p>
+        We matched
+        <a href="https://zenodo.org/records/15596289">GEUVADIS expression</a> to
+        <a href="https://zenodo.org/records/7768714">1000 Genomes Phase 3</a>
+        for 344 European donors. Explore ERAP2 on chromosome 5.
+      </p>
+      <p>
+        Effects measure the change in ln(1 + RPKM) per copy of the first BIM
+        allele. That allele can be REF or ALT. The regressions include an
+        intercept only. Ancestry and experimental conditions may influence the
+        signal.
+      </p>
+      <p>
+        Shift and drag within a chromosome to compare methods. SuSiE-RSS uses
+        signed LD. Wakefield ABF uses the effect and standard error under a
+        single-signal model. The triangle shows r².
+      </p>
+      <p>
+        We repacked allele counts and estimated associations from
+        <a href="https://zenodo.org/records/15596289">Laub’s GEUVADIS deposit</a> and
+        <a href="https://zenodo.org/records/7768714">Gazal’s Phase 3 panel</a>
+        under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        See <a href="https://doi.org/10.1038/nature12531">Lappalainen et al.</a>
+        and the <a href="https://doi.org/10.1038/nature15393">1000 Genomes Project</a>.
+        Reference and gene coordinates from UCSC and NCBI/NLM.
+      </p>
+      <p>
+        These files include individual public genotypes.
+        They omit donor labels but are not anonymous. Do not try to identify donors.
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Data and model · Arabidopsis · 1001 Genomes</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../about.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">GWAS <em>Viewer</em></a>
+      <h1>Arabidopsis · 1001 Genomes</h1>
+    </header>
+    <main class="study-notes">
+      <h2>Data and model</h2>
+      <p>
+        We matched the
+        <a
+          href="https://1001genomes.org/data/GMI-MPI/releases/v3.1/SNP_matrix_imputed_hdf5/"
+          >1001 Genomes panel</a
+        >
+        to <a href="https://arapheno.1001genomes.org/">AraPheno</a> by
+        accession. Each trait uses the mean of repeated measurements. Variants
+        must have a minor allele frequency of at least 5% in every trait cohort.
+      </p>
+      <p>
+        The model adjusts for five axes of genetic relatedness. A positive
+        effect means a higher trait value for genotype code 1. The source does
+        not identify that code with a nucleotide.
+      </p>
+      <p>
+        Shift and drag within a chromosome to compare methods. SuSiE-RSS uses
+        signed LD. Wakefield ABF uses the effect and standard error under a
+        single-signal model. The triangle shows r².
+      </p>
+    </main>
+  </body>
+</html>

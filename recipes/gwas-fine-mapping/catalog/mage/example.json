@@ -1,0 +1,29 @@
+{
+  "title": "Human · MAGE expression",
+  "description": "Seven expression traits in 494 donors · 613,015 autosomal variants.",
+  "assembly": "hg19",
+  "adjustment": "Sex, five genotype PCs and 60 PEER factors",
+  "initial": "ERAP2",
+  "notes": {
+    "ERAP2": "ERAP2 · Chromosome 5 · Endoplasmic reticulum aminopeptidase 2",
+    "GSTM1": "GSTM1 · Chromosome 1 · Glutathione S-transferase mu 1",
+    "HLA-DQB1": "HLA-DQB1 · Chromosome 6 · MHC class II, DQ beta 1",
+    "IRF5": "IRF5 · Chromosome 7 · Interferon regulatory factor 5",
+    "BLK": "BLK · Chromosome 8 · B lymphocyte kinase",
+    "OAS1": "OAS1 · Chromosome 12 · 2′-5′-oligoadenylate synthetase 1",
+    "ORMDL3": "ORMDL3 · Chromosome 17 · ORMDL sphingolipid biosynthesis regulator 3"
+  },
+  "maxSpan": 1000000,
+  "panel": "1000 Genomes · GRCh37",
+  "kind": "packed",
+  "inSample": true,
+  "about": "mage",
+  "maxBin": 4194304,
+  "plot": {
+    "maxScore": 160,
+    "ticks": [0, 1, 3, 6, 10, 20, 40, 80, 150],
+    "pointSize": [15000000, 3, 42]
+  },
+  "scope": "genome",
+  "order": 2
+}

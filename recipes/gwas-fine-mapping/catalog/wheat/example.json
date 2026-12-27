@@ -1,0 +1,38 @@
+{
+  "title": "Bread wheat · Grain yield",
+  "description": "Grain number, yield and heading time · 6 traits.",
+  "assembly": "IWGSC RefSeq v1.0",
+  "panel": "Indian bread wheat panel · 280 lines",
+  "adjustment": "Five genetic principal components after mean imputation by marker",
+  "initial": "GNPS",
+  "labels": {
+    "DH": "Days to heading",
+    "GFD": "Grain filling duration",
+    "GNPS": "Grains per spike",
+    "GWPS": "Grain weight per spike",
+    "PH": "Plant height",
+    "GY": "Grain yield"
+  },
+  "scope": "genome",
+  "kind": "packed",
+  "inSample": true,
+  "about": "wheat",
+  "order": 1.12,
+  "maxBin": 16777216,
+  "plot": {
+    "maxScore": 9,
+    "ticks": [
+      0,
+      1,
+      2,
+      4,
+      6,
+      8
+    ],
+    "pointSize": [
+      200000000,
+      3,
+      32
+    ]
+  }
+}

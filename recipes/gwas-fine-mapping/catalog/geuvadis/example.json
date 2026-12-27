@@ -1,0 +1,18 @@
+{
+  "kind": "indexed",
+  "source": "geuvadis",
+  "scope": "genome",
+  "title": "Human · ERAP2 expression",
+  "description": "Genome-wide associations in 344 GEUVADIS donors.",
+  "assembly": "hg19",
+  "inSample": true,
+  "panel": "GEUVADIS · European donors",
+  "samples": 344,
+  "plot": {
+    "maxScore": 90,
+    "ticks": [0, 1, 3, 6, 10, 20, 40, 80],
+    "pointSize": [9000000, 3, 32]
+  },
+  "about": "geuvadis",
+  "order": 3
+}

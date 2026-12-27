@@ -1,0 +1,45 @@
+{
+  "title": "Rice · Diversity panels",
+  "description": "Grain quality, plant growth and flowering in three environments · 11 traits.",
+  "assembly": "IRGSP-1.0",
+  "panel": "High Density Rice Array · RDP1 and RDP2",
+  "adjustment": "Five genetic principal components",
+  "initial": "grain",
+  "labels": {
+    "grain": "Mean grain length",
+    "amylose": "Amylose content",
+    "protein": "Protein content",
+    "width": "Seed width",
+    "height": "Plant height",
+    "leaf": "Flag leaf length",
+    "panicle": "Panicle length",
+    "fertility": "Panicle fertility",
+    "arkansas": "Flowering time · Arkansas",
+    "faridpur": "Flowering time · Faridpur",
+    "aberdeen": "Flowering time · Aberdeen"
+  },
+  "notes": {
+    "grain": "Average grain length for each rice accession.",
+    "amylose": "Amylose is a component of starch that affects the texture of cooked rice.",
+    "protein": "Protein content of the grain.",
+    "width": "Width of the seed with its hull.",
+    "height": "Height of the mature plant.",
+    "leaf": "Length of the uppermost leaf below the grain head.",
+    "panicle": "Length of the flowering head that carries the grains.",
+    "fertility": "Fraction of florets that produced filled grains.",
+    "arkansas": "Days to flowering in Arkansas, USA.",
+    "faridpur": "Days to flowering in Faridpur, Bangladesh.",
+    "aberdeen": "Days to flowering in Aberdeen, Scotland."
+  },
+  "scope": "genome",
+  "kind": "packed",
+  "inSample": true,
+  "about": "rice",
+  "order": 1.1,
+  "maxBin": 524288,
+  "plot": {
+    "maxScore": 27,
+    "ticks": [0, 1, 2, 4, 6, 10, 15, 20, 25],
+    "pointSize": [6000000, 3, 32]
+  }
+}

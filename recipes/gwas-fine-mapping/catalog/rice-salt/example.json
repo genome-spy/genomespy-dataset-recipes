@@ -1,0 +1,42 @@
+{
+  "title": "Rice · Salt response",
+  "description": "Root and shoot growth with and without salt · 6 traits.",
+  "assembly": "IRGSP-1.0",
+  "panel": "HDRA · RDP1 · code 1 = array B",
+  "adjustment": "Five genetic principal components",
+  "initial": "shootRatio",
+  "labels": {
+    "shoot": "Shoot biomass · control",
+    "shootSalt": "Shoot biomass · salt",
+    "shootRatio": "Shoot biomass · salt / control",
+    "root": "Root biomass · control",
+    "rootSalt": "Root biomass · salt",
+    "rootRatio": "Root biomass · salt / control"
+  },
+  "scope": "genome",
+  "kind": "packed",
+  "inSample": true,
+  "about": "rice-salt",
+  "order": 1.09,
+  "maxBin": 524288,
+  "plot": {
+    "maxScore": 16,
+    "ticks": [
+      0,
+      1,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16
+    ],
+    "pointSize": [
+      6000000,
+      3,
+      32
+    ]
+  }
+}

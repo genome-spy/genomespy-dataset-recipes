@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Data and model · Bread wheat · Grain yield</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../about.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">GWAS <em>Viewer</em></a>
+      <h1>Bread wheat · Grain yield</h1>
+    </header>
+    <main class="study-notes">
+      <h2>Data and model</h2>
+      <p>
+        Explore grains per spike on chromosome 6A. The
+        <a href="https://doi.org/10.3389/fgene.2022.982589">Khan et al. study</a>
+        estimated each trait across field sites in India. We use these pooled
+        estimates for all 280 lines and 13,105 SNPs.
+      </p>
+      <p>
+        <a href="https://zenodo.org/records/6908338">Genotypes and traits</a>
+        are available under CC0. We count the first listed allele and replace
+        missing calls with the marker mean. High-confidence gene models come
+        from the <a href="https://doi.org/10.1126/science.aar7191">International
+        Wheat Genome Sequencing Consortium</a> via Ensembl Plants. Marker
+        positions match the CerealsDB IWGSC RefSeq v1.0 map.
+      </p>
+      <p>
+        We refit each trait by linear regression with five genetic principal
+        components. LD uses the same samples and adjustment. These exploratory
+        results can differ from the published analysis.
+      </p>
+    </main>
+  </body>
+</html>
